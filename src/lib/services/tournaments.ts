@@ -28,11 +28,11 @@ function getTieBreakOrder(value?: string): TieBreakRule[] {
 }
 
 async function assertOrganizer(userId: string, tournamentId: string, tx?: NonNullable<ReturnType<typeof getPrismaClient>> | Prisma.TransactionClient) {
-  tx ??= getPrismaClient();
-  if (!tx) throw new TournamentError("Database unavailable.", 503);
-  const tournament = await tx.tournament.findUnique({ where: { id: tournamentId }, select: { id: true, createdById: true, status: true, drawGeneratedAt: true } });
+  const client = tx ?? getPrismaClient();
+  if (!client) throw new TournamentError("Database unavailable.", 503);
+  const tournament = await client.tournament.findUnique({ where: { id: tournamentId }, select: { id: true, createdById: true, status: true, drawGeneratedAt: true } });
   if (!tournament) throw new TournamentError("Tournament not found.", 404);
-  const user = await tx.user.findUnique({ where: { id: userId }, select: { role: true } });
+  const user = await client.user.findUnique({ where: { id: userId }, select: { role: true } });
   if (tournament.createdById !== userId && user?.role !== "ADMIN") throw new TournamentError("Only this tournament's organizer or an administrator can do that.", 403);
   return tournament;
 }
