@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { assertNotRestricted } from "@/lib/admin/moderation";
 import { getCurrentSession } from "@/lib/session";
 import { cancelOwnRegistration, closeTournamentRegistration, registerForTournament, reviewTournamentRegistration, TournamentError } from "@/lib/services/tournaments";
 import { registrationReviewSchema } from "@/lib/tournaments/validation";
@@ -11,7 +12,11 @@ export async function POST(request: Request, { params }: Context) {
   let body: unknown;
   try { body = await request.json(); } catch { return NextResponse.json({ error: "Invalid request body." }, { status: 400 }); }
   try {
-    if (typeof body === "object" && body !== null && "action" in body && body.action === "REGISTER") return NextResponse.json({ participant: await registerForTournament(session.user.id, tournamentId) }, { status: 201 });
+    if (typeof body === "object" && body !== null && "action" in body && body.action === "REGISTER") {
+      const restriction = await assertNotRestricted(session.user.id, "Registering for a tournament");
+      if (!restriction.allowed) return NextResponse.json({ error: restriction.reason }, { status: 403 });
+      return NextResponse.json({ participant: await registerForTournament(session.user.id, tournamentId) }, { status: 201 });
+    }
     if (typeof body === "object" && body !== null && "action" in body && body.action === "WITHDRAW") return NextResponse.json({ participant: await cancelOwnRegistration(session.user.id, tournamentId) });
     if (typeof body === "object" && body !== null && "action" in body && body.action === "CLOSE_REGISTRATION") return NextResponse.json({ tournament: await closeTournamentRegistration(session.user.id, tournamentId) });
     const parsed = registrationReviewSchema.safeParse(body);

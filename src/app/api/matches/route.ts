@@ -3,6 +3,7 @@ import { Prisma } from "@/generated/prisma";
 
 import { matchCreationSchema, matchFilterSchema } from "@/lib/matches/validation";
 import { matchErrorResponse, readJson } from "@/lib/matches/api";
+import { assertNotRestricted } from "@/lib/admin/moderation";
 import { getCurrentSession } from "@/lib/session";
 import { getAccessibleMatch, getPlayerMatchList } from "@/lib/services/matches";
 import { getPrismaClient } from "@/lib/prisma";
@@ -28,6 +29,11 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const session = await getCurrentSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  const restriction = await assertNotRestricted(session.user.id, "Creating a match");
+  if (!restriction.allowed) {
+    return NextResponse.json({ error: restriction.reason }, { status: 403 });
+  }
 
   let payload: unknown;
   try {

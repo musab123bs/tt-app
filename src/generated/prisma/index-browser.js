@@ -136,6 +136,11 @@ exports.Prisma.UserScalarFieldEnum = {
   emailVerified: 'emailVerified',
   image: 'image',
   role: 'role',
+  status: 'status',
+  suspendedUntil: 'suspendedUntil',
+  suspensionReason: 'suspensionReason',
+  deletedAt: 'deletedAt',
+  lastActiveAt: 'lastActiveAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -208,6 +213,8 @@ exports.Prisma.MatchScalarFieldEnum = {
   location: 'location',
   notes: 'notes',
   status: 'status',
+  reviewState: 'reviewState',
+  adminNote: 'adminNote',
   startedAt: 'startedAt',
   completedAt: 'completedAt',
   abandonedAt: 'abandonedAt',
@@ -221,6 +228,16 @@ exports.Prisma.MatchScalarFieldEnum = {
   version: 'version',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.MatchCorrectionScalarFieldEnum = {
+  id: 'id',
+  matchId: 'matchId',
+  adminId: 'adminId',
+  reason: 'reason',
+  previousResult: 'previousResult',
+  newResult: 'newResult',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.MatchGameScalarFieldEnum = {
@@ -275,6 +292,8 @@ exports.Prisma.TournamentScalarFieldEnum = {
   registrationDeadline: 'registrationDeadline',
   format: 'format',
   status: 'status',
+  reviewState: 'reviewState',
+  adminNote: 'adminNote',
   maxParticipants: 'maxParticipants',
   minParticipants: 'minParticipants',
   bestOf: 'bestOf',
@@ -330,9 +349,84 @@ exports.Prisma.TournamentFixtureScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.AdminAuditLogScalarFieldEnum = {
+  id: 'id',
+  adminId: 'adminId',
+  action: 'action',
+  targetType: 'targetType',
+  targetId: 'targetId',
+  targetUserId: 'targetUserId',
+  previousValue: 'previousValue',
+  newValue: 'newValue',
+  reason: 'reason',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.UserReportScalarFieldEnum = {
+  id: 'id',
+  reporterId: 'reporterId',
+  category: 'category',
+  targetType: 'targetType',
+  targetId: 'targetId',
+  description: 'description',
+  status: 'status',
+  resolution: 'resolution',
+  resolvedById: 'resolvedById',
+  resolvedAt: 'resolvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ReportNoteScalarFieldEnum = {
+  id: 'id',
+  reportId: 'reportId',
+  adminId: 'adminId',
+  body: 'body',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.ReportStatusChangeScalarFieldEnum = {
+  id: 'id',
+  reportId: 'reportId',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  adminId: 'adminId',
+  reason: 'reason',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.ModerationActionScalarFieldEnum = {
+  id: 'id',
+  adminId: 'adminId',
+  userId: 'userId',
+  type: 'type',
+  reason: 'reason',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  body: 'body',
+  link: 'link',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
+};
+
+exports.Prisma.NullableJsonNullValueInput = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull
 };
 
 exports.Prisma.QueryMode = {
@@ -344,11 +438,25 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
+
+exports.Prisma.JsonNullValueFilter = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull,
+  AnyNull: Prisma.AnyNull
+};
 exports.PlayerRole = exports.$Enums.PlayerRole = {
   PLAYER: 'PLAYER',
   ADMIN: 'ADMIN',
   COACH: 'COACH',
-  SCORER: 'SCORER'
+  SCORER: 'SCORER',
+  SUPER_ADMIN: 'SUPER_ADMIN'
+};
+
+exports.UserAccountStatus = exports.$Enums.UserAccountStatus = {
+  ACTIVE: 'ACTIVE',
+  SUSPENDED: 'SUSPENDED',
+  RESTRICTED: 'RESTRICTED',
+  DELETED: 'DELETED'
 };
 
 exports.PlayingHand = exports.$Enums.PlayingHand = {
@@ -378,6 +486,12 @@ exports.MatchStatus = exports.$Enums.MatchStatus = {
   IN_PROGRESS: 'IN_PROGRESS',
   COMPLETED: 'COMPLETED',
   ABANDONED: 'ABANDONED'
+};
+
+exports.MatchReviewState = exports.$Enums.MatchReviewState = {
+  NONE: 'NONE',
+  UNDER_REVIEW: 'UNDER_REVIEW',
+  RESOLVED: 'RESOLVED'
 };
 
 exports.MatchGameStatus = exports.$Enums.MatchGameStatus = {
@@ -437,6 +551,65 @@ exports.TournamentFixtureStatus = exports.$Enums.TournamentFixtureStatus = {
   CANCELLED: 'CANCELLED'
 };
 
+exports.AdminAuditAction = exports.$Enums.AdminAuditAction = {
+  USER_ROLE_CHANGED: 'USER_ROLE_CHANGED',
+  USER_SUSPENDED: 'USER_SUSPENDED',
+  USER_REACTIVATED: 'USER_REACTIVATED',
+  USER_RESTRICTED: 'USER_RESTRICTED',
+  USER_DELETED: 'USER_DELETED',
+  PLAYER_PROFILE_CORRECTED: 'PLAYER_PROFILE_CORRECTED',
+  MATCH_FLAGGED: 'MATCH_FLAGGED',
+  MATCH_CANCELLED: 'MATCH_CANCELLED',
+  MATCH_RESULT_CORRECTED: 'MATCH_RESULT_CORRECTED',
+  TOURNAMENT_FLAGGED: 'TOURNAMENT_FLAGGED',
+  TOURNAMENT_CANCELLED: 'TOURNAMENT_CANCELLED',
+  TOURNAMENT_CORRECTED: 'TOURNAMENT_CORRECTED',
+  REPORT_STATUS_CHANGED: 'REPORT_STATUS_CHANGED',
+  REPORT_NOTED: 'REPORT_NOTED',
+  PLATFORM_SETTINGS_UPDATED: 'PLATFORM_SETTINGS_UPDATED',
+  ADMIN_NOTIFICATION_SENT: 'ADMIN_NOTIFICATION_SENT'
+};
+
+exports.ReportCategory = exports.$Enums.ReportCategory = {
+  INCORRECT_MATCH_RESULT: 'INCORRECT_MATCH_RESULT',
+  SUSPICIOUS_MATCH_ACTIVITY: 'SUSPICIOUS_MATCH_ACTIVITY',
+  INAPPROPRIATE_PROFILE: 'INAPPROPRIATE_PROFILE',
+  TOURNAMENT_DISPUTE: 'TOURNAMENT_DISPUTE',
+  OTHER: 'OTHER'
+};
+
+exports.ReportTargetType = exports.$Enums.ReportTargetType = {
+  MATCH: 'MATCH',
+  PLAYER: 'PLAYER',
+  TOURNAMENT: 'TOURNAMENT',
+  PLATFORM: 'PLATFORM'
+};
+
+exports.ReportStatus = exports.$Enums.ReportStatus = {
+  PENDING: 'PENDING',
+  UNDER_REVIEW: 'UNDER_REVIEW',
+  RESOLVED: 'RESOLVED',
+  REJECTED: 'REJECTED'
+};
+
+exports.ModerationActionType = exports.$Enums.ModerationActionType = {
+  SUSPENSION: 'SUSPENSION',
+  RESTRICTION: 'RESTRICTION',
+  REACTIVATION: 'REACTIVATION',
+  DELETION: 'DELETION'
+};
+
+exports.NotificationType = exports.$Enums.NotificationType = {
+  NEW_REGISTRATION: 'NEW_REGISTRATION',
+  NEW_REPORT: 'NEW_REPORT',
+  MATCH_DISPUTE: 'MATCH_DISPUTE',
+  TOURNAMENT_REPORT: 'TOURNAMENT_REPORT',
+  SUSPICIOUS_ACTIVITY: 'SUSPICIOUS_ACTIVITY',
+  MODERATION_EVENT: 'MODERATION_EVENT',
+  SYSTEM_EVENT: 'SYSTEM_EVENT',
+  ADMIN_NOTE: 'ADMIN_NOTE'
+};
+
 exports.Prisma.ModelName = {
   SystemSetting: 'SystemSetting',
   User: 'User',
@@ -445,13 +618,20 @@ exports.Prisma.ModelName = {
   Verification: 'Verification',
   PlayerProfile: 'PlayerProfile',
   Match: 'Match',
+  MatchCorrection: 'MatchCorrection',
   MatchGame: 'MatchGame',
   MatchPoint: 'MatchPoint',
   MatchCommand: 'MatchCommand',
   Tournament: 'Tournament',
   TournamentParticipant: 'TournamentParticipant',
   TournamentRound: 'TournamentRound',
-  TournamentFixture: 'TournamentFixture'
+  TournamentFixture: 'TournamentFixture',
+  AdminAuditLog: 'AdminAuditLog',
+  UserReport: 'UserReport',
+  ReportNote: 'ReportNote',
+  ReportStatusChange: 'ReportStatusChange',
+  ModerationAction: 'ModerationAction',
+  Notification: 'Notification'
 };
 
 /**

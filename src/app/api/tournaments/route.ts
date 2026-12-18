@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { assertNotRestricted } from "@/lib/admin/moderation";
 import { getCurrentSession } from "@/lib/session";
 import { createTournament, getTournaments, TournamentError } from "@/lib/services/tournaments";
 import { tournamentCreateSchema } from "@/lib/tournaments/validation";
@@ -12,6 +13,12 @@ export async function GET() {
 export async function POST(request: Request) {
   const session = await getCurrentSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  const restriction = await assertNotRestricted(session.user.id, "Creating a tournament");
+  if (!restriction.allowed) {
+    return NextResponse.json({ error: restriction.reason }, { status: 403 });
+  }
+
   let body: unknown;
   try { body = await request.json(); } catch { return NextResponse.json({ error: "Invalid request body." }, { status: 400 }); }
   const parsed = tournamentCreateSchema.safeParse(body);

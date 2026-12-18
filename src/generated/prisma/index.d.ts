@@ -49,6 +49,11 @@ export type PlayerProfile = $Result.DefaultSelection<Prisma.$PlayerProfilePayloa
  */
 export type Match = $Result.DefaultSelection<Prisma.$MatchPayload>
 /**
+ * Model MatchCorrection
+ * 
+ */
+export type MatchCorrection = $Result.DefaultSelection<Prisma.$MatchCorrectionPayload>
+/**
  * Model MatchGame
  * 
  */
@@ -83,6 +88,36 @@ export type TournamentRound = $Result.DefaultSelection<Prisma.$TournamentRoundPa
  * 
  */
 export type TournamentFixture = $Result.DefaultSelection<Prisma.$TournamentFixturePayload>
+/**
+ * Model AdminAuditLog
+ * 
+ */
+export type AdminAuditLog = $Result.DefaultSelection<Prisma.$AdminAuditLogPayload>
+/**
+ * Model UserReport
+ * 
+ */
+export type UserReport = $Result.DefaultSelection<Prisma.$UserReportPayload>
+/**
+ * Model ReportNote
+ * 
+ */
+export type ReportNote = $Result.DefaultSelection<Prisma.$ReportNotePayload>
+/**
+ * Model ReportStatusChange
+ * 
+ */
+export type ReportStatusChange = $Result.DefaultSelection<Prisma.$ReportStatusChangePayload>
+/**
+ * Model ModerationAction
+ * 
+ */
+export type ModerationAction = $Result.DefaultSelection<Prisma.$ModerationActionPayload>
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = $Result.DefaultSelection<Prisma.$NotificationPayload>
 
 /**
  * Enums
@@ -92,10 +127,21 @@ export namespace $Enums {
   PLAYER: 'PLAYER',
   ADMIN: 'ADMIN',
   COACH: 'COACH',
-  SCORER: 'SCORER'
+  SCORER: 'SCORER',
+  SUPER_ADMIN: 'SUPER_ADMIN'
 };
 
 export type PlayerRole = (typeof PlayerRole)[keyof typeof PlayerRole]
+
+
+export const UserAccountStatus: {
+  ACTIVE: 'ACTIVE',
+  SUSPENDED: 'SUSPENDED',
+  RESTRICTED: 'RESTRICTED',
+  DELETED: 'DELETED'
+};
+
+export type UserAccountStatus = (typeof UserAccountStatus)[keyof typeof UserAccountStatus]
 
 
 export const PlayerLevel: {
@@ -222,11 +268,101 @@ export const TournamentFixtureStatus: {
 
 export type TournamentFixtureStatus = (typeof TournamentFixtureStatus)[keyof typeof TournamentFixtureStatus]
 
+
+export const AdminAuditAction: {
+  USER_ROLE_CHANGED: 'USER_ROLE_CHANGED',
+  USER_SUSPENDED: 'USER_SUSPENDED',
+  USER_REACTIVATED: 'USER_REACTIVATED',
+  USER_RESTRICTED: 'USER_RESTRICTED',
+  USER_DELETED: 'USER_DELETED',
+  PLAYER_PROFILE_CORRECTED: 'PLAYER_PROFILE_CORRECTED',
+  MATCH_FLAGGED: 'MATCH_FLAGGED',
+  MATCH_CANCELLED: 'MATCH_CANCELLED',
+  MATCH_RESULT_CORRECTED: 'MATCH_RESULT_CORRECTED',
+  TOURNAMENT_FLAGGED: 'TOURNAMENT_FLAGGED',
+  TOURNAMENT_CANCELLED: 'TOURNAMENT_CANCELLED',
+  TOURNAMENT_CORRECTED: 'TOURNAMENT_CORRECTED',
+  REPORT_STATUS_CHANGED: 'REPORT_STATUS_CHANGED',
+  REPORT_NOTED: 'REPORT_NOTED',
+  PLATFORM_SETTINGS_UPDATED: 'PLATFORM_SETTINGS_UPDATED',
+  ADMIN_NOTIFICATION_SENT: 'ADMIN_NOTIFICATION_SENT'
+};
+
+export type AdminAuditAction = (typeof AdminAuditAction)[keyof typeof AdminAuditAction]
+
+
+export const ReportCategory: {
+  INCORRECT_MATCH_RESULT: 'INCORRECT_MATCH_RESULT',
+  SUSPICIOUS_MATCH_ACTIVITY: 'SUSPICIOUS_MATCH_ACTIVITY',
+  INAPPROPRIATE_PROFILE: 'INAPPROPRIATE_PROFILE',
+  TOURNAMENT_DISPUTE: 'TOURNAMENT_DISPUTE',
+  OTHER: 'OTHER'
+};
+
+export type ReportCategory = (typeof ReportCategory)[keyof typeof ReportCategory]
+
+
+export const ReportStatus: {
+  PENDING: 'PENDING',
+  UNDER_REVIEW: 'UNDER_REVIEW',
+  RESOLVED: 'RESOLVED',
+  REJECTED: 'REJECTED'
+};
+
+export type ReportStatus = (typeof ReportStatus)[keyof typeof ReportStatus]
+
+
+export const ReportTargetType: {
+  MATCH: 'MATCH',
+  PLAYER: 'PLAYER',
+  TOURNAMENT: 'TOURNAMENT',
+  PLATFORM: 'PLATFORM'
+};
+
+export type ReportTargetType = (typeof ReportTargetType)[keyof typeof ReportTargetType]
+
+
+export const ModerationActionType: {
+  SUSPENSION: 'SUSPENSION',
+  RESTRICTION: 'RESTRICTION',
+  REACTIVATION: 'REACTIVATION',
+  DELETION: 'DELETION'
+};
+
+export type ModerationActionType = (typeof ModerationActionType)[keyof typeof ModerationActionType]
+
+
+export const NotificationType: {
+  NEW_REGISTRATION: 'NEW_REGISTRATION',
+  NEW_REPORT: 'NEW_REPORT',
+  MATCH_DISPUTE: 'MATCH_DISPUTE',
+  TOURNAMENT_REPORT: 'TOURNAMENT_REPORT',
+  SUSPICIOUS_ACTIVITY: 'SUSPICIOUS_ACTIVITY',
+  MODERATION_EVENT: 'MODERATION_EVENT',
+  SYSTEM_EVENT: 'SYSTEM_EVENT',
+  ADMIN_NOTE: 'ADMIN_NOTE'
+};
+
+export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]
+
+
+export const MatchReviewState: {
+  NONE: 'NONE',
+  UNDER_REVIEW: 'UNDER_REVIEW',
+  RESOLVED: 'RESOLVED'
+};
+
+export type MatchReviewState = (typeof MatchReviewState)[keyof typeof MatchReviewState]
+
 }
 
 export type PlayerRole = $Enums.PlayerRole
 
 export const PlayerRole: typeof $Enums.PlayerRole
+
+export type UserAccountStatus = $Enums.UserAccountStatus
+
+export const UserAccountStatus: typeof $Enums.UserAccountStatus
 
 export type PlayerLevel = $Enums.PlayerLevel
 
@@ -279,6 +415,34 @@ export const TournamentRoundStatus: typeof $Enums.TournamentRoundStatus
 export type TournamentFixtureStatus = $Enums.TournamentFixtureStatus
 
 export const TournamentFixtureStatus: typeof $Enums.TournamentFixtureStatus
+
+export type AdminAuditAction = $Enums.AdminAuditAction
+
+export const AdminAuditAction: typeof $Enums.AdminAuditAction
+
+export type ReportCategory = $Enums.ReportCategory
+
+export const ReportCategory: typeof $Enums.ReportCategory
+
+export type ReportStatus = $Enums.ReportStatus
+
+export const ReportStatus: typeof $Enums.ReportStatus
+
+export type ReportTargetType = $Enums.ReportTargetType
+
+export const ReportTargetType: typeof $Enums.ReportTargetType
+
+export type ModerationActionType = $Enums.ModerationActionType
+
+export const ModerationActionType: typeof $Enums.ModerationActionType
+
+export type NotificationType = $Enums.NotificationType
+
+export const NotificationType: typeof $Enums.NotificationType
+
+export type MatchReviewState = $Enums.MatchReviewState
+
+export const MatchReviewState: typeof $Enums.MatchReviewState
 
 /**
  * ##  Prisma Client ʲˢ
@@ -469,6 +633,16 @@ export class PrismaClient<
   get match(): Prisma.MatchDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.matchCorrection`: Exposes CRUD operations for the **MatchCorrection** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MatchCorrections
+    * const matchCorrections = await prisma.matchCorrection.findMany()
+    * ```
+    */
+  get matchCorrection(): Prisma.MatchCorrectionDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.matchGame`: Exposes CRUD operations for the **MatchGame** model.
     * Example usage:
     * ```ts
@@ -537,6 +711,66 @@ export class PrismaClient<
     * ```
     */
   get tournamentFixture(): Prisma.TournamentFixtureDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.adminAuditLog`: Exposes CRUD operations for the **AdminAuditLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AdminAuditLogs
+    * const adminAuditLogs = await prisma.adminAuditLog.findMany()
+    * ```
+    */
+  get adminAuditLog(): Prisma.AdminAuditLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.userReport`: Exposes CRUD operations for the **UserReport** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more UserReports
+    * const userReports = await prisma.userReport.findMany()
+    * ```
+    */
+  get userReport(): Prisma.UserReportDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.reportNote`: Exposes CRUD operations for the **ReportNote** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ReportNotes
+    * const reportNotes = await prisma.reportNote.findMany()
+    * ```
+    */
+  get reportNote(): Prisma.ReportNoteDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.reportStatusChange`: Exposes CRUD operations for the **ReportStatusChange** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ReportStatusChanges
+    * const reportStatusChanges = await prisma.reportStatusChange.findMany()
+    * ```
+    */
+  get reportStatusChange(): Prisma.ReportStatusChangeDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.moderationAction`: Exposes CRUD operations for the **ModerationAction** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ModerationActions
+    * const moderationActions = await prisma.moderationAction.findMany()
+    * ```
+    */
+  get moderationAction(): Prisma.ModerationActionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.notification`: Exposes CRUD operations for the **Notification** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Notifications
+    * const notifications = await prisma.notification.findMany()
+    * ```
+    */
+  get notification(): Prisma.NotificationDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -985,13 +1219,20 @@ export namespace Prisma {
     Verification: 'Verification',
     PlayerProfile: 'PlayerProfile',
     Match: 'Match',
+    MatchCorrection: 'MatchCorrection',
     MatchGame: 'MatchGame',
     MatchPoint: 'MatchPoint',
     MatchCommand: 'MatchCommand',
     Tournament: 'Tournament',
     TournamentParticipant: 'TournamentParticipant',
     TournamentRound: 'TournamentRound',
-    TournamentFixture: 'TournamentFixture'
+    TournamentFixture: 'TournamentFixture',
+    AdminAuditLog: 'AdminAuditLog',
+    UserReport: 'UserReport',
+    ReportNote: 'ReportNote',
+    ReportStatusChange: 'ReportStatusChange',
+    ModerationAction: 'ModerationAction',
+    Notification: 'Notification'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1010,7 +1251,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "systemSetting" | "user" | "session" | "account" | "verification" | "playerProfile" | "match" | "matchGame" | "matchPoint" | "matchCommand" | "tournament" | "tournamentParticipant" | "tournamentRound" | "tournamentFixture"
+      modelProps: "systemSetting" | "user" | "session" | "account" | "verification" | "playerProfile" | "match" | "matchCorrection" | "matchGame" | "matchPoint" | "matchCommand" | "tournament" | "tournamentParticipant" | "tournamentRound" | "tournamentFixture" | "adminAuditLog" | "userReport" | "reportNote" | "reportStatusChange" | "moderationAction" | "notification"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1532,6 +1773,80 @@ export namespace Prisma {
           }
         }
       }
+      MatchCorrection: {
+        payload: Prisma.$MatchCorrectionPayload<ExtArgs>
+        fields: Prisma.MatchCorrectionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MatchCorrectionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchCorrectionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MatchCorrectionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchCorrectionPayload>
+          }
+          findFirst: {
+            args: Prisma.MatchCorrectionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchCorrectionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MatchCorrectionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchCorrectionPayload>
+          }
+          findMany: {
+            args: Prisma.MatchCorrectionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchCorrectionPayload>[]
+          }
+          create: {
+            args: Prisma.MatchCorrectionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchCorrectionPayload>
+          }
+          createMany: {
+            args: Prisma.MatchCorrectionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MatchCorrectionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchCorrectionPayload>[]
+          }
+          delete: {
+            args: Prisma.MatchCorrectionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchCorrectionPayload>
+          }
+          update: {
+            args: Prisma.MatchCorrectionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchCorrectionPayload>
+          }
+          deleteMany: {
+            args: Prisma.MatchCorrectionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MatchCorrectionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MatchCorrectionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchCorrectionPayload>[]
+          }
+          upsert: {
+            args: Prisma.MatchCorrectionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchCorrectionPayload>
+          }
+          aggregate: {
+            args: Prisma.MatchCorrectionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMatchCorrection>
+          }
+          groupBy: {
+            args: Prisma.MatchCorrectionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MatchCorrectionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MatchCorrectionCountArgs<ExtArgs>
+            result: $Utils.Optional<MatchCorrectionCountAggregateOutputType> | number
+          }
+        }
+      }
       MatchGame: {
         payload: Prisma.$MatchGamePayload<ExtArgs>
         fields: Prisma.MatchGameFieldRefs
@@ -2050,6 +2365,450 @@ export namespace Prisma {
           }
         }
       }
+      AdminAuditLog: {
+        payload: Prisma.$AdminAuditLogPayload<ExtArgs>
+        fields: Prisma.AdminAuditLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AdminAuditLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminAuditLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AdminAuditLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminAuditLogPayload>
+          }
+          findFirst: {
+            args: Prisma.AdminAuditLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminAuditLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AdminAuditLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminAuditLogPayload>
+          }
+          findMany: {
+            args: Prisma.AdminAuditLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminAuditLogPayload>[]
+          }
+          create: {
+            args: Prisma.AdminAuditLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminAuditLogPayload>
+          }
+          createMany: {
+            args: Prisma.AdminAuditLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AdminAuditLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminAuditLogPayload>[]
+          }
+          delete: {
+            args: Prisma.AdminAuditLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminAuditLogPayload>
+          }
+          update: {
+            args: Prisma.AdminAuditLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminAuditLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.AdminAuditLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AdminAuditLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AdminAuditLogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminAuditLogPayload>[]
+          }
+          upsert: {
+            args: Prisma.AdminAuditLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminAuditLogPayload>
+          }
+          aggregate: {
+            args: Prisma.AdminAuditLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAdminAuditLog>
+          }
+          groupBy: {
+            args: Prisma.AdminAuditLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AdminAuditLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AdminAuditLogCountArgs<ExtArgs>
+            result: $Utils.Optional<AdminAuditLogCountAggregateOutputType> | number
+          }
+        }
+      }
+      UserReport: {
+        payload: Prisma.$UserReportPayload<ExtArgs>
+        fields: Prisma.UserReportFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.UserReportFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserReportPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.UserReportFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserReportPayload>
+          }
+          findFirst: {
+            args: Prisma.UserReportFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserReportPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.UserReportFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserReportPayload>
+          }
+          findMany: {
+            args: Prisma.UserReportFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserReportPayload>[]
+          }
+          create: {
+            args: Prisma.UserReportCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserReportPayload>
+          }
+          createMany: {
+            args: Prisma.UserReportCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.UserReportCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserReportPayload>[]
+          }
+          delete: {
+            args: Prisma.UserReportDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserReportPayload>
+          }
+          update: {
+            args: Prisma.UserReportUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserReportPayload>
+          }
+          deleteMany: {
+            args: Prisma.UserReportDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.UserReportUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.UserReportUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserReportPayload>[]
+          }
+          upsert: {
+            args: Prisma.UserReportUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserReportPayload>
+          }
+          aggregate: {
+            args: Prisma.UserReportAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateUserReport>
+          }
+          groupBy: {
+            args: Prisma.UserReportGroupByArgs<ExtArgs>
+            result: $Utils.Optional<UserReportGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.UserReportCountArgs<ExtArgs>
+            result: $Utils.Optional<UserReportCountAggregateOutputType> | number
+          }
+        }
+      }
+      ReportNote: {
+        payload: Prisma.$ReportNotePayload<ExtArgs>
+        fields: Prisma.ReportNoteFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ReportNoteFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportNotePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ReportNoteFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportNotePayload>
+          }
+          findFirst: {
+            args: Prisma.ReportNoteFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportNotePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ReportNoteFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportNotePayload>
+          }
+          findMany: {
+            args: Prisma.ReportNoteFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportNotePayload>[]
+          }
+          create: {
+            args: Prisma.ReportNoteCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportNotePayload>
+          }
+          createMany: {
+            args: Prisma.ReportNoteCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ReportNoteCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportNotePayload>[]
+          }
+          delete: {
+            args: Prisma.ReportNoteDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportNotePayload>
+          }
+          update: {
+            args: Prisma.ReportNoteUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportNotePayload>
+          }
+          deleteMany: {
+            args: Prisma.ReportNoteDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ReportNoteUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ReportNoteUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportNotePayload>[]
+          }
+          upsert: {
+            args: Prisma.ReportNoteUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportNotePayload>
+          }
+          aggregate: {
+            args: Prisma.ReportNoteAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateReportNote>
+          }
+          groupBy: {
+            args: Prisma.ReportNoteGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ReportNoteGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ReportNoteCountArgs<ExtArgs>
+            result: $Utils.Optional<ReportNoteCountAggregateOutputType> | number
+          }
+        }
+      }
+      ReportStatusChange: {
+        payload: Prisma.$ReportStatusChangePayload<ExtArgs>
+        fields: Prisma.ReportStatusChangeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ReportStatusChangeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportStatusChangePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ReportStatusChangeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportStatusChangePayload>
+          }
+          findFirst: {
+            args: Prisma.ReportStatusChangeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportStatusChangePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ReportStatusChangeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportStatusChangePayload>
+          }
+          findMany: {
+            args: Prisma.ReportStatusChangeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportStatusChangePayload>[]
+          }
+          create: {
+            args: Prisma.ReportStatusChangeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportStatusChangePayload>
+          }
+          createMany: {
+            args: Prisma.ReportStatusChangeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ReportStatusChangeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportStatusChangePayload>[]
+          }
+          delete: {
+            args: Prisma.ReportStatusChangeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportStatusChangePayload>
+          }
+          update: {
+            args: Prisma.ReportStatusChangeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportStatusChangePayload>
+          }
+          deleteMany: {
+            args: Prisma.ReportStatusChangeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ReportStatusChangeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ReportStatusChangeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportStatusChangePayload>[]
+          }
+          upsert: {
+            args: Prisma.ReportStatusChangeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReportStatusChangePayload>
+          }
+          aggregate: {
+            args: Prisma.ReportStatusChangeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateReportStatusChange>
+          }
+          groupBy: {
+            args: Prisma.ReportStatusChangeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ReportStatusChangeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ReportStatusChangeCountArgs<ExtArgs>
+            result: $Utils.Optional<ReportStatusChangeCountAggregateOutputType> | number
+          }
+        }
+      }
+      ModerationAction: {
+        payload: Prisma.$ModerationActionPayload<ExtArgs>
+        fields: Prisma.ModerationActionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ModerationActionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ModerationActionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ModerationActionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ModerationActionPayload>
+          }
+          findFirst: {
+            args: Prisma.ModerationActionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ModerationActionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ModerationActionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ModerationActionPayload>
+          }
+          findMany: {
+            args: Prisma.ModerationActionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ModerationActionPayload>[]
+          }
+          create: {
+            args: Prisma.ModerationActionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ModerationActionPayload>
+          }
+          createMany: {
+            args: Prisma.ModerationActionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ModerationActionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ModerationActionPayload>[]
+          }
+          delete: {
+            args: Prisma.ModerationActionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ModerationActionPayload>
+          }
+          update: {
+            args: Prisma.ModerationActionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ModerationActionPayload>
+          }
+          deleteMany: {
+            args: Prisma.ModerationActionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ModerationActionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ModerationActionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ModerationActionPayload>[]
+          }
+          upsert: {
+            args: Prisma.ModerationActionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ModerationActionPayload>
+          }
+          aggregate: {
+            args: Prisma.ModerationActionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateModerationAction>
+          }
+          groupBy: {
+            args: Prisma.ModerationActionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ModerationActionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ModerationActionCountArgs<ExtArgs>
+            result: $Utils.Optional<ModerationActionCountAggregateOutputType> | number
+          }
+        }
+      }
+      Notification: {
+        payload: Prisma.$NotificationPayload<ExtArgs>
+        fields: Prisma.NotificationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.NotificationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.NotificationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          findFirst: {
+            args: Prisma.NotificationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.NotificationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          findMany: {
+            args: Prisma.NotificationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+          }
+          create: {
+            args: Prisma.NotificationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          createMany: {
+            args: Prisma.NotificationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.NotificationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+          }
+          delete: {
+            args: Prisma.NotificationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          update: {
+            args: Prisma.NotificationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          deleteMany: {
+            args: Prisma.NotificationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.NotificationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.NotificationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+          }
+          upsert: {
+            args: Prisma.NotificationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          aggregate: {
+            args: Prisma.NotificationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateNotification>
+          }
+          groupBy: {
+            args: Prisma.NotificationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<NotificationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.NotificationCountArgs<ExtArgs>
+            result: $Utils.Optional<NotificationCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -2153,6 +2912,7 @@ export namespace Prisma {
     verification?: VerificationOmit
     playerProfile?: PlayerProfileOmit
     match?: MatchOmit
+    matchCorrection?: MatchCorrectionOmit
     matchGame?: MatchGameOmit
     matchPoint?: MatchPointOmit
     matchCommand?: MatchCommandOmit
@@ -2160,6 +2920,12 @@ export namespace Prisma {
     tournamentParticipant?: TournamentParticipantOmit
     tournamentRound?: TournamentRoundOmit
     tournamentFixture?: TournamentFixtureOmit
+    adminAuditLog?: AdminAuditLogOmit
+    userReport?: UserReportOmit
+    reportNote?: ReportNoteOmit
+    reportStatusChange?: ReportStatusChangeOmit
+    moderationAction?: ModerationActionOmit
+    notification?: NotificationOmit
   }
 
   /* Types for Logging */
@@ -2263,6 +3029,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2: number
     tournamentFixturesWon: number
     tournamentFixturesLost: number
+    auditLogs: number
+    auditLogsAsTarget: number
+    reports: number
+    reportsResolved: number
+    moderationActions: number
+    moderationActionsReceived: number
+    notifications: number
+    matchCorrections: number
+    reportNotes: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2289,6 +3064,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: boolean | UserCountOutputTypeCountTournamentFixturesAsPlayer2Args
     tournamentFixturesWon?: boolean | UserCountOutputTypeCountTournamentFixturesWonArgs
     tournamentFixturesLost?: boolean | UserCountOutputTypeCountTournamentFixturesLostArgs
+    auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
+    auditLogsAsTarget?: boolean | UserCountOutputTypeCountAuditLogsAsTargetArgs
+    reports?: boolean | UserCountOutputTypeCountReportsArgs
+    reportsResolved?: boolean | UserCountOutputTypeCountReportsResolvedArgs
+    moderationActions?: boolean | UserCountOutputTypeCountModerationActionsArgs
+    moderationActionsReceived?: boolean | UserCountOutputTypeCountModerationActionsReceivedArgs
+    notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
+    matchCorrections?: boolean | UserCountOutputTypeCountMatchCorrectionsArgs
+    reportNotes?: boolean | UserCountOutputTypeCountReportNotesArgs
   }
 
   // Custom InputTypes
@@ -2463,6 +3247,69 @@ export namespace Prisma {
     where?: TournamentFixtureWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AdminAuditLogWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAuditLogsAsTargetArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AdminAuditLogWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserReportWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountReportsResolvedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserReportWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountModerationActionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ModerationActionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountModerationActionsReceivedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ModerationActionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NotificationWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountMatchCorrectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MatchCorrectionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountReportNotesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ReportNoteWhereInput
+  }
+
 
   /**
    * Count Type MatchCountOutputType
@@ -2472,12 +3319,14 @@ export namespace Prisma {
     games: number
     pointHistory: number
     commands: number
+    corrections: number
   }
 
   export type MatchCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     games?: boolean | MatchCountOutputTypeCountGamesArgs
     pointHistory?: boolean | MatchCountOutputTypeCountPointHistoryArgs
     commands?: boolean | MatchCountOutputTypeCountCommandsArgs
+    corrections?: boolean | MatchCountOutputTypeCountCorrectionsArgs
   }
 
   // Custom InputTypes
@@ -2510,6 +3359,13 @@ export namespace Prisma {
    */
   export type MatchCountOutputTypeCountCommandsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: MatchCommandWhereInput
+  }
+
+  /**
+   * MatchCountOutputType without action
+   */
+  export type MatchCountOutputTypeCountCorrectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MatchCorrectionWhereInput
   }
 
 
@@ -2621,6 +3477,46 @@ export namespace Prisma {
    */
   export type TournamentRoundCountOutputTypeCountFixturesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TournamentFixtureWhereInput
+  }
+
+
+  /**
+   * Count Type UserReportCountOutputType
+   */
+
+  export type UserReportCountOutputType = {
+    notes: number
+    statusHistory: number
+  }
+
+  export type UserReportCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    notes?: boolean | UserReportCountOutputTypeCountNotesArgs
+    statusHistory?: boolean | UserReportCountOutputTypeCountStatusHistoryArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * UserReportCountOutputType without action
+   */
+  export type UserReportCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserReportCountOutputType
+     */
+    select?: UserReportCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * UserReportCountOutputType without action
+   */
+  export type UserReportCountOutputTypeCountNotesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ReportNoteWhereInput
+  }
+
+  /**
+   * UserReportCountOutputType without action
+   */
+  export type UserReportCountOutputTypeCountStatusHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ReportStatusChangeWhereInput
   }
 
 
@@ -3640,6 +4536,11 @@ export namespace Prisma {
     emailVerified: boolean | null
     image: string | null
     role: $Enums.PlayerRole | null
+    status: $Enums.UserAccountStatus | null
+    suspendedUntil: Date | null
+    suspensionReason: string | null
+    deletedAt: Date | null
+    lastActiveAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3651,6 +4552,11 @@ export namespace Prisma {
     emailVerified: boolean | null
     image: string | null
     role: $Enums.PlayerRole | null
+    status: $Enums.UserAccountStatus | null
+    suspendedUntil: Date | null
+    suspensionReason: string | null
+    deletedAt: Date | null
+    lastActiveAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3662,6 +4568,11 @@ export namespace Prisma {
     emailVerified: number
     image: number
     role: number
+    status: number
+    suspendedUntil: number
+    suspensionReason: number
+    deletedAt: number
+    lastActiveAt: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -3675,6 +4586,11 @@ export namespace Prisma {
     emailVerified?: true
     image?: true
     role?: true
+    status?: true
+    suspendedUntil?: true
+    suspensionReason?: true
+    deletedAt?: true
+    lastActiveAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3686,6 +4602,11 @@ export namespace Prisma {
     emailVerified?: true
     image?: true
     role?: true
+    status?: true
+    suspendedUntil?: true
+    suspensionReason?: true
+    deletedAt?: true
+    lastActiveAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3697,6 +4618,11 @@ export namespace Prisma {
     emailVerified?: true
     image?: true
     role?: true
+    status?: true
+    suspendedUntil?: true
+    suspensionReason?: true
+    deletedAt?: true
+    lastActiveAt?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -3781,6 +4707,11 @@ export namespace Prisma {
     emailVerified: boolean
     image: string | null
     role: $Enums.PlayerRole
+    status: $Enums.UserAccountStatus
+    suspendedUntil: Date | null
+    suspensionReason: string | null
+    deletedAt: Date | null
+    lastActiveAt: Date | null
     createdAt: Date
     updatedAt: Date
     _count: UserCountAggregateOutputType | null
@@ -3809,6 +4740,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: boolean
     role?: boolean
+    status?: boolean
+    suspendedUntil?: boolean
+    suspensionReason?: boolean
+    deletedAt?: boolean
+    lastActiveAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     sessions?: boolean | User$sessionsArgs<ExtArgs>
@@ -3835,6 +4771,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: boolean | User$tournamentFixturesAsPlayer2Args<ExtArgs>
     tournamentFixturesWon?: boolean | User$tournamentFixturesWonArgs<ExtArgs>
     tournamentFixturesLost?: boolean | User$tournamentFixturesLostArgs<ExtArgs>
+    auditLogs?: boolean | User$auditLogsArgs<ExtArgs>
+    auditLogsAsTarget?: boolean | User$auditLogsAsTargetArgs<ExtArgs>
+    reports?: boolean | User$reportsArgs<ExtArgs>
+    reportsResolved?: boolean | User$reportsResolvedArgs<ExtArgs>
+    moderationActions?: boolean | User$moderationActionsArgs<ExtArgs>
+    moderationActionsReceived?: boolean | User$moderationActionsReceivedArgs<ExtArgs>
+    notifications?: boolean | User$notificationsArgs<ExtArgs>
+    matchCorrections?: boolean | User$matchCorrectionsArgs<ExtArgs>
+    reportNotes?: boolean | User$reportNotesArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -3845,6 +4790,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: boolean
     role?: boolean
+    status?: boolean
+    suspendedUntil?: boolean
+    suspensionReason?: boolean
+    deletedAt?: boolean
+    lastActiveAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["user"]>
@@ -3856,6 +4806,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: boolean
     role?: boolean
+    status?: boolean
+    suspendedUntil?: boolean
+    suspensionReason?: boolean
+    deletedAt?: boolean
+    lastActiveAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["user"]>
@@ -3867,11 +4822,16 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: boolean
     role?: boolean
+    status?: boolean
+    suspendedUntil?: boolean
+    suspensionReason?: boolean
+    deletedAt?: boolean
+    lastActiveAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "role" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "role" | "status" | "suspendedUntil" | "suspensionReason" | "deletedAt" | "lastActiveAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     sessions?: boolean | User$sessionsArgs<ExtArgs>
     accounts?: boolean | User$accountsArgs<ExtArgs>
@@ -3897,6 +4857,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: boolean | User$tournamentFixturesAsPlayer2Args<ExtArgs>
     tournamentFixturesWon?: boolean | User$tournamentFixturesWonArgs<ExtArgs>
     tournamentFixturesLost?: boolean | User$tournamentFixturesLostArgs<ExtArgs>
+    auditLogs?: boolean | User$auditLogsArgs<ExtArgs>
+    auditLogsAsTarget?: boolean | User$auditLogsAsTargetArgs<ExtArgs>
+    reports?: boolean | User$reportsArgs<ExtArgs>
+    reportsResolved?: boolean | User$reportsResolvedArgs<ExtArgs>
+    moderationActions?: boolean | User$moderationActionsArgs<ExtArgs>
+    moderationActionsReceived?: boolean | User$moderationActionsReceivedArgs<ExtArgs>
+    notifications?: boolean | User$notificationsArgs<ExtArgs>
+    matchCorrections?: boolean | User$matchCorrectionsArgs<ExtArgs>
+    reportNotes?: boolean | User$reportNotesArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -3929,6 +4898,15 @@ export namespace Prisma {
       tournamentFixturesAsPlayer2: Prisma.$TournamentFixturePayload<ExtArgs>[]
       tournamentFixturesWon: Prisma.$TournamentFixturePayload<ExtArgs>[]
       tournamentFixturesLost: Prisma.$TournamentFixturePayload<ExtArgs>[]
+      auditLogs: Prisma.$AdminAuditLogPayload<ExtArgs>[]
+      auditLogsAsTarget: Prisma.$AdminAuditLogPayload<ExtArgs>[]
+      reports: Prisma.$UserReportPayload<ExtArgs>[]
+      reportsResolved: Prisma.$UserReportPayload<ExtArgs>[]
+      moderationActions: Prisma.$ModerationActionPayload<ExtArgs>[]
+      moderationActionsReceived: Prisma.$ModerationActionPayload<ExtArgs>[]
+      notifications: Prisma.$NotificationPayload<ExtArgs>[]
+      matchCorrections: Prisma.$MatchCorrectionPayload<ExtArgs>[]
+      reportNotes: Prisma.$ReportNotePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -3937,6 +4915,11 @@ export namespace Prisma {
       emailVerified: boolean
       image: string | null
       role: $Enums.PlayerRole
+      status: $Enums.UserAccountStatus
+      suspendedUntil: Date | null
+      suspensionReason: string | null
+      deletedAt: Date | null
+      lastActiveAt: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["user"]>
@@ -4357,6 +5340,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2<T extends User$tournamentFixturesAsPlayer2Args<ExtArgs> = {}>(args?: Subset<T, User$tournamentFixturesAsPlayer2Args<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TournamentFixturePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tournamentFixturesWon<T extends User$tournamentFixturesWonArgs<ExtArgs> = {}>(args?: Subset<T, User$tournamentFixturesWonArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TournamentFixturePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tournamentFixturesLost<T extends User$tournamentFixturesLostArgs<ExtArgs> = {}>(args?: Subset<T, User$tournamentFixturesLostArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TournamentFixturePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    auditLogs<T extends User$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    auditLogsAsTarget<T extends User$auditLogsAsTargetArgs<ExtArgs> = {}>(args?: Subset<T, User$auditLogsAsTargetArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    reports<T extends User$reportsArgs<ExtArgs> = {}>(args?: Subset<T, User$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    reportsResolved<T extends User$reportsResolvedArgs<ExtArgs> = {}>(args?: Subset<T, User$reportsResolvedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    moderationActions<T extends User$moderationActionsArgs<ExtArgs> = {}>(args?: Subset<T, User$moderationActionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ModerationActionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    moderationActionsReceived<T extends User$moderationActionsReceivedArgs<ExtArgs> = {}>(args?: Subset<T, User$moderationActionsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ModerationActionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    notifications<T extends User$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    matchCorrections<T extends User$matchCorrectionsArgs<ExtArgs> = {}>(args?: Subset<T, User$matchCorrectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchCorrectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    reportNotes<T extends User$reportNotesArgs<ExtArgs> = {}>(args?: Subset<T, User$reportNotesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReportNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4392,6 +5384,11 @@ export namespace Prisma {
     readonly emailVerified: FieldRef<"User", 'Boolean'>
     readonly image: FieldRef<"User", 'String'>
     readonly role: FieldRef<"User", 'PlayerRole'>
+    readonly status: FieldRef<"User", 'UserAccountStatus'>
+    readonly suspendedUntil: FieldRef<"User", 'DateTime'>
+    readonly suspensionReason: FieldRef<"User", 'String'>
+    readonly deletedAt: FieldRef<"User", 'DateTime'>
+    readonly lastActiveAt: FieldRef<"User", 'DateTime'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
   }
@@ -5350,6 +6347,222 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: TournamentFixtureScalarFieldEnum | TournamentFixtureScalarFieldEnum[]
+  }
+
+  /**
+   * User.auditLogs
+   */
+  export type User$auditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminAuditLog
+     */
+    select?: AdminAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminAuditLog
+     */
+    omit?: AdminAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminAuditLogInclude<ExtArgs> | null
+    where?: AdminAuditLogWhereInput
+    orderBy?: AdminAuditLogOrderByWithRelationInput | AdminAuditLogOrderByWithRelationInput[]
+    cursor?: AdminAuditLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AdminAuditLogScalarFieldEnum | AdminAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * User.auditLogsAsTarget
+   */
+  export type User$auditLogsAsTargetArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminAuditLog
+     */
+    select?: AdminAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminAuditLog
+     */
+    omit?: AdminAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminAuditLogInclude<ExtArgs> | null
+    where?: AdminAuditLogWhereInput
+    orderBy?: AdminAuditLogOrderByWithRelationInput | AdminAuditLogOrderByWithRelationInput[]
+    cursor?: AdminAuditLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AdminAuditLogScalarFieldEnum | AdminAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * User.reports
+   */
+  export type User$reportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserReport
+     */
+    select?: UserReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserReport
+     */
+    omit?: UserReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserReportInclude<ExtArgs> | null
+    where?: UserReportWhereInput
+    orderBy?: UserReportOrderByWithRelationInput | UserReportOrderByWithRelationInput[]
+    cursor?: UserReportWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UserReportScalarFieldEnum | UserReportScalarFieldEnum[]
+  }
+
+  /**
+   * User.reportsResolved
+   */
+  export type User$reportsResolvedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserReport
+     */
+    select?: UserReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserReport
+     */
+    omit?: UserReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserReportInclude<ExtArgs> | null
+    where?: UserReportWhereInput
+    orderBy?: UserReportOrderByWithRelationInput | UserReportOrderByWithRelationInput[]
+    cursor?: UserReportWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UserReportScalarFieldEnum | UserReportScalarFieldEnum[]
+  }
+
+  /**
+   * User.moderationActions
+   */
+  export type User$moderationActionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ModerationAction
+     */
+    select?: ModerationActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ModerationAction
+     */
+    omit?: ModerationActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ModerationActionInclude<ExtArgs> | null
+    where?: ModerationActionWhereInput
+    orderBy?: ModerationActionOrderByWithRelationInput | ModerationActionOrderByWithRelationInput[]
+    cursor?: ModerationActionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ModerationActionScalarFieldEnum | ModerationActionScalarFieldEnum[]
+  }
+
+  /**
+   * User.moderationActionsReceived
+   */
+  export type User$moderationActionsReceivedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ModerationAction
+     */
+    select?: ModerationActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ModerationAction
+     */
+    omit?: ModerationActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ModerationActionInclude<ExtArgs> | null
+    where?: ModerationActionWhereInput
+    orderBy?: ModerationActionOrderByWithRelationInput | ModerationActionOrderByWithRelationInput[]
+    cursor?: ModerationActionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ModerationActionScalarFieldEnum | ModerationActionScalarFieldEnum[]
+  }
+
+  /**
+   * User.notifications
+   */
+  export type User$notificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    where?: NotificationWhereInput
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    cursor?: NotificationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * User.matchCorrections
+   */
+  export type User$matchCorrectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchCorrection
+     */
+    select?: MatchCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchCorrection
+     */
+    omit?: MatchCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchCorrectionInclude<ExtArgs> | null
+    where?: MatchCorrectionWhereInput
+    orderBy?: MatchCorrectionOrderByWithRelationInput | MatchCorrectionOrderByWithRelationInput[]
+    cursor?: MatchCorrectionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MatchCorrectionScalarFieldEnum | MatchCorrectionScalarFieldEnum[]
+  }
+
+  /**
+   * User.reportNotes
+   */
+  export type User$reportNotesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportNote
+     */
+    select?: ReportNoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportNote
+     */
+    omit?: ReportNoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportNoteInclude<ExtArgs> | null
+    where?: ReportNoteWhereInput
+    orderBy?: ReportNoteOrderByWithRelationInput | ReportNoteOrderByWithRelationInput[]
+    cursor?: ReportNoteWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ReportNoteScalarFieldEnum | ReportNoteScalarFieldEnum[]
   }
 
   /**
@@ -9978,6 +11191,8 @@ export namespace Prisma {
     location: string | null
     notes: string | null
     status: $Enums.MatchStatus | null
+    reviewState: $Enums.MatchReviewState | null
+    adminNote: string | null
     startedAt: Date | null
     completedAt: Date | null
     abandonedAt: Date | null
@@ -10005,6 +11220,8 @@ export namespace Prisma {
     location: string | null
     notes: string | null
     status: $Enums.MatchStatus | null
+    reviewState: $Enums.MatchReviewState | null
+    adminNote: string | null
     startedAt: Date | null
     completedAt: Date | null
     abandonedAt: Date | null
@@ -10032,6 +11249,8 @@ export namespace Prisma {
     location: number
     notes: number
     status: number
+    reviewState: number
+    adminNote: number
     startedAt: number
     completedAt: number
     abandonedAt: number
@@ -10081,6 +11300,8 @@ export namespace Prisma {
     location?: true
     notes?: true
     status?: true
+    reviewState?: true
+    adminNote?: true
     startedAt?: true
     completedAt?: true
     abandonedAt?: true
@@ -10108,6 +11329,8 @@ export namespace Prisma {
     location?: true
     notes?: true
     status?: true
+    reviewState?: true
+    adminNote?: true
     startedAt?: true
     completedAt?: true
     abandonedAt?: true
@@ -10135,6 +11358,8 @@ export namespace Prisma {
     location?: true
     notes?: true
     status?: true
+    reviewState?: true
+    adminNote?: true
     startedAt?: true
     completedAt?: true
     abandonedAt?: true
@@ -10249,6 +11474,8 @@ export namespace Prisma {
     location: string | null
     notes: string | null
     status: $Enums.MatchStatus
+    reviewState: $Enums.MatchReviewState
+    adminNote: string | null
     startedAt: Date | null
     completedAt: Date | null
     abandonedAt: Date | null
@@ -10295,6 +11522,8 @@ export namespace Prisma {
     location?: boolean
     notes?: boolean
     status?: boolean
+    reviewState?: boolean
+    adminNote?: boolean
     startedAt?: boolean
     completedAt?: boolean
     abandonedAt?: boolean
@@ -10317,6 +11546,7 @@ export namespace Prisma {
     pointHistory?: boolean | Match$pointHistoryArgs<ExtArgs>
     commands?: boolean | Match$commandsArgs<ExtArgs>
     tournamentFixture?: boolean | Match$tournamentFixtureArgs<ExtArgs>
+    corrections?: boolean | Match$correctionsArgs<ExtArgs>
     _count?: boolean | MatchCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["match"]>
 
@@ -10332,6 +11562,8 @@ export namespace Prisma {
     location?: boolean
     notes?: boolean
     status?: boolean
+    reviewState?: boolean
+    adminNote?: boolean
     startedAt?: boolean
     completedAt?: boolean
     abandonedAt?: boolean
@@ -10364,6 +11596,8 @@ export namespace Prisma {
     location?: boolean
     notes?: boolean
     status?: boolean
+    reviewState?: boolean
+    adminNote?: boolean
     startedAt?: boolean
     completedAt?: boolean
     abandonedAt?: boolean
@@ -10396,6 +11630,8 @@ export namespace Prisma {
     location?: boolean
     notes?: boolean
     status?: boolean
+    reviewState?: boolean
+    adminNote?: boolean
     startedAt?: boolean
     completedAt?: boolean
     abandonedAt?: boolean
@@ -10411,7 +11647,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type MatchOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "requestId" | "createdById" | "player1Id" | "player2Id" | "matchType" | "bestOf" | "scheduledAt" | "location" | "notes" | "status" | "startedAt" | "completedAt" | "abandonedAt" | "durationSeconds" | "winnerId" | "loserId" | "player1GamesWon" | "player2GamesWon" | "player1TotalPoints" | "player2TotalPoints" | "version" | "createdAt" | "updatedAt", ExtArgs["result"]["match"]>
+  export type MatchOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "requestId" | "createdById" | "player1Id" | "player2Id" | "matchType" | "bestOf" | "scheduledAt" | "location" | "notes" | "status" | "reviewState" | "adminNote" | "startedAt" | "completedAt" | "abandonedAt" | "durationSeconds" | "winnerId" | "loserId" | "player1GamesWon" | "player2GamesWon" | "player1TotalPoints" | "player2TotalPoints" | "version" | "createdAt" | "updatedAt", ExtArgs["result"]["match"]>
   export type MatchInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     player1?: boolean | UserDefaultArgs<ExtArgs>
@@ -10422,6 +11658,7 @@ export namespace Prisma {
     pointHistory?: boolean | Match$pointHistoryArgs<ExtArgs>
     commands?: boolean | Match$commandsArgs<ExtArgs>
     tournamentFixture?: boolean | Match$tournamentFixtureArgs<ExtArgs>
+    corrections?: boolean | Match$correctionsArgs<ExtArgs>
     _count?: boolean | MatchCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type MatchIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -10451,6 +11688,7 @@ export namespace Prisma {
       pointHistory: Prisma.$MatchPointPayload<ExtArgs>[]
       commands: Prisma.$MatchCommandPayload<ExtArgs>[]
       tournamentFixture: Prisma.$TournamentFixturePayload<ExtArgs> | null
+      corrections: Prisma.$MatchCorrectionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -10464,6 +11702,8 @@ export namespace Prisma {
       location: string | null
       notes: string | null
       status: $Enums.MatchStatus
+      reviewState: $Enums.MatchReviewState
+      adminNote: string | null
       startedAt: Date | null
       completedAt: Date | null
       abandonedAt: Date | null
@@ -10880,6 +12120,7 @@ export namespace Prisma {
     pointHistory<T extends Match$pointHistoryArgs<ExtArgs> = {}>(args?: Subset<T, Match$pointHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchPointPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     commands<T extends Match$commandsArgs<ExtArgs> = {}>(args?: Subset<T, Match$commandsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchCommandPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tournamentFixture<T extends Match$tournamentFixtureArgs<ExtArgs> = {}>(args?: Subset<T, Match$tournamentFixtureArgs<ExtArgs>>): Prisma__TournamentFixtureClient<$Result.GetResult<Prisma.$TournamentFixturePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    corrections<T extends Match$correctionsArgs<ExtArgs> = {}>(args?: Subset<T, Match$correctionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchCorrectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10920,6 +12161,8 @@ export namespace Prisma {
     readonly location: FieldRef<"Match", 'String'>
     readonly notes: FieldRef<"Match", 'String'>
     readonly status: FieldRef<"Match", 'MatchStatus'>
+    readonly reviewState: FieldRef<"Match", 'MatchReviewState'>
+    readonly adminNote: FieldRef<"Match", 'String'>
     readonly startedAt: FieldRef<"Match", 'DateTime'>
     readonly completedAt: FieldRef<"Match", 'DateTime'>
     readonly abandonedAt: FieldRef<"Match", 'DateTime'>
@@ -11458,6 +12701,30 @@ export namespace Prisma {
   }
 
   /**
+   * Match.corrections
+   */
+  export type Match$correctionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchCorrection
+     */
+    select?: MatchCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchCorrection
+     */
+    omit?: MatchCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchCorrectionInclude<ExtArgs> | null
+    where?: MatchCorrectionWhereInput
+    orderBy?: MatchCorrectionOrderByWithRelationInput | MatchCorrectionOrderByWithRelationInput[]
+    cursor?: MatchCorrectionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MatchCorrectionScalarFieldEnum | MatchCorrectionScalarFieldEnum[]
+  }
+
+  /**
    * Match without action
    */
   export type MatchDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -11473,6 +12740,1098 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: MatchInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model MatchCorrection
+   */
+
+  export type AggregateMatchCorrection = {
+    _count: MatchCorrectionCountAggregateOutputType | null
+    _min: MatchCorrectionMinAggregateOutputType | null
+    _max: MatchCorrectionMaxAggregateOutputType | null
+  }
+
+  export type MatchCorrectionMinAggregateOutputType = {
+    id: string | null
+    matchId: string | null
+    adminId: string | null
+    reason: string | null
+    previousResult: string | null
+    newResult: string | null
+    createdAt: Date | null
+  }
+
+  export type MatchCorrectionMaxAggregateOutputType = {
+    id: string | null
+    matchId: string | null
+    adminId: string | null
+    reason: string | null
+    previousResult: string | null
+    newResult: string | null
+    createdAt: Date | null
+  }
+
+  export type MatchCorrectionCountAggregateOutputType = {
+    id: number
+    matchId: number
+    adminId: number
+    reason: number
+    previousResult: number
+    newResult: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type MatchCorrectionMinAggregateInputType = {
+    id?: true
+    matchId?: true
+    adminId?: true
+    reason?: true
+    previousResult?: true
+    newResult?: true
+    createdAt?: true
+  }
+
+  export type MatchCorrectionMaxAggregateInputType = {
+    id?: true
+    matchId?: true
+    adminId?: true
+    reason?: true
+    previousResult?: true
+    newResult?: true
+    createdAt?: true
+  }
+
+  export type MatchCorrectionCountAggregateInputType = {
+    id?: true
+    matchId?: true
+    adminId?: true
+    reason?: true
+    previousResult?: true
+    newResult?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type MatchCorrectionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MatchCorrection to aggregate.
+     */
+    where?: MatchCorrectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatchCorrections to fetch.
+     */
+    orderBy?: MatchCorrectionOrderByWithRelationInput | MatchCorrectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MatchCorrectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatchCorrections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatchCorrections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MatchCorrections
+    **/
+    _count?: true | MatchCorrectionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MatchCorrectionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MatchCorrectionMaxAggregateInputType
+  }
+
+  export type GetMatchCorrectionAggregateType<T extends MatchCorrectionAggregateArgs> = {
+        [P in keyof T & keyof AggregateMatchCorrection]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMatchCorrection[P]>
+      : GetScalarType<T[P], AggregateMatchCorrection[P]>
+  }
+
+
+
+
+  export type MatchCorrectionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MatchCorrectionWhereInput
+    orderBy?: MatchCorrectionOrderByWithAggregationInput | MatchCorrectionOrderByWithAggregationInput[]
+    by: MatchCorrectionScalarFieldEnum[] | MatchCorrectionScalarFieldEnum
+    having?: MatchCorrectionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MatchCorrectionCountAggregateInputType | true
+    _min?: MatchCorrectionMinAggregateInputType
+    _max?: MatchCorrectionMaxAggregateInputType
+  }
+
+  export type MatchCorrectionGroupByOutputType = {
+    id: string
+    matchId: string
+    adminId: string
+    reason: string
+    previousResult: string
+    newResult: string
+    createdAt: Date
+    _count: MatchCorrectionCountAggregateOutputType | null
+    _min: MatchCorrectionMinAggregateOutputType | null
+    _max: MatchCorrectionMaxAggregateOutputType | null
+  }
+
+  type GetMatchCorrectionGroupByPayload<T extends MatchCorrectionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MatchCorrectionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MatchCorrectionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MatchCorrectionGroupByOutputType[P]>
+            : GetScalarType<T[P], MatchCorrectionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MatchCorrectionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    matchId?: boolean
+    adminId?: boolean
+    reason?: boolean
+    previousResult?: boolean
+    newResult?: boolean
+    createdAt?: boolean
+    match?: boolean | MatchDefaultArgs<ExtArgs>
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["matchCorrection"]>
+
+  export type MatchCorrectionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    matchId?: boolean
+    adminId?: boolean
+    reason?: boolean
+    previousResult?: boolean
+    newResult?: boolean
+    createdAt?: boolean
+    match?: boolean | MatchDefaultArgs<ExtArgs>
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["matchCorrection"]>
+
+  export type MatchCorrectionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    matchId?: boolean
+    adminId?: boolean
+    reason?: boolean
+    previousResult?: boolean
+    newResult?: boolean
+    createdAt?: boolean
+    match?: boolean | MatchDefaultArgs<ExtArgs>
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["matchCorrection"]>
+
+  export type MatchCorrectionSelectScalar = {
+    id?: boolean
+    matchId?: boolean
+    adminId?: boolean
+    reason?: boolean
+    previousResult?: boolean
+    newResult?: boolean
+    createdAt?: boolean
+  }
+
+  export type MatchCorrectionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "matchId" | "adminId" | "reason" | "previousResult" | "newResult" | "createdAt", ExtArgs["result"]["matchCorrection"]>
+  export type MatchCorrectionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    match?: boolean | MatchDefaultArgs<ExtArgs>
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type MatchCorrectionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    match?: boolean | MatchDefaultArgs<ExtArgs>
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type MatchCorrectionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    match?: boolean | MatchDefaultArgs<ExtArgs>
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $MatchCorrectionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MatchCorrection"
+    objects: {
+      match: Prisma.$MatchPayload<ExtArgs>
+      admin: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      matchId: string
+      adminId: string
+      reason: string
+      previousResult: string
+      newResult: string
+      createdAt: Date
+    }, ExtArgs["result"]["matchCorrection"]>
+    composites: {}
+  }
+
+  type MatchCorrectionGetPayload<S extends boolean | null | undefined | MatchCorrectionDefaultArgs> = $Result.GetResult<Prisma.$MatchCorrectionPayload, S>
+
+  type MatchCorrectionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MatchCorrectionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MatchCorrectionCountAggregateInputType | true
+    }
+
+  export interface MatchCorrectionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MatchCorrection'], meta: { name: 'MatchCorrection' } }
+    /**
+     * Find zero or one MatchCorrection that matches the filter.
+     * @param {MatchCorrectionFindUniqueArgs} args - Arguments to find a MatchCorrection
+     * @example
+     * // Get one MatchCorrection
+     * const matchCorrection = await prisma.matchCorrection.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MatchCorrectionFindUniqueArgs>(args: SelectSubset<T, MatchCorrectionFindUniqueArgs<ExtArgs>>): Prisma__MatchCorrectionClient<$Result.GetResult<Prisma.$MatchCorrectionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MatchCorrection that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MatchCorrectionFindUniqueOrThrowArgs} args - Arguments to find a MatchCorrection
+     * @example
+     * // Get one MatchCorrection
+     * const matchCorrection = await prisma.matchCorrection.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MatchCorrectionFindUniqueOrThrowArgs>(args: SelectSubset<T, MatchCorrectionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MatchCorrectionClient<$Result.GetResult<Prisma.$MatchCorrectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MatchCorrection that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatchCorrectionFindFirstArgs} args - Arguments to find a MatchCorrection
+     * @example
+     * // Get one MatchCorrection
+     * const matchCorrection = await prisma.matchCorrection.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MatchCorrectionFindFirstArgs>(args?: SelectSubset<T, MatchCorrectionFindFirstArgs<ExtArgs>>): Prisma__MatchCorrectionClient<$Result.GetResult<Prisma.$MatchCorrectionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MatchCorrection that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatchCorrectionFindFirstOrThrowArgs} args - Arguments to find a MatchCorrection
+     * @example
+     * // Get one MatchCorrection
+     * const matchCorrection = await prisma.matchCorrection.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MatchCorrectionFindFirstOrThrowArgs>(args?: SelectSubset<T, MatchCorrectionFindFirstOrThrowArgs<ExtArgs>>): Prisma__MatchCorrectionClient<$Result.GetResult<Prisma.$MatchCorrectionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MatchCorrections that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatchCorrectionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MatchCorrections
+     * const matchCorrections = await prisma.matchCorrection.findMany()
+     * 
+     * // Get first 10 MatchCorrections
+     * const matchCorrections = await prisma.matchCorrection.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const matchCorrectionWithIdOnly = await prisma.matchCorrection.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MatchCorrectionFindManyArgs>(args?: SelectSubset<T, MatchCorrectionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchCorrectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MatchCorrection.
+     * @param {MatchCorrectionCreateArgs} args - Arguments to create a MatchCorrection.
+     * @example
+     * // Create one MatchCorrection
+     * const MatchCorrection = await prisma.matchCorrection.create({
+     *   data: {
+     *     // ... data to create a MatchCorrection
+     *   }
+     * })
+     * 
+     */
+    create<T extends MatchCorrectionCreateArgs>(args: SelectSubset<T, MatchCorrectionCreateArgs<ExtArgs>>): Prisma__MatchCorrectionClient<$Result.GetResult<Prisma.$MatchCorrectionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MatchCorrections.
+     * @param {MatchCorrectionCreateManyArgs} args - Arguments to create many MatchCorrections.
+     * @example
+     * // Create many MatchCorrections
+     * const matchCorrection = await prisma.matchCorrection.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MatchCorrectionCreateManyArgs>(args?: SelectSubset<T, MatchCorrectionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MatchCorrections and returns the data saved in the database.
+     * @param {MatchCorrectionCreateManyAndReturnArgs} args - Arguments to create many MatchCorrections.
+     * @example
+     * // Create many MatchCorrections
+     * const matchCorrection = await prisma.matchCorrection.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MatchCorrections and only return the `id`
+     * const matchCorrectionWithIdOnly = await prisma.matchCorrection.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MatchCorrectionCreateManyAndReturnArgs>(args?: SelectSubset<T, MatchCorrectionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchCorrectionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a MatchCorrection.
+     * @param {MatchCorrectionDeleteArgs} args - Arguments to delete one MatchCorrection.
+     * @example
+     * // Delete one MatchCorrection
+     * const MatchCorrection = await prisma.matchCorrection.delete({
+     *   where: {
+     *     // ... filter to delete one MatchCorrection
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MatchCorrectionDeleteArgs>(args: SelectSubset<T, MatchCorrectionDeleteArgs<ExtArgs>>): Prisma__MatchCorrectionClient<$Result.GetResult<Prisma.$MatchCorrectionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MatchCorrection.
+     * @param {MatchCorrectionUpdateArgs} args - Arguments to update one MatchCorrection.
+     * @example
+     * // Update one MatchCorrection
+     * const matchCorrection = await prisma.matchCorrection.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MatchCorrectionUpdateArgs>(args: SelectSubset<T, MatchCorrectionUpdateArgs<ExtArgs>>): Prisma__MatchCorrectionClient<$Result.GetResult<Prisma.$MatchCorrectionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MatchCorrections.
+     * @param {MatchCorrectionDeleteManyArgs} args - Arguments to filter MatchCorrections to delete.
+     * @example
+     * // Delete a few MatchCorrections
+     * const { count } = await prisma.matchCorrection.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MatchCorrectionDeleteManyArgs>(args?: SelectSubset<T, MatchCorrectionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MatchCorrections.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatchCorrectionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MatchCorrections
+     * const matchCorrection = await prisma.matchCorrection.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MatchCorrectionUpdateManyArgs>(args: SelectSubset<T, MatchCorrectionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MatchCorrections and returns the data updated in the database.
+     * @param {MatchCorrectionUpdateManyAndReturnArgs} args - Arguments to update many MatchCorrections.
+     * @example
+     * // Update many MatchCorrections
+     * const matchCorrection = await prisma.matchCorrection.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more MatchCorrections and only return the `id`
+     * const matchCorrectionWithIdOnly = await prisma.matchCorrection.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MatchCorrectionUpdateManyAndReturnArgs>(args: SelectSubset<T, MatchCorrectionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchCorrectionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one MatchCorrection.
+     * @param {MatchCorrectionUpsertArgs} args - Arguments to update or create a MatchCorrection.
+     * @example
+     * // Update or create a MatchCorrection
+     * const matchCorrection = await prisma.matchCorrection.upsert({
+     *   create: {
+     *     // ... data to create a MatchCorrection
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MatchCorrection we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MatchCorrectionUpsertArgs>(args: SelectSubset<T, MatchCorrectionUpsertArgs<ExtArgs>>): Prisma__MatchCorrectionClient<$Result.GetResult<Prisma.$MatchCorrectionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MatchCorrections.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatchCorrectionCountArgs} args - Arguments to filter MatchCorrections to count.
+     * @example
+     * // Count the number of MatchCorrections
+     * const count = await prisma.matchCorrection.count({
+     *   where: {
+     *     // ... the filter for the MatchCorrections we want to count
+     *   }
+     * })
+    **/
+    count<T extends MatchCorrectionCountArgs>(
+      args?: Subset<T, MatchCorrectionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MatchCorrectionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MatchCorrection.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatchCorrectionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MatchCorrectionAggregateArgs>(args: Subset<T, MatchCorrectionAggregateArgs>): Prisma.PrismaPromise<GetMatchCorrectionAggregateType<T>>
+
+    /**
+     * Group by MatchCorrection.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatchCorrectionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MatchCorrectionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MatchCorrectionGroupByArgs['orderBy'] }
+        : { orderBy?: MatchCorrectionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MatchCorrectionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMatchCorrectionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MatchCorrection model
+   */
+  readonly fields: MatchCorrectionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MatchCorrection.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MatchCorrectionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    match<T extends MatchDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MatchDefaultArgs<ExtArgs>>): Prisma__MatchClient<$Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    admin<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MatchCorrection model
+   */
+  interface MatchCorrectionFieldRefs {
+    readonly id: FieldRef<"MatchCorrection", 'String'>
+    readonly matchId: FieldRef<"MatchCorrection", 'String'>
+    readonly adminId: FieldRef<"MatchCorrection", 'String'>
+    readonly reason: FieldRef<"MatchCorrection", 'String'>
+    readonly previousResult: FieldRef<"MatchCorrection", 'String'>
+    readonly newResult: FieldRef<"MatchCorrection", 'String'>
+    readonly createdAt: FieldRef<"MatchCorrection", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MatchCorrection findUnique
+   */
+  export type MatchCorrectionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchCorrection
+     */
+    select?: MatchCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchCorrection
+     */
+    omit?: MatchCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchCorrectionInclude<ExtArgs> | null
+    /**
+     * Filter, which MatchCorrection to fetch.
+     */
+    where: MatchCorrectionWhereUniqueInput
+  }
+
+  /**
+   * MatchCorrection findUniqueOrThrow
+   */
+  export type MatchCorrectionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchCorrection
+     */
+    select?: MatchCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchCorrection
+     */
+    omit?: MatchCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchCorrectionInclude<ExtArgs> | null
+    /**
+     * Filter, which MatchCorrection to fetch.
+     */
+    where: MatchCorrectionWhereUniqueInput
+  }
+
+  /**
+   * MatchCorrection findFirst
+   */
+  export type MatchCorrectionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchCorrection
+     */
+    select?: MatchCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchCorrection
+     */
+    omit?: MatchCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchCorrectionInclude<ExtArgs> | null
+    /**
+     * Filter, which MatchCorrection to fetch.
+     */
+    where?: MatchCorrectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatchCorrections to fetch.
+     */
+    orderBy?: MatchCorrectionOrderByWithRelationInput | MatchCorrectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MatchCorrections.
+     */
+    cursor?: MatchCorrectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatchCorrections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatchCorrections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MatchCorrections.
+     */
+    distinct?: MatchCorrectionScalarFieldEnum | MatchCorrectionScalarFieldEnum[]
+  }
+
+  /**
+   * MatchCorrection findFirstOrThrow
+   */
+  export type MatchCorrectionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchCorrection
+     */
+    select?: MatchCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchCorrection
+     */
+    omit?: MatchCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchCorrectionInclude<ExtArgs> | null
+    /**
+     * Filter, which MatchCorrection to fetch.
+     */
+    where?: MatchCorrectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatchCorrections to fetch.
+     */
+    orderBy?: MatchCorrectionOrderByWithRelationInput | MatchCorrectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MatchCorrections.
+     */
+    cursor?: MatchCorrectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatchCorrections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatchCorrections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MatchCorrections.
+     */
+    distinct?: MatchCorrectionScalarFieldEnum | MatchCorrectionScalarFieldEnum[]
+  }
+
+  /**
+   * MatchCorrection findMany
+   */
+  export type MatchCorrectionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchCorrection
+     */
+    select?: MatchCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchCorrection
+     */
+    omit?: MatchCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchCorrectionInclude<ExtArgs> | null
+    /**
+     * Filter, which MatchCorrections to fetch.
+     */
+    where?: MatchCorrectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatchCorrections to fetch.
+     */
+    orderBy?: MatchCorrectionOrderByWithRelationInput | MatchCorrectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MatchCorrections.
+     */
+    cursor?: MatchCorrectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatchCorrections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatchCorrections.
+     */
+    skip?: number
+    distinct?: MatchCorrectionScalarFieldEnum | MatchCorrectionScalarFieldEnum[]
+  }
+
+  /**
+   * MatchCorrection create
+   */
+  export type MatchCorrectionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchCorrection
+     */
+    select?: MatchCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchCorrection
+     */
+    omit?: MatchCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchCorrectionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MatchCorrection.
+     */
+    data: XOR<MatchCorrectionCreateInput, MatchCorrectionUncheckedCreateInput>
+  }
+
+  /**
+   * MatchCorrection createMany
+   */
+  export type MatchCorrectionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MatchCorrections.
+     */
+    data: MatchCorrectionCreateManyInput | MatchCorrectionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MatchCorrection createManyAndReturn
+   */
+  export type MatchCorrectionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchCorrection
+     */
+    select?: MatchCorrectionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchCorrection
+     */
+    omit?: MatchCorrectionOmit<ExtArgs> | null
+    /**
+     * The data used to create many MatchCorrections.
+     */
+    data: MatchCorrectionCreateManyInput | MatchCorrectionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchCorrectionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MatchCorrection update
+   */
+  export type MatchCorrectionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchCorrection
+     */
+    select?: MatchCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchCorrection
+     */
+    omit?: MatchCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchCorrectionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MatchCorrection.
+     */
+    data: XOR<MatchCorrectionUpdateInput, MatchCorrectionUncheckedUpdateInput>
+    /**
+     * Choose, which MatchCorrection to update.
+     */
+    where: MatchCorrectionWhereUniqueInput
+  }
+
+  /**
+   * MatchCorrection updateMany
+   */
+  export type MatchCorrectionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MatchCorrections.
+     */
+    data: XOR<MatchCorrectionUpdateManyMutationInput, MatchCorrectionUncheckedUpdateManyInput>
+    /**
+     * Filter which MatchCorrections to update
+     */
+    where?: MatchCorrectionWhereInput
+    /**
+     * Limit how many MatchCorrections to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MatchCorrection updateManyAndReturn
+   */
+  export type MatchCorrectionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchCorrection
+     */
+    select?: MatchCorrectionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchCorrection
+     */
+    omit?: MatchCorrectionOmit<ExtArgs> | null
+    /**
+     * The data used to update MatchCorrections.
+     */
+    data: XOR<MatchCorrectionUpdateManyMutationInput, MatchCorrectionUncheckedUpdateManyInput>
+    /**
+     * Filter which MatchCorrections to update
+     */
+    where?: MatchCorrectionWhereInput
+    /**
+     * Limit how many MatchCorrections to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchCorrectionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MatchCorrection upsert
+   */
+  export type MatchCorrectionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchCorrection
+     */
+    select?: MatchCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchCorrection
+     */
+    omit?: MatchCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchCorrectionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MatchCorrection to update in case it exists.
+     */
+    where: MatchCorrectionWhereUniqueInput
+    /**
+     * In case the MatchCorrection found by the `where` argument doesn't exist, create a new MatchCorrection with this data.
+     */
+    create: XOR<MatchCorrectionCreateInput, MatchCorrectionUncheckedCreateInput>
+    /**
+     * In case the MatchCorrection was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MatchCorrectionUpdateInput, MatchCorrectionUncheckedUpdateInput>
+  }
+
+  /**
+   * MatchCorrection delete
+   */
+  export type MatchCorrectionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchCorrection
+     */
+    select?: MatchCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchCorrection
+     */
+    omit?: MatchCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchCorrectionInclude<ExtArgs> | null
+    /**
+     * Filter which MatchCorrection to delete.
+     */
+    where: MatchCorrectionWhereUniqueInput
+  }
+
+  /**
+   * MatchCorrection deleteMany
+   */
+  export type MatchCorrectionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MatchCorrections to delete
+     */
+    where?: MatchCorrectionWhereInput
+    /**
+     * Limit how many MatchCorrections to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MatchCorrection without action
+   */
+  export type MatchCorrectionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchCorrection
+     */
+    select?: MatchCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchCorrection
+     */
+    omit?: MatchCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchCorrectionInclude<ExtArgs> | null
   }
 
 
@@ -15148,6 +17507,8 @@ export namespace Prisma {
     registrationDeadline: Date | null
     format: $Enums.TournamentFormat | null
     status: $Enums.TournamentStatus | null
+    reviewState: $Enums.MatchReviewState | null
+    adminNote: string | null
     maxParticipants: number | null
     minParticipants: number | null
     bestOf: number | null
@@ -15174,6 +17535,8 @@ export namespace Prisma {
     registrationDeadline: Date | null
     format: $Enums.TournamentFormat | null
     status: $Enums.TournamentStatus | null
+    reviewState: $Enums.MatchReviewState | null
+    adminNote: string | null
     maxParticipants: number | null
     minParticipants: number | null
     bestOf: number | null
@@ -15200,6 +17563,8 @@ export namespace Prisma {
     registrationDeadline: number
     format: number
     status: number
+    reviewState: number
+    adminNote: number
     maxParticipants: number
     minParticipants: number
     bestOf: number
@@ -15240,6 +17605,8 @@ export namespace Prisma {
     registrationDeadline?: true
     format?: true
     status?: true
+    reviewState?: true
+    adminNote?: true
     maxParticipants?: true
     minParticipants?: true
     bestOf?: true
@@ -15266,6 +17633,8 @@ export namespace Prisma {
     registrationDeadline?: true
     format?: true
     status?: true
+    reviewState?: true
+    adminNote?: true
     maxParticipants?: true
     minParticipants?: true
     bestOf?: true
@@ -15292,6 +17661,8 @@ export namespace Prisma {
     registrationDeadline?: true
     format?: true
     status?: true
+    reviewState?: true
+    adminNote?: true
     maxParticipants?: true
     minParticipants?: true
     bestOf?: true
@@ -15405,6 +17776,8 @@ export namespace Prisma {
     registrationDeadline: Date
     format: $Enums.TournamentFormat
     status: $Enums.TournamentStatus
+    reviewState: $Enums.MatchReviewState
+    adminNote: string | null
     maxParticipants: number
     minParticipants: number
     bestOf: number
@@ -15450,6 +17823,8 @@ export namespace Prisma {
     registrationDeadline?: boolean
     format?: boolean
     status?: boolean
+    reviewState?: boolean
+    adminNote?: boolean
     maxParticipants?: boolean
     minParticipants?: boolean
     bestOf?: boolean
@@ -15483,6 +17858,8 @@ export namespace Prisma {
     registrationDeadline?: boolean
     format?: boolean
     status?: boolean
+    reviewState?: boolean
+    adminNote?: boolean
     maxParticipants?: boolean
     minParticipants?: boolean
     bestOf?: boolean
@@ -15512,6 +17889,8 @@ export namespace Prisma {
     registrationDeadline?: boolean
     format?: boolean
     status?: boolean
+    reviewState?: boolean
+    adminNote?: boolean
     maxParticipants?: boolean
     minParticipants?: boolean
     bestOf?: boolean
@@ -15541,6 +17920,8 @@ export namespace Prisma {
     registrationDeadline?: boolean
     format?: boolean
     status?: boolean
+    reviewState?: boolean
+    adminNote?: boolean
     maxParticipants?: boolean
     minParticipants?: boolean
     bestOf?: boolean
@@ -15555,7 +17936,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type TournamentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdById" | "name" | "description" | "bannerImage" | "location" | "startDate" | "endDate" | "registrationDeadline" | "format" | "status" | "maxParticipants" | "minParticipants" | "bestOf" | "registrationRequiresApproval" | "rules" | "tieBreakOrder" | "drawGeneratedAt" | "completedAt" | "winnerId" | "runnerUpId" | "createdAt" | "updatedAt", ExtArgs["result"]["tournament"]>
+  export type TournamentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdById" | "name" | "description" | "bannerImage" | "location" | "startDate" | "endDate" | "registrationDeadline" | "format" | "status" | "reviewState" | "adminNote" | "maxParticipants" | "minParticipants" | "bestOf" | "registrationRequiresApproval" | "rules" | "tieBreakOrder" | "drawGeneratedAt" | "completedAt" | "winnerId" | "runnerUpId" | "createdAt" | "updatedAt", ExtArgs["result"]["tournament"]>
   export type TournamentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     winner?: boolean | Tournament$winnerArgs<ExtArgs>
@@ -15598,6 +17979,8 @@ export namespace Prisma {
       registrationDeadline: Date
       format: $Enums.TournamentFormat
       status: $Enums.TournamentStatus
+      reviewState: $Enums.MatchReviewState
+      adminNote: string | null
       maxParticipants: number
       minParticipants: number
       bestOf: number
@@ -16050,6 +18433,8 @@ export namespace Prisma {
     readonly registrationDeadline: FieldRef<"Tournament", 'DateTime'>
     readonly format: FieldRef<"Tournament", 'TournamentFormat'>
     readonly status: FieldRef<"Tournament", 'TournamentStatus'>
+    readonly reviewState: FieldRef<"Tournament", 'MatchReviewState'>
+    readonly adminNote: FieldRef<"Tournament", 'String'>
     readonly maxParticipants: FieldRef<"Tournament", 'Int'>
     readonly minParticipants: FieldRef<"Tournament", 'Int'>
     readonly bestOf: FieldRef<"Tournament", 'Int'>
@@ -20269,6 +22654,6783 @@ export namespace Prisma {
 
 
   /**
+   * Model AdminAuditLog
+   */
+
+  export type AggregateAdminAuditLog = {
+    _count: AdminAuditLogCountAggregateOutputType | null
+    _min: AdminAuditLogMinAggregateOutputType | null
+    _max: AdminAuditLogMaxAggregateOutputType | null
+  }
+
+  export type AdminAuditLogMinAggregateOutputType = {
+    id: string | null
+    adminId: string | null
+    action: $Enums.AdminAuditAction | null
+    targetType: string | null
+    targetId: string | null
+    targetUserId: string | null
+    previousValue: string | null
+    newValue: string | null
+    reason: string | null
+    createdAt: Date | null
+  }
+
+  export type AdminAuditLogMaxAggregateOutputType = {
+    id: string | null
+    adminId: string | null
+    action: $Enums.AdminAuditAction | null
+    targetType: string | null
+    targetId: string | null
+    targetUserId: string | null
+    previousValue: string | null
+    newValue: string | null
+    reason: string | null
+    createdAt: Date | null
+  }
+
+  export type AdminAuditLogCountAggregateOutputType = {
+    id: number
+    adminId: number
+    action: number
+    targetType: number
+    targetId: number
+    targetUserId: number
+    previousValue: number
+    newValue: number
+    reason: number
+    metadata: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type AdminAuditLogMinAggregateInputType = {
+    id?: true
+    adminId?: true
+    action?: true
+    targetType?: true
+    targetId?: true
+    targetUserId?: true
+    previousValue?: true
+    newValue?: true
+    reason?: true
+    createdAt?: true
+  }
+
+  export type AdminAuditLogMaxAggregateInputType = {
+    id?: true
+    adminId?: true
+    action?: true
+    targetType?: true
+    targetId?: true
+    targetUserId?: true
+    previousValue?: true
+    newValue?: true
+    reason?: true
+    createdAt?: true
+  }
+
+  export type AdminAuditLogCountAggregateInputType = {
+    id?: true
+    adminId?: true
+    action?: true
+    targetType?: true
+    targetId?: true
+    targetUserId?: true
+    previousValue?: true
+    newValue?: true
+    reason?: true
+    metadata?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type AdminAuditLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AdminAuditLog to aggregate.
+     */
+    where?: AdminAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AdminAuditLogs to fetch.
+     */
+    orderBy?: AdminAuditLogOrderByWithRelationInput | AdminAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AdminAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AdminAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AdminAuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AdminAuditLogs
+    **/
+    _count?: true | AdminAuditLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AdminAuditLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AdminAuditLogMaxAggregateInputType
+  }
+
+  export type GetAdminAuditLogAggregateType<T extends AdminAuditLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateAdminAuditLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAdminAuditLog[P]>
+      : GetScalarType<T[P], AggregateAdminAuditLog[P]>
+  }
+
+
+
+
+  export type AdminAuditLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AdminAuditLogWhereInput
+    orderBy?: AdminAuditLogOrderByWithAggregationInput | AdminAuditLogOrderByWithAggregationInput[]
+    by: AdminAuditLogScalarFieldEnum[] | AdminAuditLogScalarFieldEnum
+    having?: AdminAuditLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AdminAuditLogCountAggregateInputType | true
+    _min?: AdminAuditLogMinAggregateInputType
+    _max?: AdminAuditLogMaxAggregateInputType
+  }
+
+  export type AdminAuditLogGroupByOutputType = {
+    id: string
+    adminId: string
+    action: $Enums.AdminAuditAction
+    targetType: string
+    targetId: string | null
+    targetUserId: string | null
+    previousValue: string | null
+    newValue: string | null
+    reason: string | null
+    metadata: JsonValue | null
+    createdAt: Date
+    _count: AdminAuditLogCountAggregateOutputType | null
+    _min: AdminAuditLogMinAggregateOutputType | null
+    _max: AdminAuditLogMaxAggregateOutputType | null
+  }
+
+  type GetAdminAuditLogGroupByPayload<T extends AdminAuditLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AdminAuditLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AdminAuditLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AdminAuditLogGroupByOutputType[P]>
+            : GetScalarType<T[P], AdminAuditLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AdminAuditLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    adminId?: boolean
+    action?: boolean
+    targetType?: boolean
+    targetId?: boolean
+    targetUserId?: boolean
+    previousValue?: boolean
+    newValue?: boolean
+    reason?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+    targetUser?: boolean | AdminAuditLog$targetUserArgs<ExtArgs>
+  }, ExtArgs["result"]["adminAuditLog"]>
+
+  export type AdminAuditLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    adminId?: boolean
+    action?: boolean
+    targetType?: boolean
+    targetId?: boolean
+    targetUserId?: boolean
+    previousValue?: boolean
+    newValue?: boolean
+    reason?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+    targetUser?: boolean | AdminAuditLog$targetUserArgs<ExtArgs>
+  }, ExtArgs["result"]["adminAuditLog"]>
+
+  export type AdminAuditLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    adminId?: boolean
+    action?: boolean
+    targetType?: boolean
+    targetId?: boolean
+    targetUserId?: boolean
+    previousValue?: boolean
+    newValue?: boolean
+    reason?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+    targetUser?: boolean | AdminAuditLog$targetUserArgs<ExtArgs>
+  }, ExtArgs["result"]["adminAuditLog"]>
+
+  export type AdminAuditLogSelectScalar = {
+    id?: boolean
+    adminId?: boolean
+    action?: boolean
+    targetType?: boolean
+    targetId?: boolean
+    targetUserId?: boolean
+    previousValue?: boolean
+    newValue?: boolean
+    reason?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+  }
+
+  export type AdminAuditLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "adminId" | "action" | "targetType" | "targetId" | "targetUserId" | "previousValue" | "newValue" | "reason" | "metadata" | "createdAt", ExtArgs["result"]["adminAuditLog"]>
+  export type AdminAuditLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+    targetUser?: boolean | AdminAuditLog$targetUserArgs<ExtArgs>
+  }
+  export type AdminAuditLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+    targetUser?: boolean | AdminAuditLog$targetUserArgs<ExtArgs>
+  }
+  export type AdminAuditLogIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+    targetUser?: boolean | AdminAuditLog$targetUserArgs<ExtArgs>
+  }
+
+  export type $AdminAuditLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AdminAuditLog"
+    objects: {
+      admin: Prisma.$UserPayload<ExtArgs>
+      targetUser: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      adminId: string
+      action: $Enums.AdminAuditAction
+      targetType: string
+      targetId: string | null
+      targetUserId: string | null
+      previousValue: string | null
+      newValue: string | null
+      reason: string | null
+      metadata: Prisma.JsonValue | null
+      createdAt: Date
+    }, ExtArgs["result"]["adminAuditLog"]>
+    composites: {}
+  }
+
+  type AdminAuditLogGetPayload<S extends boolean | null | undefined | AdminAuditLogDefaultArgs> = $Result.GetResult<Prisma.$AdminAuditLogPayload, S>
+
+  type AdminAuditLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AdminAuditLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AdminAuditLogCountAggregateInputType | true
+    }
+
+  export interface AdminAuditLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AdminAuditLog'], meta: { name: 'AdminAuditLog' } }
+    /**
+     * Find zero or one AdminAuditLog that matches the filter.
+     * @param {AdminAuditLogFindUniqueArgs} args - Arguments to find a AdminAuditLog
+     * @example
+     * // Get one AdminAuditLog
+     * const adminAuditLog = await prisma.adminAuditLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AdminAuditLogFindUniqueArgs>(args: SelectSubset<T, AdminAuditLogFindUniqueArgs<ExtArgs>>): Prisma__AdminAuditLogClient<$Result.GetResult<Prisma.$AdminAuditLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AdminAuditLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AdminAuditLogFindUniqueOrThrowArgs} args - Arguments to find a AdminAuditLog
+     * @example
+     * // Get one AdminAuditLog
+     * const adminAuditLog = await prisma.adminAuditLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AdminAuditLogFindUniqueOrThrowArgs>(args: SelectSubset<T, AdminAuditLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AdminAuditLogClient<$Result.GetResult<Prisma.$AdminAuditLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AdminAuditLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminAuditLogFindFirstArgs} args - Arguments to find a AdminAuditLog
+     * @example
+     * // Get one AdminAuditLog
+     * const adminAuditLog = await prisma.adminAuditLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AdminAuditLogFindFirstArgs>(args?: SelectSubset<T, AdminAuditLogFindFirstArgs<ExtArgs>>): Prisma__AdminAuditLogClient<$Result.GetResult<Prisma.$AdminAuditLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AdminAuditLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminAuditLogFindFirstOrThrowArgs} args - Arguments to find a AdminAuditLog
+     * @example
+     * // Get one AdminAuditLog
+     * const adminAuditLog = await prisma.adminAuditLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AdminAuditLogFindFirstOrThrowArgs>(args?: SelectSubset<T, AdminAuditLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__AdminAuditLogClient<$Result.GetResult<Prisma.$AdminAuditLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AdminAuditLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminAuditLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AdminAuditLogs
+     * const adminAuditLogs = await prisma.adminAuditLog.findMany()
+     * 
+     * // Get first 10 AdminAuditLogs
+     * const adminAuditLogs = await prisma.adminAuditLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const adminAuditLogWithIdOnly = await prisma.adminAuditLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AdminAuditLogFindManyArgs>(args?: SelectSubset<T, AdminAuditLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AdminAuditLog.
+     * @param {AdminAuditLogCreateArgs} args - Arguments to create a AdminAuditLog.
+     * @example
+     * // Create one AdminAuditLog
+     * const AdminAuditLog = await prisma.adminAuditLog.create({
+     *   data: {
+     *     // ... data to create a AdminAuditLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends AdminAuditLogCreateArgs>(args: SelectSubset<T, AdminAuditLogCreateArgs<ExtArgs>>): Prisma__AdminAuditLogClient<$Result.GetResult<Prisma.$AdminAuditLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AdminAuditLogs.
+     * @param {AdminAuditLogCreateManyArgs} args - Arguments to create many AdminAuditLogs.
+     * @example
+     * // Create many AdminAuditLogs
+     * const adminAuditLog = await prisma.adminAuditLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AdminAuditLogCreateManyArgs>(args?: SelectSubset<T, AdminAuditLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AdminAuditLogs and returns the data saved in the database.
+     * @param {AdminAuditLogCreateManyAndReturnArgs} args - Arguments to create many AdminAuditLogs.
+     * @example
+     * // Create many AdminAuditLogs
+     * const adminAuditLog = await prisma.adminAuditLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AdminAuditLogs and only return the `id`
+     * const adminAuditLogWithIdOnly = await prisma.adminAuditLog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AdminAuditLogCreateManyAndReturnArgs>(args?: SelectSubset<T, AdminAuditLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminAuditLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AdminAuditLog.
+     * @param {AdminAuditLogDeleteArgs} args - Arguments to delete one AdminAuditLog.
+     * @example
+     * // Delete one AdminAuditLog
+     * const AdminAuditLog = await prisma.adminAuditLog.delete({
+     *   where: {
+     *     // ... filter to delete one AdminAuditLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AdminAuditLogDeleteArgs>(args: SelectSubset<T, AdminAuditLogDeleteArgs<ExtArgs>>): Prisma__AdminAuditLogClient<$Result.GetResult<Prisma.$AdminAuditLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AdminAuditLog.
+     * @param {AdminAuditLogUpdateArgs} args - Arguments to update one AdminAuditLog.
+     * @example
+     * // Update one AdminAuditLog
+     * const adminAuditLog = await prisma.adminAuditLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AdminAuditLogUpdateArgs>(args: SelectSubset<T, AdminAuditLogUpdateArgs<ExtArgs>>): Prisma__AdminAuditLogClient<$Result.GetResult<Prisma.$AdminAuditLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AdminAuditLogs.
+     * @param {AdminAuditLogDeleteManyArgs} args - Arguments to filter AdminAuditLogs to delete.
+     * @example
+     * // Delete a few AdminAuditLogs
+     * const { count } = await prisma.adminAuditLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AdminAuditLogDeleteManyArgs>(args?: SelectSubset<T, AdminAuditLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AdminAuditLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminAuditLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AdminAuditLogs
+     * const adminAuditLog = await prisma.adminAuditLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AdminAuditLogUpdateManyArgs>(args: SelectSubset<T, AdminAuditLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AdminAuditLogs and returns the data updated in the database.
+     * @param {AdminAuditLogUpdateManyAndReturnArgs} args - Arguments to update many AdminAuditLogs.
+     * @example
+     * // Update many AdminAuditLogs
+     * const adminAuditLog = await prisma.adminAuditLog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AdminAuditLogs and only return the `id`
+     * const adminAuditLogWithIdOnly = await prisma.adminAuditLog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AdminAuditLogUpdateManyAndReturnArgs>(args: SelectSubset<T, AdminAuditLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminAuditLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AdminAuditLog.
+     * @param {AdminAuditLogUpsertArgs} args - Arguments to update or create a AdminAuditLog.
+     * @example
+     * // Update or create a AdminAuditLog
+     * const adminAuditLog = await prisma.adminAuditLog.upsert({
+     *   create: {
+     *     // ... data to create a AdminAuditLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AdminAuditLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AdminAuditLogUpsertArgs>(args: SelectSubset<T, AdminAuditLogUpsertArgs<ExtArgs>>): Prisma__AdminAuditLogClient<$Result.GetResult<Prisma.$AdminAuditLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AdminAuditLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminAuditLogCountArgs} args - Arguments to filter AdminAuditLogs to count.
+     * @example
+     * // Count the number of AdminAuditLogs
+     * const count = await prisma.adminAuditLog.count({
+     *   where: {
+     *     // ... the filter for the AdminAuditLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends AdminAuditLogCountArgs>(
+      args?: Subset<T, AdminAuditLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AdminAuditLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AdminAuditLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminAuditLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AdminAuditLogAggregateArgs>(args: Subset<T, AdminAuditLogAggregateArgs>): Prisma.PrismaPromise<GetAdminAuditLogAggregateType<T>>
+
+    /**
+     * Group by AdminAuditLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminAuditLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AdminAuditLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AdminAuditLogGroupByArgs['orderBy'] }
+        : { orderBy?: AdminAuditLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AdminAuditLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAdminAuditLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AdminAuditLog model
+   */
+  readonly fields: AdminAuditLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AdminAuditLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AdminAuditLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    admin<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    targetUser<T extends AdminAuditLog$targetUserArgs<ExtArgs> = {}>(args?: Subset<T, AdminAuditLog$targetUserArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AdminAuditLog model
+   */
+  interface AdminAuditLogFieldRefs {
+    readonly id: FieldRef<"AdminAuditLog", 'String'>
+    readonly adminId: FieldRef<"AdminAuditLog", 'String'>
+    readonly action: FieldRef<"AdminAuditLog", 'AdminAuditAction'>
+    readonly targetType: FieldRef<"AdminAuditLog", 'String'>
+    readonly targetId: FieldRef<"AdminAuditLog", 'String'>
+    readonly targetUserId: FieldRef<"AdminAuditLog", 'String'>
+    readonly previousValue: FieldRef<"AdminAuditLog", 'String'>
+    readonly newValue: FieldRef<"AdminAuditLog", 'String'>
+    readonly reason: FieldRef<"AdminAuditLog", 'String'>
+    readonly metadata: FieldRef<"AdminAuditLog", 'Json'>
+    readonly createdAt: FieldRef<"AdminAuditLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AdminAuditLog findUnique
+   */
+  export type AdminAuditLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminAuditLog
+     */
+    select?: AdminAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminAuditLog
+     */
+    omit?: AdminAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AdminAuditLog to fetch.
+     */
+    where: AdminAuditLogWhereUniqueInput
+  }
+
+  /**
+   * AdminAuditLog findUniqueOrThrow
+   */
+  export type AdminAuditLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminAuditLog
+     */
+    select?: AdminAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminAuditLog
+     */
+    omit?: AdminAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AdminAuditLog to fetch.
+     */
+    where: AdminAuditLogWhereUniqueInput
+  }
+
+  /**
+   * AdminAuditLog findFirst
+   */
+  export type AdminAuditLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminAuditLog
+     */
+    select?: AdminAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminAuditLog
+     */
+    omit?: AdminAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AdminAuditLog to fetch.
+     */
+    where?: AdminAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AdminAuditLogs to fetch.
+     */
+    orderBy?: AdminAuditLogOrderByWithRelationInput | AdminAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AdminAuditLogs.
+     */
+    cursor?: AdminAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AdminAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AdminAuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AdminAuditLogs.
+     */
+    distinct?: AdminAuditLogScalarFieldEnum | AdminAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * AdminAuditLog findFirstOrThrow
+   */
+  export type AdminAuditLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminAuditLog
+     */
+    select?: AdminAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminAuditLog
+     */
+    omit?: AdminAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AdminAuditLog to fetch.
+     */
+    where?: AdminAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AdminAuditLogs to fetch.
+     */
+    orderBy?: AdminAuditLogOrderByWithRelationInput | AdminAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AdminAuditLogs.
+     */
+    cursor?: AdminAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AdminAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AdminAuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AdminAuditLogs.
+     */
+    distinct?: AdminAuditLogScalarFieldEnum | AdminAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * AdminAuditLog findMany
+   */
+  export type AdminAuditLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminAuditLog
+     */
+    select?: AdminAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminAuditLog
+     */
+    omit?: AdminAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AdminAuditLogs to fetch.
+     */
+    where?: AdminAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AdminAuditLogs to fetch.
+     */
+    orderBy?: AdminAuditLogOrderByWithRelationInput | AdminAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AdminAuditLogs.
+     */
+    cursor?: AdminAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AdminAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AdminAuditLogs.
+     */
+    skip?: number
+    distinct?: AdminAuditLogScalarFieldEnum | AdminAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * AdminAuditLog create
+   */
+  export type AdminAuditLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminAuditLog
+     */
+    select?: AdminAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminAuditLog
+     */
+    omit?: AdminAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminAuditLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AdminAuditLog.
+     */
+    data: XOR<AdminAuditLogCreateInput, AdminAuditLogUncheckedCreateInput>
+  }
+
+  /**
+   * AdminAuditLog createMany
+   */
+  export type AdminAuditLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AdminAuditLogs.
+     */
+    data: AdminAuditLogCreateManyInput | AdminAuditLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AdminAuditLog createManyAndReturn
+   */
+  export type AdminAuditLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminAuditLog
+     */
+    select?: AdminAuditLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminAuditLog
+     */
+    omit?: AdminAuditLogOmit<ExtArgs> | null
+    /**
+     * The data used to create many AdminAuditLogs.
+     */
+    data: AdminAuditLogCreateManyInput | AdminAuditLogCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminAuditLogIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AdminAuditLog update
+   */
+  export type AdminAuditLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminAuditLog
+     */
+    select?: AdminAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminAuditLog
+     */
+    omit?: AdminAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminAuditLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AdminAuditLog.
+     */
+    data: XOR<AdminAuditLogUpdateInput, AdminAuditLogUncheckedUpdateInput>
+    /**
+     * Choose, which AdminAuditLog to update.
+     */
+    where: AdminAuditLogWhereUniqueInput
+  }
+
+  /**
+   * AdminAuditLog updateMany
+   */
+  export type AdminAuditLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AdminAuditLogs.
+     */
+    data: XOR<AdminAuditLogUpdateManyMutationInput, AdminAuditLogUncheckedUpdateManyInput>
+    /**
+     * Filter which AdminAuditLogs to update
+     */
+    where?: AdminAuditLogWhereInput
+    /**
+     * Limit how many AdminAuditLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AdminAuditLog updateManyAndReturn
+   */
+  export type AdminAuditLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminAuditLog
+     */
+    select?: AdminAuditLogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminAuditLog
+     */
+    omit?: AdminAuditLogOmit<ExtArgs> | null
+    /**
+     * The data used to update AdminAuditLogs.
+     */
+    data: XOR<AdminAuditLogUpdateManyMutationInput, AdminAuditLogUncheckedUpdateManyInput>
+    /**
+     * Filter which AdminAuditLogs to update
+     */
+    where?: AdminAuditLogWhereInput
+    /**
+     * Limit how many AdminAuditLogs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminAuditLogIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AdminAuditLog upsert
+   */
+  export type AdminAuditLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminAuditLog
+     */
+    select?: AdminAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminAuditLog
+     */
+    omit?: AdminAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminAuditLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AdminAuditLog to update in case it exists.
+     */
+    where: AdminAuditLogWhereUniqueInput
+    /**
+     * In case the AdminAuditLog found by the `where` argument doesn't exist, create a new AdminAuditLog with this data.
+     */
+    create: XOR<AdminAuditLogCreateInput, AdminAuditLogUncheckedCreateInput>
+    /**
+     * In case the AdminAuditLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AdminAuditLogUpdateInput, AdminAuditLogUncheckedUpdateInput>
+  }
+
+  /**
+   * AdminAuditLog delete
+   */
+  export type AdminAuditLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminAuditLog
+     */
+    select?: AdminAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminAuditLog
+     */
+    omit?: AdminAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter which AdminAuditLog to delete.
+     */
+    where: AdminAuditLogWhereUniqueInput
+  }
+
+  /**
+   * AdminAuditLog deleteMany
+   */
+  export type AdminAuditLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AdminAuditLogs to delete
+     */
+    where?: AdminAuditLogWhereInput
+    /**
+     * Limit how many AdminAuditLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AdminAuditLog.targetUser
+   */
+  export type AdminAuditLog$targetUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * AdminAuditLog without action
+   */
+  export type AdminAuditLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminAuditLog
+     */
+    select?: AdminAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminAuditLog
+     */
+    omit?: AdminAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminAuditLogInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model UserReport
+   */
+
+  export type AggregateUserReport = {
+    _count: UserReportCountAggregateOutputType | null
+    _min: UserReportMinAggregateOutputType | null
+    _max: UserReportMaxAggregateOutputType | null
+  }
+
+  export type UserReportMinAggregateOutputType = {
+    id: string | null
+    reporterId: string | null
+    category: $Enums.ReportCategory | null
+    targetType: $Enums.ReportTargetType | null
+    targetId: string | null
+    description: string | null
+    status: $Enums.ReportStatus | null
+    resolution: string | null
+    resolvedById: string | null
+    resolvedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type UserReportMaxAggregateOutputType = {
+    id: string | null
+    reporterId: string | null
+    category: $Enums.ReportCategory | null
+    targetType: $Enums.ReportTargetType | null
+    targetId: string | null
+    description: string | null
+    status: $Enums.ReportStatus | null
+    resolution: string | null
+    resolvedById: string | null
+    resolvedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type UserReportCountAggregateOutputType = {
+    id: number
+    reporterId: number
+    category: number
+    targetType: number
+    targetId: number
+    description: number
+    status: number
+    resolution: number
+    resolvedById: number
+    resolvedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type UserReportMinAggregateInputType = {
+    id?: true
+    reporterId?: true
+    category?: true
+    targetType?: true
+    targetId?: true
+    description?: true
+    status?: true
+    resolution?: true
+    resolvedById?: true
+    resolvedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type UserReportMaxAggregateInputType = {
+    id?: true
+    reporterId?: true
+    category?: true
+    targetType?: true
+    targetId?: true
+    description?: true
+    status?: true
+    resolution?: true
+    resolvedById?: true
+    resolvedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type UserReportCountAggregateInputType = {
+    id?: true
+    reporterId?: true
+    category?: true
+    targetType?: true
+    targetId?: true
+    description?: true
+    status?: true
+    resolution?: true
+    resolvedById?: true
+    resolvedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type UserReportAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UserReport to aggregate.
+     */
+    where?: UserReportWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserReports to fetch.
+     */
+    orderBy?: UserReportOrderByWithRelationInput | UserReportOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: UserReportWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserReports from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserReports.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned UserReports
+    **/
+    _count?: true | UserReportCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: UserReportMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: UserReportMaxAggregateInputType
+  }
+
+  export type GetUserReportAggregateType<T extends UserReportAggregateArgs> = {
+        [P in keyof T & keyof AggregateUserReport]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateUserReport[P]>
+      : GetScalarType<T[P], AggregateUserReport[P]>
+  }
+
+
+
+
+  export type UserReportGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserReportWhereInput
+    orderBy?: UserReportOrderByWithAggregationInput | UserReportOrderByWithAggregationInput[]
+    by: UserReportScalarFieldEnum[] | UserReportScalarFieldEnum
+    having?: UserReportScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: UserReportCountAggregateInputType | true
+    _min?: UserReportMinAggregateInputType
+    _max?: UserReportMaxAggregateInputType
+  }
+
+  export type UserReportGroupByOutputType = {
+    id: string
+    reporterId: string
+    category: $Enums.ReportCategory
+    targetType: $Enums.ReportTargetType
+    targetId: string | null
+    description: string
+    status: $Enums.ReportStatus
+    resolution: string | null
+    resolvedById: string | null
+    resolvedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: UserReportCountAggregateOutputType | null
+    _min: UserReportMinAggregateOutputType | null
+    _max: UserReportMaxAggregateOutputType | null
+  }
+
+  type GetUserReportGroupByPayload<T extends UserReportGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<UserReportGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof UserReportGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], UserReportGroupByOutputType[P]>
+            : GetScalarType<T[P], UserReportGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type UserReportSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    reporterId?: boolean
+    category?: boolean
+    targetType?: boolean
+    targetId?: boolean
+    description?: boolean
+    status?: boolean
+    resolution?: boolean
+    resolvedById?: boolean
+    resolvedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    reporter?: boolean | UserDefaultArgs<ExtArgs>
+    resolvedBy?: boolean | UserReport$resolvedByArgs<ExtArgs>
+    notes?: boolean | UserReport$notesArgs<ExtArgs>
+    statusHistory?: boolean | UserReport$statusHistoryArgs<ExtArgs>
+    _count?: boolean | UserReportCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userReport"]>
+
+  export type UserReportSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    reporterId?: boolean
+    category?: boolean
+    targetType?: boolean
+    targetId?: boolean
+    description?: boolean
+    status?: boolean
+    resolution?: boolean
+    resolvedById?: boolean
+    resolvedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    reporter?: boolean | UserDefaultArgs<ExtArgs>
+    resolvedBy?: boolean | UserReport$resolvedByArgs<ExtArgs>
+  }, ExtArgs["result"]["userReport"]>
+
+  export type UserReportSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    reporterId?: boolean
+    category?: boolean
+    targetType?: boolean
+    targetId?: boolean
+    description?: boolean
+    status?: boolean
+    resolution?: boolean
+    resolvedById?: boolean
+    resolvedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    reporter?: boolean | UserDefaultArgs<ExtArgs>
+    resolvedBy?: boolean | UserReport$resolvedByArgs<ExtArgs>
+  }, ExtArgs["result"]["userReport"]>
+
+  export type UserReportSelectScalar = {
+    id?: boolean
+    reporterId?: boolean
+    category?: boolean
+    targetType?: boolean
+    targetId?: boolean
+    description?: boolean
+    status?: boolean
+    resolution?: boolean
+    resolvedById?: boolean
+    resolvedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type UserReportOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "reporterId" | "category" | "targetType" | "targetId" | "description" | "status" | "resolution" | "resolvedById" | "resolvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["userReport"]>
+  export type UserReportInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    reporter?: boolean | UserDefaultArgs<ExtArgs>
+    resolvedBy?: boolean | UserReport$resolvedByArgs<ExtArgs>
+    notes?: boolean | UserReport$notesArgs<ExtArgs>
+    statusHistory?: boolean | UserReport$statusHistoryArgs<ExtArgs>
+    _count?: boolean | UserReportCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type UserReportIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    reporter?: boolean | UserDefaultArgs<ExtArgs>
+    resolvedBy?: boolean | UserReport$resolvedByArgs<ExtArgs>
+  }
+  export type UserReportIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    reporter?: boolean | UserDefaultArgs<ExtArgs>
+    resolvedBy?: boolean | UserReport$resolvedByArgs<ExtArgs>
+  }
+
+  export type $UserReportPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "UserReport"
+    objects: {
+      reporter: Prisma.$UserPayload<ExtArgs>
+      resolvedBy: Prisma.$UserPayload<ExtArgs> | null
+      notes: Prisma.$ReportNotePayload<ExtArgs>[]
+      statusHistory: Prisma.$ReportStatusChangePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      reporterId: string
+      category: $Enums.ReportCategory
+      targetType: $Enums.ReportTargetType
+      targetId: string | null
+      description: string
+      status: $Enums.ReportStatus
+      resolution: string | null
+      resolvedById: string | null
+      resolvedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["userReport"]>
+    composites: {}
+  }
+
+  type UserReportGetPayload<S extends boolean | null | undefined | UserReportDefaultArgs> = $Result.GetResult<Prisma.$UserReportPayload, S>
+
+  type UserReportCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<UserReportFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: UserReportCountAggregateInputType | true
+    }
+
+  export interface UserReportDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['UserReport'], meta: { name: 'UserReport' } }
+    /**
+     * Find zero or one UserReport that matches the filter.
+     * @param {UserReportFindUniqueArgs} args - Arguments to find a UserReport
+     * @example
+     * // Get one UserReport
+     * const userReport = await prisma.userReport.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends UserReportFindUniqueArgs>(args: SelectSubset<T, UserReportFindUniqueArgs<ExtArgs>>): Prisma__UserReportClient<$Result.GetResult<Prisma.$UserReportPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one UserReport that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {UserReportFindUniqueOrThrowArgs} args - Arguments to find a UserReport
+     * @example
+     * // Get one UserReport
+     * const userReport = await prisma.userReport.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends UserReportFindUniqueOrThrowArgs>(args: SelectSubset<T, UserReportFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UserReportClient<$Result.GetResult<Prisma.$UserReportPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UserReport that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserReportFindFirstArgs} args - Arguments to find a UserReport
+     * @example
+     * // Get one UserReport
+     * const userReport = await prisma.userReport.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends UserReportFindFirstArgs>(args?: SelectSubset<T, UserReportFindFirstArgs<ExtArgs>>): Prisma__UserReportClient<$Result.GetResult<Prisma.$UserReportPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UserReport that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserReportFindFirstOrThrowArgs} args - Arguments to find a UserReport
+     * @example
+     * // Get one UserReport
+     * const userReport = await prisma.userReport.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends UserReportFindFirstOrThrowArgs>(args?: SelectSubset<T, UserReportFindFirstOrThrowArgs<ExtArgs>>): Prisma__UserReportClient<$Result.GetResult<Prisma.$UserReportPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more UserReports that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserReportFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all UserReports
+     * const userReports = await prisma.userReport.findMany()
+     * 
+     * // Get first 10 UserReports
+     * const userReports = await prisma.userReport.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const userReportWithIdOnly = await prisma.userReport.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends UserReportFindManyArgs>(args?: SelectSubset<T, UserReportFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a UserReport.
+     * @param {UserReportCreateArgs} args - Arguments to create a UserReport.
+     * @example
+     * // Create one UserReport
+     * const UserReport = await prisma.userReport.create({
+     *   data: {
+     *     // ... data to create a UserReport
+     *   }
+     * })
+     * 
+     */
+    create<T extends UserReportCreateArgs>(args: SelectSubset<T, UserReportCreateArgs<ExtArgs>>): Prisma__UserReportClient<$Result.GetResult<Prisma.$UserReportPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many UserReports.
+     * @param {UserReportCreateManyArgs} args - Arguments to create many UserReports.
+     * @example
+     * // Create many UserReports
+     * const userReport = await prisma.userReport.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends UserReportCreateManyArgs>(args?: SelectSubset<T, UserReportCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many UserReports and returns the data saved in the database.
+     * @param {UserReportCreateManyAndReturnArgs} args - Arguments to create many UserReports.
+     * @example
+     * // Create many UserReports
+     * const userReport = await prisma.userReport.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many UserReports and only return the `id`
+     * const userReportWithIdOnly = await prisma.userReport.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends UserReportCreateManyAndReturnArgs>(args?: SelectSubset<T, UserReportCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserReportPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a UserReport.
+     * @param {UserReportDeleteArgs} args - Arguments to delete one UserReport.
+     * @example
+     * // Delete one UserReport
+     * const UserReport = await prisma.userReport.delete({
+     *   where: {
+     *     // ... filter to delete one UserReport
+     *   }
+     * })
+     * 
+     */
+    delete<T extends UserReportDeleteArgs>(args: SelectSubset<T, UserReportDeleteArgs<ExtArgs>>): Prisma__UserReportClient<$Result.GetResult<Prisma.$UserReportPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one UserReport.
+     * @param {UserReportUpdateArgs} args - Arguments to update one UserReport.
+     * @example
+     * // Update one UserReport
+     * const userReport = await prisma.userReport.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends UserReportUpdateArgs>(args: SelectSubset<T, UserReportUpdateArgs<ExtArgs>>): Prisma__UserReportClient<$Result.GetResult<Prisma.$UserReportPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more UserReports.
+     * @param {UserReportDeleteManyArgs} args - Arguments to filter UserReports to delete.
+     * @example
+     * // Delete a few UserReports
+     * const { count } = await prisma.userReport.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends UserReportDeleteManyArgs>(args?: SelectSubset<T, UserReportDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UserReports.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserReportUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many UserReports
+     * const userReport = await prisma.userReport.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends UserReportUpdateManyArgs>(args: SelectSubset<T, UserReportUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UserReports and returns the data updated in the database.
+     * @param {UserReportUpdateManyAndReturnArgs} args - Arguments to update many UserReports.
+     * @example
+     * // Update many UserReports
+     * const userReport = await prisma.userReport.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more UserReports and only return the `id`
+     * const userReportWithIdOnly = await prisma.userReport.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends UserReportUpdateManyAndReturnArgs>(args: SelectSubset<T, UserReportUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserReportPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one UserReport.
+     * @param {UserReportUpsertArgs} args - Arguments to update or create a UserReport.
+     * @example
+     * // Update or create a UserReport
+     * const userReport = await prisma.userReport.upsert({
+     *   create: {
+     *     // ... data to create a UserReport
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the UserReport we want to update
+     *   }
+     * })
+     */
+    upsert<T extends UserReportUpsertArgs>(args: SelectSubset<T, UserReportUpsertArgs<ExtArgs>>): Prisma__UserReportClient<$Result.GetResult<Prisma.$UserReportPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of UserReports.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserReportCountArgs} args - Arguments to filter UserReports to count.
+     * @example
+     * // Count the number of UserReports
+     * const count = await prisma.userReport.count({
+     *   where: {
+     *     // ... the filter for the UserReports we want to count
+     *   }
+     * })
+    **/
+    count<T extends UserReportCountArgs>(
+      args?: Subset<T, UserReportCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], UserReportCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a UserReport.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserReportAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends UserReportAggregateArgs>(args: Subset<T, UserReportAggregateArgs>): Prisma.PrismaPromise<GetUserReportAggregateType<T>>
+
+    /**
+     * Group by UserReport.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserReportGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends UserReportGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: UserReportGroupByArgs['orderBy'] }
+        : { orderBy?: UserReportGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, UserReportGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUserReportGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the UserReport model
+   */
+  readonly fields: UserReportFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for UserReport.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__UserReportClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    reporter<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    resolvedBy<T extends UserReport$resolvedByArgs<ExtArgs> = {}>(args?: Subset<T, UserReport$resolvedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    notes<T extends UserReport$notesArgs<ExtArgs> = {}>(args?: Subset<T, UserReport$notesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReportNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    statusHistory<T extends UserReport$statusHistoryArgs<ExtArgs> = {}>(args?: Subset<T, UserReport$statusHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReportStatusChangePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the UserReport model
+   */
+  interface UserReportFieldRefs {
+    readonly id: FieldRef<"UserReport", 'String'>
+    readonly reporterId: FieldRef<"UserReport", 'String'>
+    readonly category: FieldRef<"UserReport", 'ReportCategory'>
+    readonly targetType: FieldRef<"UserReport", 'ReportTargetType'>
+    readonly targetId: FieldRef<"UserReport", 'String'>
+    readonly description: FieldRef<"UserReport", 'String'>
+    readonly status: FieldRef<"UserReport", 'ReportStatus'>
+    readonly resolution: FieldRef<"UserReport", 'String'>
+    readonly resolvedById: FieldRef<"UserReport", 'String'>
+    readonly resolvedAt: FieldRef<"UserReport", 'DateTime'>
+    readonly createdAt: FieldRef<"UserReport", 'DateTime'>
+    readonly updatedAt: FieldRef<"UserReport", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * UserReport findUnique
+   */
+  export type UserReportFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserReport
+     */
+    select?: UserReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserReport
+     */
+    omit?: UserReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserReportInclude<ExtArgs> | null
+    /**
+     * Filter, which UserReport to fetch.
+     */
+    where: UserReportWhereUniqueInput
+  }
+
+  /**
+   * UserReport findUniqueOrThrow
+   */
+  export type UserReportFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserReport
+     */
+    select?: UserReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserReport
+     */
+    omit?: UserReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserReportInclude<ExtArgs> | null
+    /**
+     * Filter, which UserReport to fetch.
+     */
+    where: UserReportWhereUniqueInput
+  }
+
+  /**
+   * UserReport findFirst
+   */
+  export type UserReportFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserReport
+     */
+    select?: UserReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserReport
+     */
+    omit?: UserReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserReportInclude<ExtArgs> | null
+    /**
+     * Filter, which UserReport to fetch.
+     */
+    where?: UserReportWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserReports to fetch.
+     */
+    orderBy?: UserReportOrderByWithRelationInput | UserReportOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UserReports.
+     */
+    cursor?: UserReportWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserReports from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserReports.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UserReports.
+     */
+    distinct?: UserReportScalarFieldEnum | UserReportScalarFieldEnum[]
+  }
+
+  /**
+   * UserReport findFirstOrThrow
+   */
+  export type UserReportFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserReport
+     */
+    select?: UserReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserReport
+     */
+    omit?: UserReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserReportInclude<ExtArgs> | null
+    /**
+     * Filter, which UserReport to fetch.
+     */
+    where?: UserReportWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserReports to fetch.
+     */
+    orderBy?: UserReportOrderByWithRelationInput | UserReportOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UserReports.
+     */
+    cursor?: UserReportWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserReports from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserReports.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UserReports.
+     */
+    distinct?: UserReportScalarFieldEnum | UserReportScalarFieldEnum[]
+  }
+
+  /**
+   * UserReport findMany
+   */
+  export type UserReportFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserReport
+     */
+    select?: UserReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserReport
+     */
+    omit?: UserReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserReportInclude<ExtArgs> | null
+    /**
+     * Filter, which UserReports to fetch.
+     */
+    where?: UserReportWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserReports to fetch.
+     */
+    orderBy?: UserReportOrderByWithRelationInput | UserReportOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing UserReports.
+     */
+    cursor?: UserReportWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserReports from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserReports.
+     */
+    skip?: number
+    distinct?: UserReportScalarFieldEnum | UserReportScalarFieldEnum[]
+  }
+
+  /**
+   * UserReport create
+   */
+  export type UserReportCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserReport
+     */
+    select?: UserReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserReport
+     */
+    omit?: UserReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserReportInclude<ExtArgs> | null
+    /**
+     * The data needed to create a UserReport.
+     */
+    data: XOR<UserReportCreateInput, UserReportUncheckedCreateInput>
+  }
+
+  /**
+   * UserReport createMany
+   */
+  export type UserReportCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many UserReports.
+     */
+    data: UserReportCreateManyInput | UserReportCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * UserReport createManyAndReturn
+   */
+  export type UserReportCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserReport
+     */
+    select?: UserReportSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserReport
+     */
+    omit?: UserReportOmit<ExtArgs> | null
+    /**
+     * The data used to create many UserReports.
+     */
+    data: UserReportCreateManyInput | UserReportCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserReportIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * UserReport update
+   */
+  export type UserReportUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserReport
+     */
+    select?: UserReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserReport
+     */
+    omit?: UserReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserReportInclude<ExtArgs> | null
+    /**
+     * The data needed to update a UserReport.
+     */
+    data: XOR<UserReportUpdateInput, UserReportUncheckedUpdateInput>
+    /**
+     * Choose, which UserReport to update.
+     */
+    where: UserReportWhereUniqueInput
+  }
+
+  /**
+   * UserReport updateMany
+   */
+  export type UserReportUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update UserReports.
+     */
+    data: XOR<UserReportUpdateManyMutationInput, UserReportUncheckedUpdateManyInput>
+    /**
+     * Filter which UserReports to update
+     */
+    where?: UserReportWhereInput
+    /**
+     * Limit how many UserReports to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * UserReport updateManyAndReturn
+   */
+  export type UserReportUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserReport
+     */
+    select?: UserReportSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserReport
+     */
+    omit?: UserReportOmit<ExtArgs> | null
+    /**
+     * The data used to update UserReports.
+     */
+    data: XOR<UserReportUpdateManyMutationInput, UserReportUncheckedUpdateManyInput>
+    /**
+     * Filter which UserReports to update
+     */
+    where?: UserReportWhereInput
+    /**
+     * Limit how many UserReports to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserReportIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * UserReport upsert
+   */
+  export type UserReportUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserReport
+     */
+    select?: UserReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserReport
+     */
+    omit?: UserReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserReportInclude<ExtArgs> | null
+    /**
+     * The filter to search for the UserReport to update in case it exists.
+     */
+    where: UserReportWhereUniqueInput
+    /**
+     * In case the UserReport found by the `where` argument doesn't exist, create a new UserReport with this data.
+     */
+    create: XOR<UserReportCreateInput, UserReportUncheckedCreateInput>
+    /**
+     * In case the UserReport was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<UserReportUpdateInput, UserReportUncheckedUpdateInput>
+  }
+
+  /**
+   * UserReport delete
+   */
+  export type UserReportDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserReport
+     */
+    select?: UserReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserReport
+     */
+    omit?: UserReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserReportInclude<ExtArgs> | null
+    /**
+     * Filter which UserReport to delete.
+     */
+    where: UserReportWhereUniqueInput
+  }
+
+  /**
+   * UserReport deleteMany
+   */
+  export type UserReportDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UserReports to delete
+     */
+    where?: UserReportWhereInput
+    /**
+     * Limit how many UserReports to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * UserReport.resolvedBy
+   */
+  export type UserReport$resolvedByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * UserReport.notes
+   */
+  export type UserReport$notesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportNote
+     */
+    select?: ReportNoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportNote
+     */
+    omit?: ReportNoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportNoteInclude<ExtArgs> | null
+    where?: ReportNoteWhereInput
+    orderBy?: ReportNoteOrderByWithRelationInput | ReportNoteOrderByWithRelationInput[]
+    cursor?: ReportNoteWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ReportNoteScalarFieldEnum | ReportNoteScalarFieldEnum[]
+  }
+
+  /**
+   * UserReport.statusHistory
+   */
+  export type UserReport$statusHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportStatusChange
+     */
+    select?: ReportStatusChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportStatusChange
+     */
+    omit?: ReportStatusChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportStatusChangeInclude<ExtArgs> | null
+    where?: ReportStatusChangeWhereInput
+    orderBy?: ReportStatusChangeOrderByWithRelationInput | ReportStatusChangeOrderByWithRelationInput[]
+    cursor?: ReportStatusChangeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ReportStatusChangeScalarFieldEnum | ReportStatusChangeScalarFieldEnum[]
+  }
+
+  /**
+   * UserReport without action
+   */
+  export type UserReportDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserReport
+     */
+    select?: UserReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserReport
+     */
+    omit?: UserReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserReportInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ReportNote
+   */
+
+  export type AggregateReportNote = {
+    _count: ReportNoteCountAggregateOutputType | null
+    _min: ReportNoteMinAggregateOutputType | null
+    _max: ReportNoteMaxAggregateOutputType | null
+  }
+
+  export type ReportNoteMinAggregateOutputType = {
+    id: string | null
+    reportId: string | null
+    adminId: string | null
+    body: string | null
+    createdAt: Date | null
+  }
+
+  export type ReportNoteMaxAggregateOutputType = {
+    id: string | null
+    reportId: string | null
+    adminId: string | null
+    body: string | null
+    createdAt: Date | null
+  }
+
+  export type ReportNoteCountAggregateOutputType = {
+    id: number
+    reportId: number
+    adminId: number
+    body: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ReportNoteMinAggregateInputType = {
+    id?: true
+    reportId?: true
+    adminId?: true
+    body?: true
+    createdAt?: true
+  }
+
+  export type ReportNoteMaxAggregateInputType = {
+    id?: true
+    reportId?: true
+    adminId?: true
+    body?: true
+    createdAt?: true
+  }
+
+  export type ReportNoteCountAggregateInputType = {
+    id?: true
+    reportId?: true
+    adminId?: true
+    body?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ReportNoteAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ReportNote to aggregate.
+     */
+    where?: ReportNoteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReportNotes to fetch.
+     */
+    orderBy?: ReportNoteOrderByWithRelationInput | ReportNoteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ReportNoteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReportNotes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReportNotes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ReportNotes
+    **/
+    _count?: true | ReportNoteCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ReportNoteMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ReportNoteMaxAggregateInputType
+  }
+
+  export type GetReportNoteAggregateType<T extends ReportNoteAggregateArgs> = {
+        [P in keyof T & keyof AggregateReportNote]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateReportNote[P]>
+      : GetScalarType<T[P], AggregateReportNote[P]>
+  }
+
+
+
+
+  export type ReportNoteGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ReportNoteWhereInput
+    orderBy?: ReportNoteOrderByWithAggregationInput | ReportNoteOrderByWithAggregationInput[]
+    by: ReportNoteScalarFieldEnum[] | ReportNoteScalarFieldEnum
+    having?: ReportNoteScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ReportNoteCountAggregateInputType | true
+    _min?: ReportNoteMinAggregateInputType
+    _max?: ReportNoteMaxAggregateInputType
+  }
+
+  export type ReportNoteGroupByOutputType = {
+    id: string
+    reportId: string
+    adminId: string
+    body: string
+    createdAt: Date
+    _count: ReportNoteCountAggregateOutputType | null
+    _min: ReportNoteMinAggregateOutputType | null
+    _max: ReportNoteMaxAggregateOutputType | null
+  }
+
+  type GetReportNoteGroupByPayload<T extends ReportNoteGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ReportNoteGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ReportNoteGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ReportNoteGroupByOutputType[P]>
+            : GetScalarType<T[P], ReportNoteGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ReportNoteSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    reportId?: boolean
+    adminId?: boolean
+    body?: boolean
+    createdAt?: boolean
+    report?: boolean | UserReportDefaultArgs<ExtArgs>
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["reportNote"]>
+
+  export type ReportNoteSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    reportId?: boolean
+    adminId?: boolean
+    body?: boolean
+    createdAt?: boolean
+    report?: boolean | UserReportDefaultArgs<ExtArgs>
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["reportNote"]>
+
+  export type ReportNoteSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    reportId?: boolean
+    adminId?: boolean
+    body?: boolean
+    createdAt?: boolean
+    report?: boolean | UserReportDefaultArgs<ExtArgs>
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["reportNote"]>
+
+  export type ReportNoteSelectScalar = {
+    id?: boolean
+    reportId?: boolean
+    adminId?: boolean
+    body?: boolean
+    createdAt?: boolean
+  }
+
+  export type ReportNoteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "reportId" | "adminId" | "body" | "createdAt", ExtArgs["result"]["reportNote"]>
+  export type ReportNoteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | UserReportDefaultArgs<ExtArgs>
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ReportNoteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | UserReportDefaultArgs<ExtArgs>
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ReportNoteIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | UserReportDefaultArgs<ExtArgs>
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $ReportNotePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ReportNote"
+    objects: {
+      report: Prisma.$UserReportPayload<ExtArgs>
+      admin: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      reportId: string
+      adminId: string
+      body: string
+      createdAt: Date
+    }, ExtArgs["result"]["reportNote"]>
+    composites: {}
+  }
+
+  type ReportNoteGetPayload<S extends boolean | null | undefined | ReportNoteDefaultArgs> = $Result.GetResult<Prisma.$ReportNotePayload, S>
+
+  type ReportNoteCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ReportNoteFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ReportNoteCountAggregateInputType | true
+    }
+
+  export interface ReportNoteDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ReportNote'], meta: { name: 'ReportNote' } }
+    /**
+     * Find zero or one ReportNote that matches the filter.
+     * @param {ReportNoteFindUniqueArgs} args - Arguments to find a ReportNote
+     * @example
+     * // Get one ReportNote
+     * const reportNote = await prisma.reportNote.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ReportNoteFindUniqueArgs>(args: SelectSubset<T, ReportNoteFindUniqueArgs<ExtArgs>>): Prisma__ReportNoteClient<$Result.GetResult<Prisma.$ReportNotePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ReportNote that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ReportNoteFindUniqueOrThrowArgs} args - Arguments to find a ReportNote
+     * @example
+     * // Get one ReportNote
+     * const reportNote = await prisma.reportNote.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ReportNoteFindUniqueOrThrowArgs>(args: SelectSubset<T, ReportNoteFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ReportNoteClient<$Result.GetResult<Prisma.$ReportNotePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ReportNote that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReportNoteFindFirstArgs} args - Arguments to find a ReportNote
+     * @example
+     * // Get one ReportNote
+     * const reportNote = await prisma.reportNote.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ReportNoteFindFirstArgs>(args?: SelectSubset<T, ReportNoteFindFirstArgs<ExtArgs>>): Prisma__ReportNoteClient<$Result.GetResult<Prisma.$ReportNotePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ReportNote that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReportNoteFindFirstOrThrowArgs} args - Arguments to find a ReportNote
+     * @example
+     * // Get one ReportNote
+     * const reportNote = await prisma.reportNote.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ReportNoteFindFirstOrThrowArgs>(args?: SelectSubset<T, ReportNoteFindFirstOrThrowArgs<ExtArgs>>): Prisma__ReportNoteClient<$Result.GetResult<Prisma.$ReportNotePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ReportNotes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReportNoteFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ReportNotes
+     * const reportNotes = await prisma.reportNote.findMany()
+     * 
+     * // Get first 10 ReportNotes
+     * const reportNotes = await prisma.reportNote.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const reportNoteWithIdOnly = await prisma.reportNote.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ReportNoteFindManyArgs>(args?: SelectSubset<T, ReportNoteFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReportNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ReportNote.
+     * @param {ReportNoteCreateArgs} args - Arguments to create a ReportNote.
+     * @example
+     * // Create one ReportNote
+     * const ReportNote = await prisma.reportNote.create({
+     *   data: {
+     *     // ... data to create a ReportNote
+     *   }
+     * })
+     * 
+     */
+    create<T extends ReportNoteCreateArgs>(args: SelectSubset<T, ReportNoteCreateArgs<ExtArgs>>): Prisma__ReportNoteClient<$Result.GetResult<Prisma.$ReportNotePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ReportNotes.
+     * @param {ReportNoteCreateManyArgs} args - Arguments to create many ReportNotes.
+     * @example
+     * // Create many ReportNotes
+     * const reportNote = await prisma.reportNote.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ReportNoteCreateManyArgs>(args?: SelectSubset<T, ReportNoteCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ReportNotes and returns the data saved in the database.
+     * @param {ReportNoteCreateManyAndReturnArgs} args - Arguments to create many ReportNotes.
+     * @example
+     * // Create many ReportNotes
+     * const reportNote = await prisma.reportNote.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ReportNotes and only return the `id`
+     * const reportNoteWithIdOnly = await prisma.reportNote.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ReportNoteCreateManyAndReturnArgs>(args?: SelectSubset<T, ReportNoteCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReportNotePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ReportNote.
+     * @param {ReportNoteDeleteArgs} args - Arguments to delete one ReportNote.
+     * @example
+     * // Delete one ReportNote
+     * const ReportNote = await prisma.reportNote.delete({
+     *   where: {
+     *     // ... filter to delete one ReportNote
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ReportNoteDeleteArgs>(args: SelectSubset<T, ReportNoteDeleteArgs<ExtArgs>>): Prisma__ReportNoteClient<$Result.GetResult<Prisma.$ReportNotePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ReportNote.
+     * @param {ReportNoteUpdateArgs} args - Arguments to update one ReportNote.
+     * @example
+     * // Update one ReportNote
+     * const reportNote = await prisma.reportNote.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ReportNoteUpdateArgs>(args: SelectSubset<T, ReportNoteUpdateArgs<ExtArgs>>): Prisma__ReportNoteClient<$Result.GetResult<Prisma.$ReportNotePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ReportNotes.
+     * @param {ReportNoteDeleteManyArgs} args - Arguments to filter ReportNotes to delete.
+     * @example
+     * // Delete a few ReportNotes
+     * const { count } = await prisma.reportNote.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ReportNoteDeleteManyArgs>(args?: SelectSubset<T, ReportNoteDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ReportNotes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReportNoteUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ReportNotes
+     * const reportNote = await prisma.reportNote.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ReportNoteUpdateManyArgs>(args: SelectSubset<T, ReportNoteUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ReportNotes and returns the data updated in the database.
+     * @param {ReportNoteUpdateManyAndReturnArgs} args - Arguments to update many ReportNotes.
+     * @example
+     * // Update many ReportNotes
+     * const reportNote = await prisma.reportNote.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ReportNotes and only return the `id`
+     * const reportNoteWithIdOnly = await prisma.reportNote.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ReportNoteUpdateManyAndReturnArgs>(args: SelectSubset<T, ReportNoteUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReportNotePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ReportNote.
+     * @param {ReportNoteUpsertArgs} args - Arguments to update or create a ReportNote.
+     * @example
+     * // Update or create a ReportNote
+     * const reportNote = await prisma.reportNote.upsert({
+     *   create: {
+     *     // ... data to create a ReportNote
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ReportNote we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ReportNoteUpsertArgs>(args: SelectSubset<T, ReportNoteUpsertArgs<ExtArgs>>): Prisma__ReportNoteClient<$Result.GetResult<Prisma.$ReportNotePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ReportNotes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReportNoteCountArgs} args - Arguments to filter ReportNotes to count.
+     * @example
+     * // Count the number of ReportNotes
+     * const count = await prisma.reportNote.count({
+     *   where: {
+     *     // ... the filter for the ReportNotes we want to count
+     *   }
+     * })
+    **/
+    count<T extends ReportNoteCountArgs>(
+      args?: Subset<T, ReportNoteCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ReportNoteCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ReportNote.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReportNoteAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ReportNoteAggregateArgs>(args: Subset<T, ReportNoteAggregateArgs>): Prisma.PrismaPromise<GetReportNoteAggregateType<T>>
+
+    /**
+     * Group by ReportNote.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReportNoteGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ReportNoteGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ReportNoteGroupByArgs['orderBy'] }
+        : { orderBy?: ReportNoteGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ReportNoteGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetReportNoteGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ReportNote model
+   */
+  readonly fields: ReportNoteFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ReportNote.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ReportNoteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    report<T extends UserReportDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserReportDefaultArgs<ExtArgs>>): Prisma__UserReportClient<$Result.GetResult<Prisma.$UserReportPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    admin<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ReportNote model
+   */
+  interface ReportNoteFieldRefs {
+    readonly id: FieldRef<"ReportNote", 'String'>
+    readonly reportId: FieldRef<"ReportNote", 'String'>
+    readonly adminId: FieldRef<"ReportNote", 'String'>
+    readonly body: FieldRef<"ReportNote", 'String'>
+    readonly createdAt: FieldRef<"ReportNote", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ReportNote findUnique
+   */
+  export type ReportNoteFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportNote
+     */
+    select?: ReportNoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportNote
+     */
+    omit?: ReportNoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportNoteInclude<ExtArgs> | null
+    /**
+     * Filter, which ReportNote to fetch.
+     */
+    where: ReportNoteWhereUniqueInput
+  }
+
+  /**
+   * ReportNote findUniqueOrThrow
+   */
+  export type ReportNoteFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportNote
+     */
+    select?: ReportNoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportNote
+     */
+    omit?: ReportNoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportNoteInclude<ExtArgs> | null
+    /**
+     * Filter, which ReportNote to fetch.
+     */
+    where: ReportNoteWhereUniqueInput
+  }
+
+  /**
+   * ReportNote findFirst
+   */
+  export type ReportNoteFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportNote
+     */
+    select?: ReportNoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportNote
+     */
+    omit?: ReportNoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportNoteInclude<ExtArgs> | null
+    /**
+     * Filter, which ReportNote to fetch.
+     */
+    where?: ReportNoteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReportNotes to fetch.
+     */
+    orderBy?: ReportNoteOrderByWithRelationInput | ReportNoteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ReportNotes.
+     */
+    cursor?: ReportNoteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReportNotes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReportNotes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ReportNotes.
+     */
+    distinct?: ReportNoteScalarFieldEnum | ReportNoteScalarFieldEnum[]
+  }
+
+  /**
+   * ReportNote findFirstOrThrow
+   */
+  export type ReportNoteFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportNote
+     */
+    select?: ReportNoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportNote
+     */
+    omit?: ReportNoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportNoteInclude<ExtArgs> | null
+    /**
+     * Filter, which ReportNote to fetch.
+     */
+    where?: ReportNoteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReportNotes to fetch.
+     */
+    orderBy?: ReportNoteOrderByWithRelationInput | ReportNoteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ReportNotes.
+     */
+    cursor?: ReportNoteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReportNotes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReportNotes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ReportNotes.
+     */
+    distinct?: ReportNoteScalarFieldEnum | ReportNoteScalarFieldEnum[]
+  }
+
+  /**
+   * ReportNote findMany
+   */
+  export type ReportNoteFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportNote
+     */
+    select?: ReportNoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportNote
+     */
+    omit?: ReportNoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportNoteInclude<ExtArgs> | null
+    /**
+     * Filter, which ReportNotes to fetch.
+     */
+    where?: ReportNoteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReportNotes to fetch.
+     */
+    orderBy?: ReportNoteOrderByWithRelationInput | ReportNoteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ReportNotes.
+     */
+    cursor?: ReportNoteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReportNotes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReportNotes.
+     */
+    skip?: number
+    distinct?: ReportNoteScalarFieldEnum | ReportNoteScalarFieldEnum[]
+  }
+
+  /**
+   * ReportNote create
+   */
+  export type ReportNoteCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportNote
+     */
+    select?: ReportNoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportNote
+     */
+    omit?: ReportNoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportNoteInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ReportNote.
+     */
+    data: XOR<ReportNoteCreateInput, ReportNoteUncheckedCreateInput>
+  }
+
+  /**
+   * ReportNote createMany
+   */
+  export type ReportNoteCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ReportNotes.
+     */
+    data: ReportNoteCreateManyInput | ReportNoteCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ReportNote createManyAndReturn
+   */
+  export type ReportNoteCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportNote
+     */
+    select?: ReportNoteSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportNote
+     */
+    omit?: ReportNoteOmit<ExtArgs> | null
+    /**
+     * The data used to create many ReportNotes.
+     */
+    data: ReportNoteCreateManyInput | ReportNoteCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportNoteIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ReportNote update
+   */
+  export type ReportNoteUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportNote
+     */
+    select?: ReportNoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportNote
+     */
+    omit?: ReportNoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportNoteInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ReportNote.
+     */
+    data: XOR<ReportNoteUpdateInput, ReportNoteUncheckedUpdateInput>
+    /**
+     * Choose, which ReportNote to update.
+     */
+    where: ReportNoteWhereUniqueInput
+  }
+
+  /**
+   * ReportNote updateMany
+   */
+  export type ReportNoteUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ReportNotes.
+     */
+    data: XOR<ReportNoteUpdateManyMutationInput, ReportNoteUncheckedUpdateManyInput>
+    /**
+     * Filter which ReportNotes to update
+     */
+    where?: ReportNoteWhereInput
+    /**
+     * Limit how many ReportNotes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ReportNote updateManyAndReturn
+   */
+  export type ReportNoteUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportNote
+     */
+    select?: ReportNoteSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportNote
+     */
+    omit?: ReportNoteOmit<ExtArgs> | null
+    /**
+     * The data used to update ReportNotes.
+     */
+    data: XOR<ReportNoteUpdateManyMutationInput, ReportNoteUncheckedUpdateManyInput>
+    /**
+     * Filter which ReportNotes to update
+     */
+    where?: ReportNoteWhereInput
+    /**
+     * Limit how many ReportNotes to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportNoteIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ReportNote upsert
+   */
+  export type ReportNoteUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportNote
+     */
+    select?: ReportNoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportNote
+     */
+    omit?: ReportNoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportNoteInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ReportNote to update in case it exists.
+     */
+    where: ReportNoteWhereUniqueInput
+    /**
+     * In case the ReportNote found by the `where` argument doesn't exist, create a new ReportNote with this data.
+     */
+    create: XOR<ReportNoteCreateInput, ReportNoteUncheckedCreateInput>
+    /**
+     * In case the ReportNote was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ReportNoteUpdateInput, ReportNoteUncheckedUpdateInput>
+  }
+
+  /**
+   * ReportNote delete
+   */
+  export type ReportNoteDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportNote
+     */
+    select?: ReportNoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportNote
+     */
+    omit?: ReportNoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportNoteInclude<ExtArgs> | null
+    /**
+     * Filter which ReportNote to delete.
+     */
+    where: ReportNoteWhereUniqueInput
+  }
+
+  /**
+   * ReportNote deleteMany
+   */
+  export type ReportNoteDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ReportNotes to delete
+     */
+    where?: ReportNoteWhereInput
+    /**
+     * Limit how many ReportNotes to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ReportNote without action
+   */
+  export type ReportNoteDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportNote
+     */
+    select?: ReportNoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportNote
+     */
+    omit?: ReportNoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportNoteInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ReportStatusChange
+   */
+
+  export type AggregateReportStatusChange = {
+    _count: ReportStatusChangeCountAggregateOutputType | null
+    _min: ReportStatusChangeMinAggregateOutputType | null
+    _max: ReportStatusChangeMaxAggregateOutputType | null
+  }
+
+  export type ReportStatusChangeMinAggregateOutputType = {
+    id: string | null
+    reportId: string | null
+    fromStatus: $Enums.ReportStatus | null
+    toStatus: $Enums.ReportStatus | null
+    adminId: string | null
+    reason: string | null
+    createdAt: Date | null
+  }
+
+  export type ReportStatusChangeMaxAggregateOutputType = {
+    id: string | null
+    reportId: string | null
+    fromStatus: $Enums.ReportStatus | null
+    toStatus: $Enums.ReportStatus | null
+    adminId: string | null
+    reason: string | null
+    createdAt: Date | null
+  }
+
+  export type ReportStatusChangeCountAggregateOutputType = {
+    id: number
+    reportId: number
+    fromStatus: number
+    toStatus: number
+    adminId: number
+    reason: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ReportStatusChangeMinAggregateInputType = {
+    id?: true
+    reportId?: true
+    fromStatus?: true
+    toStatus?: true
+    adminId?: true
+    reason?: true
+    createdAt?: true
+  }
+
+  export type ReportStatusChangeMaxAggregateInputType = {
+    id?: true
+    reportId?: true
+    fromStatus?: true
+    toStatus?: true
+    adminId?: true
+    reason?: true
+    createdAt?: true
+  }
+
+  export type ReportStatusChangeCountAggregateInputType = {
+    id?: true
+    reportId?: true
+    fromStatus?: true
+    toStatus?: true
+    adminId?: true
+    reason?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ReportStatusChangeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ReportStatusChange to aggregate.
+     */
+    where?: ReportStatusChangeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReportStatusChanges to fetch.
+     */
+    orderBy?: ReportStatusChangeOrderByWithRelationInput | ReportStatusChangeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ReportStatusChangeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReportStatusChanges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReportStatusChanges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ReportStatusChanges
+    **/
+    _count?: true | ReportStatusChangeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ReportStatusChangeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ReportStatusChangeMaxAggregateInputType
+  }
+
+  export type GetReportStatusChangeAggregateType<T extends ReportStatusChangeAggregateArgs> = {
+        [P in keyof T & keyof AggregateReportStatusChange]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateReportStatusChange[P]>
+      : GetScalarType<T[P], AggregateReportStatusChange[P]>
+  }
+
+
+
+
+  export type ReportStatusChangeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ReportStatusChangeWhereInput
+    orderBy?: ReportStatusChangeOrderByWithAggregationInput | ReportStatusChangeOrderByWithAggregationInput[]
+    by: ReportStatusChangeScalarFieldEnum[] | ReportStatusChangeScalarFieldEnum
+    having?: ReportStatusChangeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ReportStatusChangeCountAggregateInputType | true
+    _min?: ReportStatusChangeMinAggregateInputType
+    _max?: ReportStatusChangeMaxAggregateInputType
+  }
+
+  export type ReportStatusChangeGroupByOutputType = {
+    id: string
+    reportId: string
+    fromStatus: $Enums.ReportStatus
+    toStatus: $Enums.ReportStatus
+    adminId: string
+    reason: string | null
+    createdAt: Date
+    _count: ReportStatusChangeCountAggregateOutputType | null
+    _min: ReportStatusChangeMinAggregateOutputType | null
+    _max: ReportStatusChangeMaxAggregateOutputType | null
+  }
+
+  type GetReportStatusChangeGroupByPayload<T extends ReportStatusChangeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ReportStatusChangeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ReportStatusChangeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ReportStatusChangeGroupByOutputType[P]>
+            : GetScalarType<T[P], ReportStatusChangeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ReportStatusChangeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    reportId?: boolean
+    fromStatus?: boolean
+    toStatus?: boolean
+    adminId?: boolean
+    reason?: boolean
+    createdAt?: boolean
+    report?: boolean | UserReportDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["reportStatusChange"]>
+
+  export type ReportStatusChangeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    reportId?: boolean
+    fromStatus?: boolean
+    toStatus?: boolean
+    adminId?: boolean
+    reason?: boolean
+    createdAt?: boolean
+    report?: boolean | UserReportDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["reportStatusChange"]>
+
+  export type ReportStatusChangeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    reportId?: boolean
+    fromStatus?: boolean
+    toStatus?: boolean
+    adminId?: boolean
+    reason?: boolean
+    createdAt?: boolean
+    report?: boolean | UserReportDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["reportStatusChange"]>
+
+  export type ReportStatusChangeSelectScalar = {
+    id?: boolean
+    reportId?: boolean
+    fromStatus?: boolean
+    toStatus?: boolean
+    adminId?: boolean
+    reason?: boolean
+    createdAt?: boolean
+  }
+
+  export type ReportStatusChangeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "reportId" | "fromStatus" | "toStatus" | "adminId" | "reason" | "createdAt", ExtArgs["result"]["reportStatusChange"]>
+  export type ReportStatusChangeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | UserReportDefaultArgs<ExtArgs>
+  }
+  export type ReportStatusChangeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | UserReportDefaultArgs<ExtArgs>
+  }
+  export type ReportStatusChangeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | UserReportDefaultArgs<ExtArgs>
+  }
+
+  export type $ReportStatusChangePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ReportStatusChange"
+    objects: {
+      report: Prisma.$UserReportPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      reportId: string
+      fromStatus: $Enums.ReportStatus
+      toStatus: $Enums.ReportStatus
+      adminId: string
+      reason: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["reportStatusChange"]>
+    composites: {}
+  }
+
+  type ReportStatusChangeGetPayload<S extends boolean | null | undefined | ReportStatusChangeDefaultArgs> = $Result.GetResult<Prisma.$ReportStatusChangePayload, S>
+
+  type ReportStatusChangeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ReportStatusChangeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ReportStatusChangeCountAggregateInputType | true
+    }
+
+  export interface ReportStatusChangeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ReportStatusChange'], meta: { name: 'ReportStatusChange' } }
+    /**
+     * Find zero or one ReportStatusChange that matches the filter.
+     * @param {ReportStatusChangeFindUniqueArgs} args - Arguments to find a ReportStatusChange
+     * @example
+     * // Get one ReportStatusChange
+     * const reportStatusChange = await prisma.reportStatusChange.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ReportStatusChangeFindUniqueArgs>(args: SelectSubset<T, ReportStatusChangeFindUniqueArgs<ExtArgs>>): Prisma__ReportStatusChangeClient<$Result.GetResult<Prisma.$ReportStatusChangePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ReportStatusChange that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ReportStatusChangeFindUniqueOrThrowArgs} args - Arguments to find a ReportStatusChange
+     * @example
+     * // Get one ReportStatusChange
+     * const reportStatusChange = await prisma.reportStatusChange.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ReportStatusChangeFindUniqueOrThrowArgs>(args: SelectSubset<T, ReportStatusChangeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ReportStatusChangeClient<$Result.GetResult<Prisma.$ReportStatusChangePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ReportStatusChange that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReportStatusChangeFindFirstArgs} args - Arguments to find a ReportStatusChange
+     * @example
+     * // Get one ReportStatusChange
+     * const reportStatusChange = await prisma.reportStatusChange.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ReportStatusChangeFindFirstArgs>(args?: SelectSubset<T, ReportStatusChangeFindFirstArgs<ExtArgs>>): Prisma__ReportStatusChangeClient<$Result.GetResult<Prisma.$ReportStatusChangePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ReportStatusChange that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReportStatusChangeFindFirstOrThrowArgs} args - Arguments to find a ReportStatusChange
+     * @example
+     * // Get one ReportStatusChange
+     * const reportStatusChange = await prisma.reportStatusChange.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ReportStatusChangeFindFirstOrThrowArgs>(args?: SelectSubset<T, ReportStatusChangeFindFirstOrThrowArgs<ExtArgs>>): Prisma__ReportStatusChangeClient<$Result.GetResult<Prisma.$ReportStatusChangePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ReportStatusChanges that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReportStatusChangeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ReportStatusChanges
+     * const reportStatusChanges = await prisma.reportStatusChange.findMany()
+     * 
+     * // Get first 10 ReportStatusChanges
+     * const reportStatusChanges = await prisma.reportStatusChange.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const reportStatusChangeWithIdOnly = await prisma.reportStatusChange.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ReportStatusChangeFindManyArgs>(args?: SelectSubset<T, ReportStatusChangeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReportStatusChangePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ReportStatusChange.
+     * @param {ReportStatusChangeCreateArgs} args - Arguments to create a ReportStatusChange.
+     * @example
+     * // Create one ReportStatusChange
+     * const ReportStatusChange = await prisma.reportStatusChange.create({
+     *   data: {
+     *     // ... data to create a ReportStatusChange
+     *   }
+     * })
+     * 
+     */
+    create<T extends ReportStatusChangeCreateArgs>(args: SelectSubset<T, ReportStatusChangeCreateArgs<ExtArgs>>): Prisma__ReportStatusChangeClient<$Result.GetResult<Prisma.$ReportStatusChangePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ReportStatusChanges.
+     * @param {ReportStatusChangeCreateManyArgs} args - Arguments to create many ReportStatusChanges.
+     * @example
+     * // Create many ReportStatusChanges
+     * const reportStatusChange = await prisma.reportStatusChange.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ReportStatusChangeCreateManyArgs>(args?: SelectSubset<T, ReportStatusChangeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ReportStatusChanges and returns the data saved in the database.
+     * @param {ReportStatusChangeCreateManyAndReturnArgs} args - Arguments to create many ReportStatusChanges.
+     * @example
+     * // Create many ReportStatusChanges
+     * const reportStatusChange = await prisma.reportStatusChange.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ReportStatusChanges and only return the `id`
+     * const reportStatusChangeWithIdOnly = await prisma.reportStatusChange.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ReportStatusChangeCreateManyAndReturnArgs>(args?: SelectSubset<T, ReportStatusChangeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReportStatusChangePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ReportStatusChange.
+     * @param {ReportStatusChangeDeleteArgs} args - Arguments to delete one ReportStatusChange.
+     * @example
+     * // Delete one ReportStatusChange
+     * const ReportStatusChange = await prisma.reportStatusChange.delete({
+     *   where: {
+     *     // ... filter to delete one ReportStatusChange
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ReportStatusChangeDeleteArgs>(args: SelectSubset<T, ReportStatusChangeDeleteArgs<ExtArgs>>): Prisma__ReportStatusChangeClient<$Result.GetResult<Prisma.$ReportStatusChangePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ReportStatusChange.
+     * @param {ReportStatusChangeUpdateArgs} args - Arguments to update one ReportStatusChange.
+     * @example
+     * // Update one ReportStatusChange
+     * const reportStatusChange = await prisma.reportStatusChange.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ReportStatusChangeUpdateArgs>(args: SelectSubset<T, ReportStatusChangeUpdateArgs<ExtArgs>>): Prisma__ReportStatusChangeClient<$Result.GetResult<Prisma.$ReportStatusChangePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ReportStatusChanges.
+     * @param {ReportStatusChangeDeleteManyArgs} args - Arguments to filter ReportStatusChanges to delete.
+     * @example
+     * // Delete a few ReportStatusChanges
+     * const { count } = await prisma.reportStatusChange.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ReportStatusChangeDeleteManyArgs>(args?: SelectSubset<T, ReportStatusChangeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ReportStatusChanges.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReportStatusChangeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ReportStatusChanges
+     * const reportStatusChange = await prisma.reportStatusChange.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ReportStatusChangeUpdateManyArgs>(args: SelectSubset<T, ReportStatusChangeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ReportStatusChanges and returns the data updated in the database.
+     * @param {ReportStatusChangeUpdateManyAndReturnArgs} args - Arguments to update many ReportStatusChanges.
+     * @example
+     * // Update many ReportStatusChanges
+     * const reportStatusChange = await prisma.reportStatusChange.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ReportStatusChanges and only return the `id`
+     * const reportStatusChangeWithIdOnly = await prisma.reportStatusChange.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ReportStatusChangeUpdateManyAndReturnArgs>(args: SelectSubset<T, ReportStatusChangeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReportStatusChangePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ReportStatusChange.
+     * @param {ReportStatusChangeUpsertArgs} args - Arguments to update or create a ReportStatusChange.
+     * @example
+     * // Update or create a ReportStatusChange
+     * const reportStatusChange = await prisma.reportStatusChange.upsert({
+     *   create: {
+     *     // ... data to create a ReportStatusChange
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ReportStatusChange we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ReportStatusChangeUpsertArgs>(args: SelectSubset<T, ReportStatusChangeUpsertArgs<ExtArgs>>): Prisma__ReportStatusChangeClient<$Result.GetResult<Prisma.$ReportStatusChangePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ReportStatusChanges.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReportStatusChangeCountArgs} args - Arguments to filter ReportStatusChanges to count.
+     * @example
+     * // Count the number of ReportStatusChanges
+     * const count = await prisma.reportStatusChange.count({
+     *   where: {
+     *     // ... the filter for the ReportStatusChanges we want to count
+     *   }
+     * })
+    **/
+    count<T extends ReportStatusChangeCountArgs>(
+      args?: Subset<T, ReportStatusChangeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ReportStatusChangeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ReportStatusChange.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReportStatusChangeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ReportStatusChangeAggregateArgs>(args: Subset<T, ReportStatusChangeAggregateArgs>): Prisma.PrismaPromise<GetReportStatusChangeAggregateType<T>>
+
+    /**
+     * Group by ReportStatusChange.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReportStatusChangeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ReportStatusChangeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ReportStatusChangeGroupByArgs['orderBy'] }
+        : { orderBy?: ReportStatusChangeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ReportStatusChangeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetReportStatusChangeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ReportStatusChange model
+   */
+  readonly fields: ReportStatusChangeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ReportStatusChange.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ReportStatusChangeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    report<T extends UserReportDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserReportDefaultArgs<ExtArgs>>): Prisma__UserReportClient<$Result.GetResult<Prisma.$UserReportPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ReportStatusChange model
+   */
+  interface ReportStatusChangeFieldRefs {
+    readonly id: FieldRef<"ReportStatusChange", 'String'>
+    readonly reportId: FieldRef<"ReportStatusChange", 'String'>
+    readonly fromStatus: FieldRef<"ReportStatusChange", 'ReportStatus'>
+    readonly toStatus: FieldRef<"ReportStatusChange", 'ReportStatus'>
+    readonly adminId: FieldRef<"ReportStatusChange", 'String'>
+    readonly reason: FieldRef<"ReportStatusChange", 'String'>
+    readonly createdAt: FieldRef<"ReportStatusChange", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ReportStatusChange findUnique
+   */
+  export type ReportStatusChangeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportStatusChange
+     */
+    select?: ReportStatusChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportStatusChange
+     */
+    omit?: ReportStatusChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportStatusChangeInclude<ExtArgs> | null
+    /**
+     * Filter, which ReportStatusChange to fetch.
+     */
+    where: ReportStatusChangeWhereUniqueInput
+  }
+
+  /**
+   * ReportStatusChange findUniqueOrThrow
+   */
+  export type ReportStatusChangeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportStatusChange
+     */
+    select?: ReportStatusChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportStatusChange
+     */
+    omit?: ReportStatusChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportStatusChangeInclude<ExtArgs> | null
+    /**
+     * Filter, which ReportStatusChange to fetch.
+     */
+    where: ReportStatusChangeWhereUniqueInput
+  }
+
+  /**
+   * ReportStatusChange findFirst
+   */
+  export type ReportStatusChangeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportStatusChange
+     */
+    select?: ReportStatusChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportStatusChange
+     */
+    omit?: ReportStatusChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportStatusChangeInclude<ExtArgs> | null
+    /**
+     * Filter, which ReportStatusChange to fetch.
+     */
+    where?: ReportStatusChangeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReportStatusChanges to fetch.
+     */
+    orderBy?: ReportStatusChangeOrderByWithRelationInput | ReportStatusChangeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ReportStatusChanges.
+     */
+    cursor?: ReportStatusChangeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReportStatusChanges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReportStatusChanges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ReportStatusChanges.
+     */
+    distinct?: ReportStatusChangeScalarFieldEnum | ReportStatusChangeScalarFieldEnum[]
+  }
+
+  /**
+   * ReportStatusChange findFirstOrThrow
+   */
+  export type ReportStatusChangeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportStatusChange
+     */
+    select?: ReportStatusChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportStatusChange
+     */
+    omit?: ReportStatusChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportStatusChangeInclude<ExtArgs> | null
+    /**
+     * Filter, which ReportStatusChange to fetch.
+     */
+    where?: ReportStatusChangeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReportStatusChanges to fetch.
+     */
+    orderBy?: ReportStatusChangeOrderByWithRelationInput | ReportStatusChangeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ReportStatusChanges.
+     */
+    cursor?: ReportStatusChangeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReportStatusChanges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReportStatusChanges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ReportStatusChanges.
+     */
+    distinct?: ReportStatusChangeScalarFieldEnum | ReportStatusChangeScalarFieldEnum[]
+  }
+
+  /**
+   * ReportStatusChange findMany
+   */
+  export type ReportStatusChangeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportStatusChange
+     */
+    select?: ReportStatusChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportStatusChange
+     */
+    omit?: ReportStatusChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportStatusChangeInclude<ExtArgs> | null
+    /**
+     * Filter, which ReportStatusChanges to fetch.
+     */
+    where?: ReportStatusChangeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReportStatusChanges to fetch.
+     */
+    orderBy?: ReportStatusChangeOrderByWithRelationInput | ReportStatusChangeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ReportStatusChanges.
+     */
+    cursor?: ReportStatusChangeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReportStatusChanges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReportStatusChanges.
+     */
+    skip?: number
+    distinct?: ReportStatusChangeScalarFieldEnum | ReportStatusChangeScalarFieldEnum[]
+  }
+
+  /**
+   * ReportStatusChange create
+   */
+  export type ReportStatusChangeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportStatusChange
+     */
+    select?: ReportStatusChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportStatusChange
+     */
+    omit?: ReportStatusChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportStatusChangeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ReportStatusChange.
+     */
+    data: XOR<ReportStatusChangeCreateInput, ReportStatusChangeUncheckedCreateInput>
+  }
+
+  /**
+   * ReportStatusChange createMany
+   */
+  export type ReportStatusChangeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ReportStatusChanges.
+     */
+    data: ReportStatusChangeCreateManyInput | ReportStatusChangeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ReportStatusChange createManyAndReturn
+   */
+  export type ReportStatusChangeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportStatusChange
+     */
+    select?: ReportStatusChangeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportStatusChange
+     */
+    omit?: ReportStatusChangeOmit<ExtArgs> | null
+    /**
+     * The data used to create many ReportStatusChanges.
+     */
+    data: ReportStatusChangeCreateManyInput | ReportStatusChangeCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportStatusChangeIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ReportStatusChange update
+   */
+  export type ReportStatusChangeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportStatusChange
+     */
+    select?: ReportStatusChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportStatusChange
+     */
+    omit?: ReportStatusChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportStatusChangeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ReportStatusChange.
+     */
+    data: XOR<ReportStatusChangeUpdateInput, ReportStatusChangeUncheckedUpdateInput>
+    /**
+     * Choose, which ReportStatusChange to update.
+     */
+    where: ReportStatusChangeWhereUniqueInput
+  }
+
+  /**
+   * ReportStatusChange updateMany
+   */
+  export type ReportStatusChangeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ReportStatusChanges.
+     */
+    data: XOR<ReportStatusChangeUpdateManyMutationInput, ReportStatusChangeUncheckedUpdateManyInput>
+    /**
+     * Filter which ReportStatusChanges to update
+     */
+    where?: ReportStatusChangeWhereInput
+    /**
+     * Limit how many ReportStatusChanges to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ReportStatusChange updateManyAndReturn
+   */
+  export type ReportStatusChangeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportStatusChange
+     */
+    select?: ReportStatusChangeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportStatusChange
+     */
+    omit?: ReportStatusChangeOmit<ExtArgs> | null
+    /**
+     * The data used to update ReportStatusChanges.
+     */
+    data: XOR<ReportStatusChangeUpdateManyMutationInput, ReportStatusChangeUncheckedUpdateManyInput>
+    /**
+     * Filter which ReportStatusChanges to update
+     */
+    where?: ReportStatusChangeWhereInput
+    /**
+     * Limit how many ReportStatusChanges to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportStatusChangeIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ReportStatusChange upsert
+   */
+  export type ReportStatusChangeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportStatusChange
+     */
+    select?: ReportStatusChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportStatusChange
+     */
+    omit?: ReportStatusChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportStatusChangeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ReportStatusChange to update in case it exists.
+     */
+    where: ReportStatusChangeWhereUniqueInput
+    /**
+     * In case the ReportStatusChange found by the `where` argument doesn't exist, create a new ReportStatusChange with this data.
+     */
+    create: XOR<ReportStatusChangeCreateInput, ReportStatusChangeUncheckedCreateInput>
+    /**
+     * In case the ReportStatusChange was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ReportStatusChangeUpdateInput, ReportStatusChangeUncheckedUpdateInput>
+  }
+
+  /**
+   * ReportStatusChange delete
+   */
+  export type ReportStatusChangeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportStatusChange
+     */
+    select?: ReportStatusChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportStatusChange
+     */
+    omit?: ReportStatusChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportStatusChangeInclude<ExtArgs> | null
+    /**
+     * Filter which ReportStatusChange to delete.
+     */
+    where: ReportStatusChangeWhereUniqueInput
+  }
+
+  /**
+   * ReportStatusChange deleteMany
+   */
+  export type ReportStatusChangeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ReportStatusChanges to delete
+     */
+    where?: ReportStatusChangeWhereInput
+    /**
+     * Limit how many ReportStatusChanges to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ReportStatusChange without action
+   */
+  export type ReportStatusChangeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReportStatusChange
+     */
+    select?: ReportStatusChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReportStatusChange
+     */
+    omit?: ReportStatusChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReportStatusChangeInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ModerationAction
+   */
+
+  export type AggregateModerationAction = {
+    _count: ModerationActionCountAggregateOutputType | null
+    _min: ModerationActionMinAggregateOutputType | null
+    _max: ModerationActionMaxAggregateOutputType | null
+  }
+
+  export type ModerationActionMinAggregateOutputType = {
+    id: string | null
+    adminId: string | null
+    userId: string | null
+    type: $Enums.ModerationActionType | null
+    reason: string | null
+    startsAt: Date | null
+    endsAt: Date | null
+    revokedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type ModerationActionMaxAggregateOutputType = {
+    id: string | null
+    adminId: string | null
+    userId: string | null
+    type: $Enums.ModerationActionType | null
+    reason: string | null
+    startsAt: Date | null
+    endsAt: Date | null
+    revokedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type ModerationActionCountAggregateOutputType = {
+    id: number
+    adminId: number
+    userId: number
+    type: number
+    reason: number
+    startsAt: number
+    endsAt: number
+    revokedAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ModerationActionMinAggregateInputType = {
+    id?: true
+    adminId?: true
+    userId?: true
+    type?: true
+    reason?: true
+    startsAt?: true
+    endsAt?: true
+    revokedAt?: true
+    createdAt?: true
+  }
+
+  export type ModerationActionMaxAggregateInputType = {
+    id?: true
+    adminId?: true
+    userId?: true
+    type?: true
+    reason?: true
+    startsAt?: true
+    endsAt?: true
+    revokedAt?: true
+    createdAt?: true
+  }
+
+  export type ModerationActionCountAggregateInputType = {
+    id?: true
+    adminId?: true
+    userId?: true
+    type?: true
+    reason?: true
+    startsAt?: true
+    endsAt?: true
+    revokedAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ModerationActionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ModerationAction to aggregate.
+     */
+    where?: ModerationActionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ModerationActions to fetch.
+     */
+    orderBy?: ModerationActionOrderByWithRelationInput | ModerationActionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ModerationActionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ModerationActions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ModerationActions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ModerationActions
+    **/
+    _count?: true | ModerationActionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ModerationActionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ModerationActionMaxAggregateInputType
+  }
+
+  export type GetModerationActionAggregateType<T extends ModerationActionAggregateArgs> = {
+        [P in keyof T & keyof AggregateModerationAction]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateModerationAction[P]>
+      : GetScalarType<T[P], AggregateModerationAction[P]>
+  }
+
+
+
+
+  export type ModerationActionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ModerationActionWhereInput
+    orderBy?: ModerationActionOrderByWithAggregationInput | ModerationActionOrderByWithAggregationInput[]
+    by: ModerationActionScalarFieldEnum[] | ModerationActionScalarFieldEnum
+    having?: ModerationActionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ModerationActionCountAggregateInputType | true
+    _min?: ModerationActionMinAggregateInputType
+    _max?: ModerationActionMaxAggregateInputType
+  }
+
+  export type ModerationActionGroupByOutputType = {
+    id: string
+    adminId: string
+    userId: string
+    type: $Enums.ModerationActionType
+    reason: string
+    startsAt: Date
+    endsAt: Date | null
+    revokedAt: Date | null
+    createdAt: Date
+    _count: ModerationActionCountAggregateOutputType | null
+    _min: ModerationActionMinAggregateOutputType | null
+    _max: ModerationActionMaxAggregateOutputType | null
+  }
+
+  type GetModerationActionGroupByPayload<T extends ModerationActionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ModerationActionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ModerationActionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ModerationActionGroupByOutputType[P]>
+            : GetScalarType<T[P], ModerationActionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ModerationActionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    adminId?: boolean
+    userId?: boolean
+    type?: boolean
+    reason?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    revokedAt?: boolean
+    createdAt?: boolean
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["moderationAction"]>
+
+  export type ModerationActionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    adminId?: boolean
+    userId?: boolean
+    type?: boolean
+    reason?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    revokedAt?: boolean
+    createdAt?: boolean
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["moderationAction"]>
+
+  export type ModerationActionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    adminId?: boolean
+    userId?: boolean
+    type?: boolean
+    reason?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    revokedAt?: boolean
+    createdAt?: boolean
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["moderationAction"]>
+
+  export type ModerationActionSelectScalar = {
+    id?: boolean
+    adminId?: boolean
+    userId?: boolean
+    type?: boolean
+    reason?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    revokedAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type ModerationActionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "adminId" | "userId" | "type" | "reason" | "startsAt" | "endsAt" | "revokedAt" | "createdAt", ExtArgs["result"]["moderationAction"]>
+  export type ModerationActionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ModerationActionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ModerationActionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    admin?: boolean | UserDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $ModerationActionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ModerationAction"
+    objects: {
+      admin: Prisma.$UserPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      adminId: string
+      userId: string
+      type: $Enums.ModerationActionType
+      reason: string
+      startsAt: Date
+      endsAt: Date | null
+      revokedAt: Date | null
+      createdAt: Date
+    }, ExtArgs["result"]["moderationAction"]>
+    composites: {}
+  }
+
+  type ModerationActionGetPayload<S extends boolean | null | undefined | ModerationActionDefaultArgs> = $Result.GetResult<Prisma.$ModerationActionPayload, S>
+
+  type ModerationActionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ModerationActionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ModerationActionCountAggregateInputType | true
+    }
+
+  export interface ModerationActionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ModerationAction'], meta: { name: 'ModerationAction' } }
+    /**
+     * Find zero or one ModerationAction that matches the filter.
+     * @param {ModerationActionFindUniqueArgs} args - Arguments to find a ModerationAction
+     * @example
+     * // Get one ModerationAction
+     * const moderationAction = await prisma.moderationAction.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ModerationActionFindUniqueArgs>(args: SelectSubset<T, ModerationActionFindUniqueArgs<ExtArgs>>): Prisma__ModerationActionClient<$Result.GetResult<Prisma.$ModerationActionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ModerationAction that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ModerationActionFindUniqueOrThrowArgs} args - Arguments to find a ModerationAction
+     * @example
+     * // Get one ModerationAction
+     * const moderationAction = await prisma.moderationAction.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ModerationActionFindUniqueOrThrowArgs>(args: SelectSubset<T, ModerationActionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ModerationActionClient<$Result.GetResult<Prisma.$ModerationActionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ModerationAction that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ModerationActionFindFirstArgs} args - Arguments to find a ModerationAction
+     * @example
+     * // Get one ModerationAction
+     * const moderationAction = await prisma.moderationAction.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ModerationActionFindFirstArgs>(args?: SelectSubset<T, ModerationActionFindFirstArgs<ExtArgs>>): Prisma__ModerationActionClient<$Result.GetResult<Prisma.$ModerationActionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ModerationAction that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ModerationActionFindFirstOrThrowArgs} args - Arguments to find a ModerationAction
+     * @example
+     * // Get one ModerationAction
+     * const moderationAction = await prisma.moderationAction.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ModerationActionFindFirstOrThrowArgs>(args?: SelectSubset<T, ModerationActionFindFirstOrThrowArgs<ExtArgs>>): Prisma__ModerationActionClient<$Result.GetResult<Prisma.$ModerationActionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ModerationActions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ModerationActionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ModerationActions
+     * const moderationActions = await prisma.moderationAction.findMany()
+     * 
+     * // Get first 10 ModerationActions
+     * const moderationActions = await prisma.moderationAction.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const moderationActionWithIdOnly = await prisma.moderationAction.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ModerationActionFindManyArgs>(args?: SelectSubset<T, ModerationActionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ModerationActionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ModerationAction.
+     * @param {ModerationActionCreateArgs} args - Arguments to create a ModerationAction.
+     * @example
+     * // Create one ModerationAction
+     * const ModerationAction = await prisma.moderationAction.create({
+     *   data: {
+     *     // ... data to create a ModerationAction
+     *   }
+     * })
+     * 
+     */
+    create<T extends ModerationActionCreateArgs>(args: SelectSubset<T, ModerationActionCreateArgs<ExtArgs>>): Prisma__ModerationActionClient<$Result.GetResult<Prisma.$ModerationActionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ModerationActions.
+     * @param {ModerationActionCreateManyArgs} args - Arguments to create many ModerationActions.
+     * @example
+     * // Create many ModerationActions
+     * const moderationAction = await prisma.moderationAction.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ModerationActionCreateManyArgs>(args?: SelectSubset<T, ModerationActionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ModerationActions and returns the data saved in the database.
+     * @param {ModerationActionCreateManyAndReturnArgs} args - Arguments to create many ModerationActions.
+     * @example
+     * // Create many ModerationActions
+     * const moderationAction = await prisma.moderationAction.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ModerationActions and only return the `id`
+     * const moderationActionWithIdOnly = await prisma.moderationAction.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ModerationActionCreateManyAndReturnArgs>(args?: SelectSubset<T, ModerationActionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ModerationActionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ModerationAction.
+     * @param {ModerationActionDeleteArgs} args - Arguments to delete one ModerationAction.
+     * @example
+     * // Delete one ModerationAction
+     * const ModerationAction = await prisma.moderationAction.delete({
+     *   where: {
+     *     // ... filter to delete one ModerationAction
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ModerationActionDeleteArgs>(args: SelectSubset<T, ModerationActionDeleteArgs<ExtArgs>>): Prisma__ModerationActionClient<$Result.GetResult<Prisma.$ModerationActionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ModerationAction.
+     * @param {ModerationActionUpdateArgs} args - Arguments to update one ModerationAction.
+     * @example
+     * // Update one ModerationAction
+     * const moderationAction = await prisma.moderationAction.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ModerationActionUpdateArgs>(args: SelectSubset<T, ModerationActionUpdateArgs<ExtArgs>>): Prisma__ModerationActionClient<$Result.GetResult<Prisma.$ModerationActionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ModerationActions.
+     * @param {ModerationActionDeleteManyArgs} args - Arguments to filter ModerationActions to delete.
+     * @example
+     * // Delete a few ModerationActions
+     * const { count } = await prisma.moderationAction.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ModerationActionDeleteManyArgs>(args?: SelectSubset<T, ModerationActionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ModerationActions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ModerationActionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ModerationActions
+     * const moderationAction = await prisma.moderationAction.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ModerationActionUpdateManyArgs>(args: SelectSubset<T, ModerationActionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ModerationActions and returns the data updated in the database.
+     * @param {ModerationActionUpdateManyAndReturnArgs} args - Arguments to update many ModerationActions.
+     * @example
+     * // Update many ModerationActions
+     * const moderationAction = await prisma.moderationAction.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ModerationActions and only return the `id`
+     * const moderationActionWithIdOnly = await prisma.moderationAction.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ModerationActionUpdateManyAndReturnArgs>(args: SelectSubset<T, ModerationActionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ModerationActionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ModerationAction.
+     * @param {ModerationActionUpsertArgs} args - Arguments to update or create a ModerationAction.
+     * @example
+     * // Update or create a ModerationAction
+     * const moderationAction = await prisma.moderationAction.upsert({
+     *   create: {
+     *     // ... data to create a ModerationAction
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ModerationAction we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ModerationActionUpsertArgs>(args: SelectSubset<T, ModerationActionUpsertArgs<ExtArgs>>): Prisma__ModerationActionClient<$Result.GetResult<Prisma.$ModerationActionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ModerationActions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ModerationActionCountArgs} args - Arguments to filter ModerationActions to count.
+     * @example
+     * // Count the number of ModerationActions
+     * const count = await prisma.moderationAction.count({
+     *   where: {
+     *     // ... the filter for the ModerationActions we want to count
+     *   }
+     * })
+    **/
+    count<T extends ModerationActionCountArgs>(
+      args?: Subset<T, ModerationActionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ModerationActionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ModerationAction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ModerationActionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ModerationActionAggregateArgs>(args: Subset<T, ModerationActionAggregateArgs>): Prisma.PrismaPromise<GetModerationActionAggregateType<T>>
+
+    /**
+     * Group by ModerationAction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ModerationActionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ModerationActionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ModerationActionGroupByArgs['orderBy'] }
+        : { orderBy?: ModerationActionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ModerationActionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetModerationActionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ModerationAction model
+   */
+  readonly fields: ModerationActionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ModerationAction.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ModerationActionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    admin<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ModerationAction model
+   */
+  interface ModerationActionFieldRefs {
+    readonly id: FieldRef<"ModerationAction", 'String'>
+    readonly adminId: FieldRef<"ModerationAction", 'String'>
+    readonly userId: FieldRef<"ModerationAction", 'String'>
+    readonly type: FieldRef<"ModerationAction", 'ModerationActionType'>
+    readonly reason: FieldRef<"ModerationAction", 'String'>
+    readonly startsAt: FieldRef<"ModerationAction", 'DateTime'>
+    readonly endsAt: FieldRef<"ModerationAction", 'DateTime'>
+    readonly revokedAt: FieldRef<"ModerationAction", 'DateTime'>
+    readonly createdAt: FieldRef<"ModerationAction", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ModerationAction findUnique
+   */
+  export type ModerationActionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ModerationAction
+     */
+    select?: ModerationActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ModerationAction
+     */
+    omit?: ModerationActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ModerationActionInclude<ExtArgs> | null
+    /**
+     * Filter, which ModerationAction to fetch.
+     */
+    where: ModerationActionWhereUniqueInput
+  }
+
+  /**
+   * ModerationAction findUniqueOrThrow
+   */
+  export type ModerationActionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ModerationAction
+     */
+    select?: ModerationActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ModerationAction
+     */
+    omit?: ModerationActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ModerationActionInclude<ExtArgs> | null
+    /**
+     * Filter, which ModerationAction to fetch.
+     */
+    where: ModerationActionWhereUniqueInput
+  }
+
+  /**
+   * ModerationAction findFirst
+   */
+  export type ModerationActionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ModerationAction
+     */
+    select?: ModerationActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ModerationAction
+     */
+    omit?: ModerationActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ModerationActionInclude<ExtArgs> | null
+    /**
+     * Filter, which ModerationAction to fetch.
+     */
+    where?: ModerationActionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ModerationActions to fetch.
+     */
+    orderBy?: ModerationActionOrderByWithRelationInput | ModerationActionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ModerationActions.
+     */
+    cursor?: ModerationActionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ModerationActions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ModerationActions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ModerationActions.
+     */
+    distinct?: ModerationActionScalarFieldEnum | ModerationActionScalarFieldEnum[]
+  }
+
+  /**
+   * ModerationAction findFirstOrThrow
+   */
+  export type ModerationActionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ModerationAction
+     */
+    select?: ModerationActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ModerationAction
+     */
+    omit?: ModerationActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ModerationActionInclude<ExtArgs> | null
+    /**
+     * Filter, which ModerationAction to fetch.
+     */
+    where?: ModerationActionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ModerationActions to fetch.
+     */
+    orderBy?: ModerationActionOrderByWithRelationInput | ModerationActionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ModerationActions.
+     */
+    cursor?: ModerationActionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ModerationActions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ModerationActions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ModerationActions.
+     */
+    distinct?: ModerationActionScalarFieldEnum | ModerationActionScalarFieldEnum[]
+  }
+
+  /**
+   * ModerationAction findMany
+   */
+  export type ModerationActionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ModerationAction
+     */
+    select?: ModerationActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ModerationAction
+     */
+    omit?: ModerationActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ModerationActionInclude<ExtArgs> | null
+    /**
+     * Filter, which ModerationActions to fetch.
+     */
+    where?: ModerationActionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ModerationActions to fetch.
+     */
+    orderBy?: ModerationActionOrderByWithRelationInput | ModerationActionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ModerationActions.
+     */
+    cursor?: ModerationActionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ModerationActions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ModerationActions.
+     */
+    skip?: number
+    distinct?: ModerationActionScalarFieldEnum | ModerationActionScalarFieldEnum[]
+  }
+
+  /**
+   * ModerationAction create
+   */
+  export type ModerationActionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ModerationAction
+     */
+    select?: ModerationActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ModerationAction
+     */
+    omit?: ModerationActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ModerationActionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ModerationAction.
+     */
+    data: XOR<ModerationActionCreateInput, ModerationActionUncheckedCreateInput>
+  }
+
+  /**
+   * ModerationAction createMany
+   */
+  export type ModerationActionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ModerationActions.
+     */
+    data: ModerationActionCreateManyInput | ModerationActionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ModerationAction createManyAndReturn
+   */
+  export type ModerationActionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ModerationAction
+     */
+    select?: ModerationActionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ModerationAction
+     */
+    omit?: ModerationActionOmit<ExtArgs> | null
+    /**
+     * The data used to create many ModerationActions.
+     */
+    data: ModerationActionCreateManyInput | ModerationActionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ModerationActionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ModerationAction update
+   */
+  export type ModerationActionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ModerationAction
+     */
+    select?: ModerationActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ModerationAction
+     */
+    omit?: ModerationActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ModerationActionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ModerationAction.
+     */
+    data: XOR<ModerationActionUpdateInput, ModerationActionUncheckedUpdateInput>
+    /**
+     * Choose, which ModerationAction to update.
+     */
+    where: ModerationActionWhereUniqueInput
+  }
+
+  /**
+   * ModerationAction updateMany
+   */
+  export type ModerationActionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ModerationActions.
+     */
+    data: XOR<ModerationActionUpdateManyMutationInput, ModerationActionUncheckedUpdateManyInput>
+    /**
+     * Filter which ModerationActions to update
+     */
+    where?: ModerationActionWhereInput
+    /**
+     * Limit how many ModerationActions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ModerationAction updateManyAndReturn
+   */
+  export type ModerationActionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ModerationAction
+     */
+    select?: ModerationActionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ModerationAction
+     */
+    omit?: ModerationActionOmit<ExtArgs> | null
+    /**
+     * The data used to update ModerationActions.
+     */
+    data: XOR<ModerationActionUpdateManyMutationInput, ModerationActionUncheckedUpdateManyInput>
+    /**
+     * Filter which ModerationActions to update
+     */
+    where?: ModerationActionWhereInput
+    /**
+     * Limit how many ModerationActions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ModerationActionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ModerationAction upsert
+   */
+  export type ModerationActionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ModerationAction
+     */
+    select?: ModerationActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ModerationAction
+     */
+    omit?: ModerationActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ModerationActionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ModerationAction to update in case it exists.
+     */
+    where: ModerationActionWhereUniqueInput
+    /**
+     * In case the ModerationAction found by the `where` argument doesn't exist, create a new ModerationAction with this data.
+     */
+    create: XOR<ModerationActionCreateInput, ModerationActionUncheckedCreateInput>
+    /**
+     * In case the ModerationAction was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ModerationActionUpdateInput, ModerationActionUncheckedUpdateInput>
+  }
+
+  /**
+   * ModerationAction delete
+   */
+  export type ModerationActionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ModerationAction
+     */
+    select?: ModerationActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ModerationAction
+     */
+    omit?: ModerationActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ModerationActionInclude<ExtArgs> | null
+    /**
+     * Filter which ModerationAction to delete.
+     */
+    where: ModerationActionWhereUniqueInput
+  }
+
+  /**
+   * ModerationAction deleteMany
+   */
+  export type ModerationActionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ModerationActions to delete
+     */
+    where?: ModerationActionWhereInput
+    /**
+     * Limit how many ModerationActions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ModerationAction without action
+   */
+  export type ModerationActionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ModerationAction
+     */
+    select?: ModerationActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ModerationAction
+     */
+    omit?: ModerationActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ModerationActionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Notification
+   */
+
+  export type AggregateNotification = {
+    _count: NotificationCountAggregateOutputType | null
+    _min: NotificationMinAggregateOutputType | null
+    _max: NotificationMaxAggregateOutputType | null
+  }
+
+  export type NotificationMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    type: $Enums.NotificationType | null
+    title: string | null
+    body: string | null
+    link: string | null
+    readAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type NotificationMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    type: $Enums.NotificationType | null
+    title: string | null
+    body: string | null
+    link: string | null
+    readAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type NotificationCountAggregateOutputType = {
+    id: number
+    userId: number
+    type: number
+    title: number
+    body: number
+    link: number
+    readAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type NotificationMinAggregateInputType = {
+    id?: true
+    userId?: true
+    type?: true
+    title?: true
+    body?: true
+    link?: true
+    readAt?: true
+    createdAt?: true
+  }
+
+  export type NotificationMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    type?: true
+    title?: true
+    body?: true
+    link?: true
+    readAt?: true
+    createdAt?: true
+  }
+
+  export type NotificationCountAggregateInputType = {
+    id?: true
+    userId?: true
+    type?: true
+    title?: true
+    body?: true
+    link?: true
+    readAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type NotificationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Notification to aggregate.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Notifications
+    **/
+    _count?: true | NotificationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: NotificationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: NotificationMaxAggregateInputType
+  }
+
+  export type GetNotificationAggregateType<T extends NotificationAggregateArgs> = {
+        [P in keyof T & keyof AggregateNotification]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateNotification[P]>
+      : GetScalarType<T[P], AggregateNotification[P]>
+  }
+
+
+
+
+  export type NotificationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NotificationWhereInput
+    orderBy?: NotificationOrderByWithAggregationInput | NotificationOrderByWithAggregationInput[]
+    by: NotificationScalarFieldEnum[] | NotificationScalarFieldEnum
+    having?: NotificationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: NotificationCountAggregateInputType | true
+    _min?: NotificationMinAggregateInputType
+    _max?: NotificationMaxAggregateInputType
+  }
+
+  export type NotificationGroupByOutputType = {
+    id: string
+    userId: string | null
+    type: $Enums.NotificationType
+    title: string
+    body: string
+    link: string | null
+    readAt: Date | null
+    createdAt: Date
+    _count: NotificationCountAggregateOutputType | null
+    _min: NotificationMinAggregateOutputType | null
+    _max: NotificationMaxAggregateOutputType | null
+  }
+
+  type GetNotificationGroupByPayload<T extends NotificationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<NotificationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof NotificationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], NotificationGroupByOutputType[P]>
+            : GetScalarType<T[P], NotificationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type NotificationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    type?: boolean
+    title?: boolean
+    body?: boolean
+    link?: boolean
+    readAt?: boolean
+    createdAt?: boolean
+    user?: boolean | Notification$userArgs<ExtArgs>
+  }, ExtArgs["result"]["notification"]>
+
+  export type NotificationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    type?: boolean
+    title?: boolean
+    body?: boolean
+    link?: boolean
+    readAt?: boolean
+    createdAt?: boolean
+    user?: boolean | Notification$userArgs<ExtArgs>
+  }, ExtArgs["result"]["notification"]>
+
+  export type NotificationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    type?: boolean
+    title?: boolean
+    body?: boolean
+    link?: boolean
+    readAt?: boolean
+    createdAt?: boolean
+    user?: boolean | Notification$userArgs<ExtArgs>
+  }, ExtArgs["result"]["notification"]>
+
+  export type NotificationSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    type?: boolean
+    title?: boolean
+    body?: boolean
+    link?: boolean
+    readAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type NotificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "type" | "title" | "body" | "link" | "readAt" | "createdAt", ExtArgs["result"]["notification"]>
+  export type NotificationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | Notification$userArgs<ExtArgs>
+  }
+  export type NotificationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | Notification$userArgs<ExtArgs>
+  }
+  export type NotificationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | Notification$userArgs<ExtArgs>
+  }
+
+  export type $NotificationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Notification"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string | null
+      type: $Enums.NotificationType
+      title: string
+      body: string
+      link: string | null
+      readAt: Date | null
+      createdAt: Date
+    }, ExtArgs["result"]["notification"]>
+    composites: {}
+  }
+
+  type NotificationGetPayload<S extends boolean | null | undefined | NotificationDefaultArgs> = $Result.GetResult<Prisma.$NotificationPayload, S>
+
+  type NotificationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<NotificationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: NotificationCountAggregateInputType | true
+    }
+
+  export interface NotificationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Notification'], meta: { name: 'Notification' } }
+    /**
+     * Find zero or one Notification that matches the filter.
+     * @param {NotificationFindUniqueArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends NotificationFindUniqueArgs>(args: SelectSubset<T, NotificationFindUniqueArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Notification that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {NotificationFindUniqueOrThrowArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends NotificationFindUniqueOrThrowArgs>(args: SelectSubset<T, NotificationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Notification that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationFindFirstArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends NotificationFindFirstArgs>(args?: SelectSubset<T, NotificationFindFirstArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Notification that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationFindFirstOrThrowArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends NotificationFindFirstOrThrowArgs>(args?: SelectSubset<T, NotificationFindFirstOrThrowArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Notifications that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Notifications
+     * const notifications = await prisma.notification.findMany()
+     * 
+     * // Get first 10 Notifications
+     * const notifications = await prisma.notification.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const notificationWithIdOnly = await prisma.notification.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends NotificationFindManyArgs>(args?: SelectSubset<T, NotificationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Notification.
+     * @param {NotificationCreateArgs} args - Arguments to create a Notification.
+     * @example
+     * // Create one Notification
+     * const Notification = await prisma.notification.create({
+     *   data: {
+     *     // ... data to create a Notification
+     *   }
+     * })
+     * 
+     */
+    create<T extends NotificationCreateArgs>(args: SelectSubset<T, NotificationCreateArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Notifications.
+     * @param {NotificationCreateManyArgs} args - Arguments to create many Notifications.
+     * @example
+     * // Create many Notifications
+     * const notification = await prisma.notification.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends NotificationCreateManyArgs>(args?: SelectSubset<T, NotificationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Notifications and returns the data saved in the database.
+     * @param {NotificationCreateManyAndReturnArgs} args - Arguments to create many Notifications.
+     * @example
+     * // Create many Notifications
+     * const notification = await prisma.notification.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Notifications and only return the `id`
+     * const notificationWithIdOnly = await prisma.notification.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends NotificationCreateManyAndReturnArgs>(args?: SelectSubset<T, NotificationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Notification.
+     * @param {NotificationDeleteArgs} args - Arguments to delete one Notification.
+     * @example
+     * // Delete one Notification
+     * const Notification = await prisma.notification.delete({
+     *   where: {
+     *     // ... filter to delete one Notification
+     *   }
+     * })
+     * 
+     */
+    delete<T extends NotificationDeleteArgs>(args: SelectSubset<T, NotificationDeleteArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Notification.
+     * @param {NotificationUpdateArgs} args - Arguments to update one Notification.
+     * @example
+     * // Update one Notification
+     * const notification = await prisma.notification.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends NotificationUpdateArgs>(args: SelectSubset<T, NotificationUpdateArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Notifications.
+     * @param {NotificationDeleteManyArgs} args - Arguments to filter Notifications to delete.
+     * @example
+     * // Delete a few Notifications
+     * const { count } = await prisma.notification.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends NotificationDeleteManyArgs>(args?: SelectSubset<T, NotificationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Notifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Notifications
+     * const notification = await prisma.notification.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends NotificationUpdateManyArgs>(args: SelectSubset<T, NotificationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Notifications and returns the data updated in the database.
+     * @param {NotificationUpdateManyAndReturnArgs} args - Arguments to update many Notifications.
+     * @example
+     * // Update many Notifications
+     * const notification = await prisma.notification.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Notifications and only return the `id`
+     * const notificationWithIdOnly = await prisma.notification.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends NotificationUpdateManyAndReturnArgs>(args: SelectSubset<T, NotificationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Notification.
+     * @param {NotificationUpsertArgs} args - Arguments to update or create a Notification.
+     * @example
+     * // Update or create a Notification
+     * const notification = await prisma.notification.upsert({
+     *   create: {
+     *     // ... data to create a Notification
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Notification we want to update
+     *   }
+     * })
+     */
+    upsert<T extends NotificationUpsertArgs>(args: SelectSubset<T, NotificationUpsertArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Notifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationCountArgs} args - Arguments to filter Notifications to count.
+     * @example
+     * // Count the number of Notifications
+     * const count = await prisma.notification.count({
+     *   where: {
+     *     // ... the filter for the Notifications we want to count
+     *   }
+     * })
+    **/
+    count<T extends NotificationCountArgs>(
+      args?: Subset<T, NotificationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], NotificationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Notification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends NotificationAggregateArgs>(args: Subset<T, NotificationAggregateArgs>): Prisma.PrismaPromise<GetNotificationAggregateType<T>>
+
+    /**
+     * Group by Notification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends NotificationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: NotificationGroupByArgs['orderBy'] }
+        : { orderBy?: NotificationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, NotificationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetNotificationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Notification model
+   */
+  readonly fields: NotificationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Notification.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__NotificationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends Notification$userArgs<ExtArgs> = {}>(args?: Subset<T, Notification$userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Notification model
+   */
+  interface NotificationFieldRefs {
+    readonly id: FieldRef<"Notification", 'String'>
+    readonly userId: FieldRef<"Notification", 'String'>
+    readonly type: FieldRef<"Notification", 'NotificationType'>
+    readonly title: FieldRef<"Notification", 'String'>
+    readonly body: FieldRef<"Notification", 'String'>
+    readonly link: FieldRef<"Notification", 'String'>
+    readonly readAt: FieldRef<"Notification", 'DateTime'>
+    readonly createdAt: FieldRef<"Notification", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Notification findUnique
+   */
+  export type NotificationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification findUniqueOrThrow
+   */
+  export type NotificationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification findFirst
+   */
+  export type NotificationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Notifications.
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Notifications.
+     */
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * Notification findFirstOrThrow
+   */
+  export type NotificationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Notifications.
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Notifications.
+     */
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * Notification findMany
+   */
+  export type NotificationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notifications to fetch.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Notifications.
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * Notification create
+   */
+  export type NotificationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Notification.
+     */
+    data: XOR<NotificationCreateInput, NotificationUncheckedCreateInput>
+  }
+
+  /**
+   * Notification createMany
+   */
+  export type NotificationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Notifications.
+     */
+    data: NotificationCreateManyInput | NotificationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Notification createManyAndReturn
+   */
+  export type NotificationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * The data used to create many Notifications.
+     */
+    data: NotificationCreateManyInput | NotificationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Notification update
+   */
+  export type NotificationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Notification.
+     */
+    data: XOR<NotificationUpdateInput, NotificationUncheckedUpdateInput>
+    /**
+     * Choose, which Notification to update.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification updateMany
+   */
+  export type NotificationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Notifications.
+     */
+    data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyInput>
+    /**
+     * Filter which Notifications to update
+     */
+    where?: NotificationWhereInput
+    /**
+     * Limit how many Notifications to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Notification updateManyAndReturn
+   */
+  export type NotificationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * The data used to update Notifications.
+     */
+    data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyInput>
+    /**
+     * Filter which Notifications to update
+     */
+    where?: NotificationWhereInput
+    /**
+     * Limit how many Notifications to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Notification upsert
+   */
+  export type NotificationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Notification to update in case it exists.
+     */
+    where: NotificationWhereUniqueInput
+    /**
+     * In case the Notification found by the `where` argument doesn't exist, create a new Notification with this data.
+     */
+    create: XOR<NotificationCreateInput, NotificationUncheckedCreateInput>
+    /**
+     * In case the Notification was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<NotificationUpdateInput, NotificationUncheckedUpdateInput>
+  }
+
+  /**
+   * Notification delete
+   */
+  export type NotificationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter which Notification to delete.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification deleteMany
+   */
+  export type NotificationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Notifications to delete
+     */
+    where?: NotificationWhereInput
+    /**
+     * Limit how many Notifications to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Notification.user
+   */
+  export type Notification$userArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * Notification without action
+   */
+  export type NotificationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -20300,6 +29462,11 @@ export namespace Prisma {
     emailVerified: 'emailVerified',
     image: 'image',
     role: 'role',
+    status: 'status',
+    suspendedUntil: 'suspendedUntil',
+    suspensionReason: 'suspensionReason',
+    deletedAt: 'deletedAt',
+    lastActiveAt: 'lastActiveAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -20387,6 +29554,8 @@ export namespace Prisma {
     location: 'location',
     notes: 'notes',
     status: 'status',
+    reviewState: 'reviewState',
+    adminNote: 'adminNote',
     startedAt: 'startedAt',
     completedAt: 'completedAt',
     abandonedAt: 'abandonedAt',
@@ -20403,6 +29572,19 @@ export namespace Prisma {
   };
 
   export type MatchScalarFieldEnum = (typeof MatchScalarFieldEnum)[keyof typeof MatchScalarFieldEnum]
+
+
+  export const MatchCorrectionScalarFieldEnum: {
+    id: 'id',
+    matchId: 'matchId',
+    adminId: 'adminId',
+    reason: 'reason',
+    previousResult: 'previousResult',
+    newResult: 'newResult',
+    createdAt: 'createdAt'
+  };
+
+  export type MatchCorrectionScalarFieldEnum = (typeof MatchCorrectionScalarFieldEnum)[keyof typeof MatchCorrectionScalarFieldEnum]
 
 
   export const MatchGameScalarFieldEnum: {
@@ -20466,6 +29648,8 @@ export namespace Prisma {
     registrationDeadline: 'registrationDeadline',
     format: 'format',
     status: 'status',
+    reviewState: 'reviewState',
+    adminNote: 'adminNote',
     maxParticipants: 'maxParticipants',
     minParticipants: 'minParticipants',
     bestOf: 'bestOf',
@@ -20533,12 +29717,108 @@ export namespace Prisma {
   export type TournamentFixtureScalarFieldEnum = (typeof TournamentFixtureScalarFieldEnum)[keyof typeof TournamentFixtureScalarFieldEnum]
 
 
+  export const AdminAuditLogScalarFieldEnum: {
+    id: 'id',
+    adminId: 'adminId',
+    action: 'action',
+    targetType: 'targetType',
+    targetId: 'targetId',
+    targetUserId: 'targetUserId',
+    previousValue: 'previousValue',
+    newValue: 'newValue',
+    reason: 'reason',
+    metadata: 'metadata',
+    createdAt: 'createdAt'
+  };
+
+  export type AdminAuditLogScalarFieldEnum = (typeof AdminAuditLogScalarFieldEnum)[keyof typeof AdminAuditLogScalarFieldEnum]
+
+
+  export const UserReportScalarFieldEnum: {
+    id: 'id',
+    reporterId: 'reporterId',
+    category: 'category',
+    targetType: 'targetType',
+    targetId: 'targetId',
+    description: 'description',
+    status: 'status',
+    resolution: 'resolution',
+    resolvedById: 'resolvedById',
+    resolvedAt: 'resolvedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type UserReportScalarFieldEnum = (typeof UserReportScalarFieldEnum)[keyof typeof UserReportScalarFieldEnum]
+
+
+  export const ReportNoteScalarFieldEnum: {
+    id: 'id',
+    reportId: 'reportId',
+    adminId: 'adminId',
+    body: 'body',
+    createdAt: 'createdAt'
+  };
+
+  export type ReportNoteScalarFieldEnum = (typeof ReportNoteScalarFieldEnum)[keyof typeof ReportNoteScalarFieldEnum]
+
+
+  export const ReportStatusChangeScalarFieldEnum: {
+    id: 'id',
+    reportId: 'reportId',
+    fromStatus: 'fromStatus',
+    toStatus: 'toStatus',
+    adminId: 'adminId',
+    reason: 'reason',
+    createdAt: 'createdAt'
+  };
+
+  export type ReportStatusChangeScalarFieldEnum = (typeof ReportStatusChangeScalarFieldEnum)[keyof typeof ReportStatusChangeScalarFieldEnum]
+
+
+  export const ModerationActionScalarFieldEnum: {
+    id: 'id',
+    adminId: 'adminId',
+    userId: 'userId',
+    type: 'type',
+    reason: 'reason',
+    startsAt: 'startsAt',
+    endsAt: 'endsAt',
+    revokedAt: 'revokedAt',
+    createdAt: 'createdAt'
+  };
+
+  export type ModerationActionScalarFieldEnum = (typeof ModerationActionScalarFieldEnum)[keyof typeof ModerationActionScalarFieldEnum]
+
+
+  export const NotificationScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    type: 'type',
+    title: 'title',
+    body: 'body',
+    link: 'link',
+    readAt: 'readAt',
+    createdAt: 'createdAt'
+  };
+
+  export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
   };
 
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+  export const NullableJsonNullValueInput: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull
+  };
+
+  export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
   export const QueryMode: {
@@ -20555,6 +29835,15 @@ export namespace Prisma {
   };
 
   export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+  export const JsonNullValueFilter: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull,
+    AnyNull: typeof AnyNull
+  };
+
+  export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
   /**
@@ -20608,6 +29897,20 @@ export namespace Prisma {
    * Reference to a field of type 'PlayerRole[]'
    */
   export type ListEnumPlayerRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PlayerRole[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'UserAccountStatus'
+   */
+  export type EnumUserAccountStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserAccountStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'UserAccountStatus[]'
+   */
+  export type ListEnumUserAccountStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserAccountStatus[]'>
     
 
 
@@ -20692,6 +29995,20 @@ export namespace Prisma {
    * Reference to a field of type 'MatchStatus[]'
    */
   export type ListEnumMatchStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatchStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'MatchReviewState'
+   */
+  export type EnumMatchReviewStateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatchReviewState'>
+    
+
+
+  /**
+   * Reference to a field of type 'MatchReviewState[]'
+   */
+  export type ListEnumMatchReviewStateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatchReviewState[]'>
     
 
 
@@ -20808,6 +30125,104 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'AdminAuditAction'
+   */
+  export type EnumAdminAuditActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AdminAuditAction'>
+    
+
+
+  /**
+   * Reference to a field of type 'AdminAuditAction[]'
+   */
+  export type ListEnumAdminAuditActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AdminAuditAction[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
+   * Reference to a field of type 'QueryMode'
+   */
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+  /**
+   * Reference to a field of type 'ReportCategory'
+   */
+  export type EnumReportCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportCategory'>
+    
+
+
+  /**
+   * Reference to a field of type 'ReportCategory[]'
+   */
+  export type ListEnumReportCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportCategory[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'ReportTargetType'
+   */
+  export type EnumReportTargetTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportTargetType'>
+    
+
+
+  /**
+   * Reference to a field of type 'ReportTargetType[]'
+   */
+  export type ListEnumReportTargetTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportTargetType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'ReportStatus'
+   */
+  export type EnumReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'ReportStatus[]'
+   */
+  export type ListEnumReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'ModerationActionType'
+   */
+  export type EnumModerationActionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ModerationActionType'>
+    
+
+
+  /**
+   * Reference to a field of type 'ModerationActionType[]'
+   */
+  export type ListEnumModerationActionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ModerationActionType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'NotificationType'
+   */
+  export type EnumNotificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationType'>
+    
+
+
+  /**
+   * Reference to a field of type 'NotificationType[]'
+   */
+  export type ListEnumNotificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationType[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -20886,6 +30301,11 @@ export namespace Prisma {
     emailVerified?: BoolFilter<"User"> | boolean
     image?: StringNullableFilter<"User"> | string | null
     role?: EnumPlayerRoleFilter<"User"> | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFilter<"User"> | $Enums.UserAccountStatus
+    suspendedUntil?: DateTimeNullableFilter<"User"> | Date | string | null
+    suspensionReason?: StringNullableFilter<"User"> | string | null
+    deletedAt?: DateTimeNullableFilter<"User"> | Date | string | null
+    lastActiveAt?: DateTimeNullableFilter<"User"> | Date | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     sessions?: SessionListRelationFilter
@@ -20912,6 +30332,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureListRelationFilter
     tournamentFixturesWon?: TournamentFixtureListRelationFilter
     tournamentFixturesLost?: TournamentFixtureListRelationFilter
+    auditLogs?: AdminAuditLogListRelationFilter
+    auditLogsAsTarget?: AdminAuditLogListRelationFilter
+    reports?: UserReportListRelationFilter
+    reportsResolved?: UserReportListRelationFilter
+    moderationActions?: ModerationActionListRelationFilter
+    moderationActionsReceived?: ModerationActionListRelationFilter
+    notifications?: NotificationListRelationFilter
+    matchCorrections?: MatchCorrectionListRelationFilter
+    reportNotes?: ReportNoteListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -20921,6 +30350,11 @@ export namespace Prisma {
     emailVerified?: SortOrder
     image?: SortOrderInput | SortOrder
     role?: SortOrder
+    status?: SortOrder
+    suspendedUntil?: SortOrderInput | SortOrder
+    suspensionReason?: SortOrderInput | SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    lastActiveAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     sessions?: SessionOrderByRelationAggregateInput
@@ -20947,6 +30381,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureOrderByRelationAggregateInput
     tournamentFixturesWon?: TournamentFixtureOrderByRelationAggregateInput
     tournamentFixturesLost?: TournamentFixtureOrderByRelationAggregateInput
+    auditLogs?: AdminAuditLogOrderByRelationAggregateInput
+    auditLogsAsTarget?: AdminAuditLogOrderByRelationAggregateInput
+    reports?: UserReportOrderByRelationAggregateInput
+    reportsResolved?: UserReportOrderByRelationAggregateInput
+    moderationActions?: ModerationActionOrderByRelationAggregateInput
+    moderationActionsReceived?: ModerationActionOrderByRelationAggregateInput
+    notifications?: NotificationOrderByRelationAggregateInput
+    matchCorrections?: MatchCorrectionOrderByRelationAggregateInput
+    reportNotes?: ReportNoteOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -20959,6 +30402,11 @@ export namespace Prisma {
     emailVerified?: BoolFilter<"User"> | boolean
     image?: StringNullableFilter<"User"> | string | null
     role?: EnumPlayerRoleFilter<"User"> | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFilter<"User"> | $Enums.UserAccountStatus
+    suspendedUntil?: DateTimeNullableFilter<"User"> | Date | string | null
+    suspensionReason?: StringNullableFilter<"User"> | string | null
+    deletedAt?: DateTimeNullableFilter<"User"> | Date | string | null
+    lastActiveAt?: DateTimeNullableFilter<"User"> | Date | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     sessions?: SessionListRelationFilter
@@ -20985,6 +30433,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureListRelationFilter
     tournamentFixturesWon?: TournamentFixtureListRelationFilter
     tournamentFixturesLost?: TournamentFixtureListRelationFilter
+    auditLogs?: AdminAuditLogListRelationFilter
+    auditLogsAsTarget?: AdminAuditLogListRelationFilter
+    reports?: UserReportListRelationFilter
+    reportsResolved?: UserReportListRelationFilter
+    moderationActions?: ModerationActionListRelationFilter
+    moderationActionsReceived?: ModerationActionListRelationFilter
+    notifications?: NotificationListRelationFilter
+    matchCorrections?: MatchCorrectionListRelationFilter
+    reportNotes?: ReportNoteListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -20994,6 +30451,11 @@ export namespace Prisma {
     emailVerified?: SortOrder
     image?: SortOrderInput | SortOrder
     role?: SortOrder
+    status?: SortOrder
+    suspendedUntil?: SortOrderInput | SortOrder
+    suspensionReason?: SortOrderInput | SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    lastActiveAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: UserCountOrderByAggregateInput
@@ -21011,6 +30473,11 @@ export namespace Prisma {
     emailVerified?: BoolWithAggregatesFilter<"User"> | boolean
     image?: StringNullableWithAggregatesFilter<"User"> | string | null
     role?: EnumPlayerRoleWithAggregatesFilter<"User"> | $Enums.PlayerRole
+    status?: EnumUserAccountStatusWithAggregatesFilter<"User"> | $Enums.UserAccountStatus
+    suspendedUntil?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+    suspensionReason?: StringNullableWithAggregatesFilter<"User"> | string | null
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+    lastActiveAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
   }
@@ -21372,6 +30839,8 @@ export namespace Prisma {
     location?: StringNullableFilter<"Match"> | string | null
     notes?: StringNullableFilter<"Match"> | string | null
     status?: EnumMatchStatusFilter<"Match"> | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFilter<"Match"> | $Enums.MatchReviewState
+    adminNote?: StringNullableFilter<"Match"> | string | null
     startedAt?: DateTimeNullableFilter<"Match"> | Date | string | null
     completedAt?: DateTimeNullableFilter<"Match"> | Date | string | null
     abandonedAt?: DateTimeNullableFilter<"Match"> | Date | string | null
@@ -21394,6 +30863,7 @@ export namespace Prisma {
     pointHistory?: MatchPointListRelationFilter
     commands?: MatchCommandListRelationFilter
     tournamentFixture?: XOR<TournamentFixtureNullableScalarRelationFilter, TournamentFixtureWhereInput> | null
+    corrections?: MatchCorrectionListRelationFilter
   }
 
   export type MatchOrderByWithRelationInput = {
@@ -21408,6 +30878,8 @@ export namespace Prisma {
     location?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
     status?: SortOrder
+    reviewState?: SortOrder
+    adminNote?: SortOrderInput | SortOrder
     startedAt?: SortOrderInput | SortOrder
     completedAt?: SortOrderInput | SortOrder
     abandonedAt?: SortOrderInput | SortOrder
@@ -21430,6 +30902,7 @@ export namespace Prisma {
     pointHistory?: MatchPointOrderByRelationAggregateInput
     commands?: MatchCommandOrderByRelationAggregateInput
     tournamentFixture?: TournamentFixtureOrderByWithRelationInput
+    corrections?: MatchCorrectionOrderByRelationAggregateInput
   }
 
   export type MatchWhereUniqueInput = Prisma.AtLeast<{
@@ -21447,6 +30920,8 @@ export namespace Prisma {
     location?: StringNullableFilter<"Match"> | string | null
     notes?: StringNullableFilter<"Match"> | string | null
     status?: EnumMatchStatusFilter<"Match"> | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFilter<"Match"> | $Enums.MatchReviewState
+    adminNote?: StringNullableFilter<"Match"> | string | null
     startedAt?: DateTimeNullableFilter<"Match"> | Date | string | null
     completedAt?: DateTimeNullableFilter<"Match"> | Date | string | null
     abandonedAt?: DateTimeNullableFilter<"Match"> | Date | string | null
@@ -21469,6 +30944,7 @@ export namespace Prisma {
     pointHistory?: MatchPointListRelationFilter
     commands?: MatchCommandListRelationFilter
     tournamentFixture?: XOR<TournamentFixtureNullableScalarRelationFilter, TournamentFixtureWhereInput> | null
+    corrections?: MatchCorrectionListRelationFilter
   }, "id" | "requestId">
 
   export type MatchOrderByWithAggregationInput = {
@@ -21483,6 +30959,8 @@ export namespace Prisma {
     location?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
     status?: SortOrder
+    reviewState?: SortOrder
+    adminNote?: SortOrderInput | SortOrder
     startedAt?: SortOrderInput | SortOrder
     completedAt?: SortOrderInput | SortOrder
     abandonedAt?: SortOrderInput | SortOrder
@@ -21518,6 +30996,8 @@ export namespace Prisma {
     location?: StringNullableWithAggregatesFilter<"Match"> | string | null
     notes?: StringNullableWithAggregatesFilter<"Match"> | string | null
     status?: EnumMatchStatusWithAggregatesFilter<"Match"> | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateWithAggregatesFilter<"Match"> | $Enums.MatchReviewState
+    adminNote?: StringNullableWithAggregatesFilter<"Match"> | string | null
     startedAt?: DateTimeNullableWithAggregatesFilter<"Match"> | Date | string | null
     completedAt?: DateTimeNullableWithAggregatesFilter<"Match"> | Date | string | null
     abandonedAt?: DateTimeNullableWithAggregatesFilter<"Match"> | Date | string | null
@@ -21531,6 +31011,74 @@ export namespace Prisma {
     version?: IntWithAggregatesFilter<"Match"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Match"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Match"> | Date | string
+  }
+
+  export type MatchCorrectionWhereInput = {
+    AND?: MatchCorrectionWhereInput | MatchCorrectionWhereInput[]
+    OR?: MatchCorrectionWhereInput[]
+    NOT?: MatchCorrectionWhereInput | MatchCorrectionWhereInput[]
+    id?: StringFilter<"MatchCorrection"> | string
+    matchId?: StringFilter<"MatchCorrection"> | string
+    adminId?: StringFilter<"MatchCorrection"> | string
+    reason?: StringFilter<"MatchCorrection"> | string
+    previousResult?: StringFilter<"MatchCorrection"> | string
+    newResult?: StringFilter<"MatchCorrection"> | string
+    createdAt?: DateTimeFilter<"MatchCorrection"> | Date | string
+    match?: XOR<MatchScalarRelationFilter, MatchWhereInput>
+    admin?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type MatchCorrectionOrderByWithRelationInput = {
+    id?: SortOrder
+    matchId?: SortOrder
+    adminId?: SortOrder
+    reason?: SortOrder
+    previousResult?: SortOrder
+    newResult?: SortOrder
+    createdAt?: SortOrder
+    match?: MatchOrderByWithRelationInput
+    admin?: UserOrderByWithRelationInput
+  }
+
+  export type MatchCorrectionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: MatchCorrectionWhereInput | MatchCorrectionWhereInput[]
+    OR?: MatchCorrectionWhereInput[]
+    NOT?: MatchCorrectionWhereInput | MatchCorrectionWhereInput[]
+    matchId?: StringFilter<"MatchCorrection"> | string
+    adminId?: StringFilter<"MatchCorrection"> | string
+    reason?: StringFilter<"MatchCorrection"> | string
+    previousResult?: StringFilter<"MatchCorrection"> | string
+    newResult?: StringFilter<"MatchCorrection"> | string
+    createdAt?: DateTimeFilter<"MatchCorrection"> | Date | string
+    match?: XOR<MatchScalarRelationFilter, MatchWhereInput>
+    admin?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type MatchCorrectionOrderByWithAggregationInput = {
+    id?: SortOrder
+    matchId?: SortOrder
+    adminId?: SortOrder
+    reason?: SortOrder
+    previousResult?: SortOrder
+    newResult?: SortOrder
+    createdAt?: SortOrder
+    _count?: MatchCorrectionCountOrderByAggregateInput
+    _max?: MatchCorrectionMaxOrderByAggregateInput
+    _min?: MatchCorrectionMinOrderByAggregateInput
+  }
+
+  export type MatchCorrectionScalarWhereWithAggregatesInput = {
+    AND?: MatchCorrectionScalarWhereWithAggregatesInput | MatchCorrectionScalarWhereWithAggregatesInput[]
+    OR?: MatchCorrectionScalarWhereWithAggregatesInput[]
+    NOT?: MatchCorrectionScalarWhereWithAggregatesInput | MatchCorrectionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MatchCorrection"> | string
+    matchId?: StringWithAggregatesFilter<"MatchCorrection"> | string
+    adminId?: StringWithAggregatesFilter<"MatchCorrection"> | string
+    reason?: StringWithAggregatesFilter<"MatchCorrection"> | string
+    previousResult?: StringWithAggregatesFilter<"MatchCorrection"> | string
+    newResult?: StringWithAggregatesFilter<"MatchCorrection"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"MatchCorrection"> | Date | string
   }
 
   export type MatchGameWhereInput = {
@@ -21828,6 +31376,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFilter<"Tournament"> | Date | string
     format?: EnumTournamentFormatFilter<"Tournament"> | $Enums.TournamentFormat
     status?: EnumTournamentStatusFilter<"Tournament"> | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFilter<"Tournament"> | $Enums.MatchReviewState
+    adminNote?: StringNullableFilter<"Tournament"> | string | null
     maxParticipants?: IntFilter<"Tournament"> | number
     minParticipants?: IntFilter<"Tournament"> | number
     bestOf?: IntFilter<"Tournament"> | number
@@ -21860,6 +31410,8 @@ export namespace Prisma {
     registrationDeadline?: SortOrder
     format?: SortOrder
     status?: SortOrder
+    reviewState?: SortOrder
+    adminNote?: SortOrderInput | SortOrder
     maxParticipants?: SortOrder
     minParticipants?: SortOrder
     bestOf?: SortOrder
@@ -21895,6 +31447,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFilter<"Tournament"> | Date | string
     format?: EnumTournamentFormatFilter<"Tournament"> | $Enums.TournamentFormat
     status?: EnumTournamentStatusFilter<"Tournament"> | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFilter<"Tournament"> | $Enums.MatchReviewState
+    adminNote?: StringNullableFilter<"Tournament"> | string | null
     maxParticipants?: IntFilter<"Tournament"> | number
     minParticipants?: IntFilter<"Tournament"> | number
     bestOf?: IntFilter<"Tournament"> | number
@@ -21927,6 +31481,8 @@ export namespace Prisma {
     registrationDeadline?: SortOrder
     format?: SortOrder
     status?: SortOrder
+    reviewState?: SortOrder
+    adminNote?: SortOrderInput | SortOrder
     maxParticipants?: SortOrder
     minParticipants?: SortOrder
     bestOf?: SortOrder
@@ -21961,6 +31517,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeWithAggregatesFilter<"Tournament"> | Date | string
     format?: EnumTournamentFormatWithAggregatesFilter<"Tournament"> | $Enums.TournamentFormat
     status?: EnumTournamentStatusWithAggregatesFilter<"Tournament"> | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateWithAggregatesFilter<"Tournament"> | $Enums.MatchReviewState
+    adminNote?: StringNullableWithAggregatesFilter<"Tournament"> | string | null
     maxParticipants?: IntWithAggregatesFilter<"Tournament"> | number
     minParticipants?: IntWithAggregatesFilter<"Tournament"> | number
     bestOf?: IntWithAggregatesFilter<"Tournament"> | number
@@ -22259,6 +31817,464 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"TournamentFixture"> | Date | string
   }
 
+  export type AdminAuditLogWhereInput = {
+    AND?: AdminAuditLogWhereInput | AdminAuditLogWhereInput[]
+    OR?: AdminAuditLogWhereInput[]
+    NOT?: AdminAuditLogWhereInput | AdminAuditLogWhereInput[]
+    id?: StringFilter<"AdminAuditLog"> | string
+    adminId?: StringFilter<"AdminAuditLog"> | string
+    action?: EnumAdminAuditActionFilter<"AdminAuditLog"> | $Enums.AdminAuditAction
+    targetType?: StringFilter<"AdminAuditLog"> | string
+    targetId?: StringNullableFilter<"AdminAuditLog"> | string | null
+    targetUserId?: StringNullableFilter<"AdminAuditLog"> | string | null
+    previousValue?: StringNullableFilter<"AdminAuditLog"> | string | null
+    newValue?: StringNullableFilter<"AdminAuditLog"> | string | null
+    reason?: StringNullableFilter<"AdminAuditLog"> | string | null
+    metadata?: JsonNullableFilter<"AdminAuditLog">
+    createdAt?: DateTimeFilter<"AdminAuditLog"> | Date | string
+    admin?: XOR<UserScalarRelationFilter, UserWhereInput>
+    targetUser?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type AdminAuditLogOrderByWithRelationInput = {
+    id?: SortOrder
+    adminId?: SortOrder
+    action?: SortOrder
+    targetType?: SortOrder
+    targetId?: SortOrderInput | SortOrder
+    targetUserId?: SortOrderInput | SortOrder
+    previousValue?: SortOrderInput | SortOrder
+    newValue?: SortOrderInput | SortOrder
+    reason?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    admin?: UserOrderByWithRelationInput
+    targetUser?: UserOrderByWithRelationInput
+  }
+
+  export type AdminAuditLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AdminAuditLogWhereInput | AdminAuditLogWhereInput[]
+    OR?: AdminAuditLogWhereInput[]
+    NOT?: AdminAuditLogWhereInput | AdminAuditLogWhereInput[]
+    adminId?: StringFilter<"AdminAuditLog"> | string
+    action?: EnumAdminAuditActionFilter<"AdminAuditLog"> | $Enums.AdminAuditAction
+    targetType?: StringFilter<"AdminAuditLog"> | string
+    targetId?: StringNullableFilter<"AdminAuditLog"> | string | null
+    targetUserId?: StringNullableFilter<"AdminAuditLog"> | string | null
+    previousValue?: StringNullableFilter<"AdminAuditLog"> | string | null
+    newValue?: StringNullableFilter<"AdminAuditLog"> | string | null
+    reason?: StringNullableFilter<"AdminAuditLog"> | string | null
+    metadata?: JsonNullableFilter<"AdminAuditLog">
+    createdAt?: DateTimeFilter<"AdminAuditLog"> | Date | string
+    admin?: XOR<UserScalarRelationFilter, UserWhereInput>
+    targetUser?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id">
+
+  export type AdminAuditLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    adminId?: SortOrder
+    action?: SortOrder
+    targetType?: SortOrder
+    targetId?: SortOrderInput | SortOrder
+    targetUserId?: SortOrderInput | SortOrder
+    previousValue?: SortOrderInput | SortOrder
+    newValue?: SortOrderInput | SortOrder
+    reason?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: AdminAuditLogCountOrderByAggregateInput
+    _max?: AdminAuditLogMaxOrderByAggregateInput
+    _min?: AdminAuditLogMinOrderByAggregateInput
+  }
+
+  export type AdminAuditLogScalarWhereWithAggregatesInput = {
+    AND?: AdminAuditLogScalarWhereWithAggregatesInput | AdminAuditLogScalarWhereWithAggregatesInput[]
+    OR?: AdminAuditLogScalarWhereWithAggregatesInput[]
+    NOT?: AdminAuditLogScalarWhereWithAggregatesInput | AdminAuditLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AdminAuditLog"> | string
+    adminId?: StringWithAggregatesFilter<"AdminAuditLog"> | string
+    action?: EnumAdminAuditActionWithAggregatesFilter<"AdminAuditLog"> | $Enums.AdminAuditAction
+    targetType?: StringWithAggregatesFilter<"AdminAuditLog"> | string
+    targetId?: StringNullableWithAggregatesFilter<"AdminAuditLog"> | string | null
+    targetUserId?: StringNullableWithAggregatesFilter<"AdminAuditLog"> | string | null
+    previousValue?: StringNullableWithAggregatesFilter<"AdminAuditLog"> | string | null
+    newValue?: StringNullableWithAggregatesFilter<"AdminAuditLog"> | string | null
+    reason?: StringNullableWithAggregatesFilter<"AdminAuditLog"> | string | null
+    metadata?: JsonNullableWithAggregatesFilter<"AdminAuditLog">
+    createdAt?: DateTimeWithAggregatesFilter<"AdminAuditLog"> | Date | string
+  }
+
+  export type UserReportWhereInput = {
+    AND?: UserReportWhereInput | UserReportWhereInput[]
+    OR?: UserReportWhereInput[]
+    NOT?: UserReportWhereInput | UserReportWhereInput[]
+    id?: StringFilter<"UserReport"> | string
+    reporterId?: StringFilter<"UserReport"> | string
+    category?: EnumReportCategoryFilter<"UserReport"> | $Enums.ReportCategory
+    targetType?: EnumReportTargetTypeFilter<"UserReport"> | $Enums.ReportTargetType
+    targetId?: StringNullableFilter<"UserReport"> | string | null
+    description?: StringFilter<"UserReport"> | string
+    status?: EnumReportStatusFilter<"UserReport"> | $Enums.ReportStatus
+    resolution?: StringNullableFilter<"UserReport"> | string | null
+    resolvedById?: StringNullableFilter<"UserReport"> | string | null
+    resolvedAt?: DateTimeNullableFilter<"UserReport"> | Date | string | null
+    createdAt?: DateTimeFilter<"UserReport"> | Date | string
+    updatedAt?: DateTimeFilter<"UserReport"> | Date | string
+    reporter?: XOR<UserScalarRelationFilter, UserWhereInput>
+    resolvedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    notes?: ReportNoteListRelationFilter
+    statusHistory?: ReportStatusChangeListRelationFilter
+  }
+
+  export type UserReportOrderByWithRelationInput = {
+    id?: SortOrder
+    reporterId?: SortOrder
+    category?: SortOrder
+    targetType?: SortOrder
+    targetId?: SortOrderInput | SortOrder
+    description?: SortOrder
+    status?: SortOrder
+    resolution?: SortOrderInput | SortOrder
+    resolvedById?: SortOrderInput | SortOrder
+    resolvedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    reporter?: UserOrderByWithRelationInput
+    resolvedBy?: UserOrderByWithRelationInput
+    notes?: ReportNoteOrderByRelationAggregateInput
+    statusHistory?: ReportStatusChangeOrderByRelationAggregateInput
+  }
+
+  export type UserReportWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: UserReportWhereInput | UserReportWhereInput[]
+    OR?: UserReportWhereInput[]
+    NOT?: UserReportWhereInput | UserReportWhereInput[]
+    reporterId?: StringFilter<"UserReport"> | string
+    category?: EnumReportCategoryFilter<"UserReport"> | $Enums.ReportCategory
+    targetType?: EnumReportTargetTypeFilter<"UserReport"> | $Enums.ReportTargetType
+    targetId?: StringNullableFilter<"UserReport"> | string | null
+    description?: StringFilter<"UserReport"> | string
+    status?: EnumReportStatusFilter<"UserReport"> | $Enums.ReportStatus
+    resolution?: StringNullableFilter<"UserReport"> | string | null
+    resolvedById?: StringNullableFilter<"UserReport"> | string | null
+    resolvedAt?: DateTimeNullableFilter<"UserReport"> | Date | string | null
+    createdAt?: DateTimeFilter<"UserReport"> | Date | string
+    updatedAt?: DateTimeFilter<"UserReport"> | Date | string
+    reporter?: XOR<UserScalarRelationFilter, UserWhereInput>
+    resolvedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    notes?: ReportNoteListRelationFilter
+    statusHistory?: ReportStatusChangeListRelationFilter
+  }, "id">
+
+  export type UserReportOrderByWithAggregationInput = {
+    id?: SortOrder
+    reporterId?: SortOrder
+    category?: SortOrder
+    targetType?: SortOrder
+    targetId?: SortOrderInput | SortOrder
+    description?: SortOrder
+    status?: SortOrder
+    resolution?: SortOrderInput | SortOrder
+    resolvedById?: SortOrderInput | SortOrder
+    resolvedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: UserReportCountOrderByAggregateInput
+    _max?: UserReportMaxOrderByAggregateInput
+    _min?: UserReportMinOrderByAggregateInput
+  }
+
+  export type UserReportScalarWhereWithAggregatesInput = {
+    AND?: UserReportScalarWhereWithAggregatesInput | UserReportScalarWhereWithAggregatesInput[]
+    OR?: UserReportScalarWhereWithAggregatesInput[]
+    NOT?: UserReportScalarWhereWithAggregatesInput | UserReportScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"UserReport"> | string
+    reporterId?: StringWithAggregatesFilter<"UserReport"> | string
+    category?: EnumReportCategoryWithAggregatesFilter<"UserReport"> | $Enums.ReportCategory
+    targetType?: EnumReportTargetTypeWithAggregatesFilter<"UserReport"> | $Enums.ReportTargetType
+    targetId?: StringNullableWithAggregatesFilter<"UserReport"> | string | null
+    description?: StringWithAggregatesFilter<"UserReport"> | string
+    status?: EnumReportStatusWithAggregatesFilter<"UserReport"> | $Enums.ReportStatus
+    resolution?: StringNullableWithAggregatesFilter<"UserReport"> | string | null
+    resolvedById?: StringNullableWithAggregatesFilter<"UserReport"> | string | null
+    resolvedAt?: DateTimeNullableWithAggregatesFilter<"UserReport"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"UserReport"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"UserReport"> | Date | string
+  }
+
+  export type ReportNoteWhereInput = {
+    AND?: ReportNoteWhereInput | ReportNoteWhereInput[]
+    OR?: ReportNoteWhereInput[]
+    NOT?: ReportNoteWhereInput | ReportNoteWhereInput[]
+    id?: StringFilter<"ReportNote"> | string
+    reportId?: StringFilter<"ReportNote"> | string
+    adminId?: StringFilter<"ReportNote"> | string
+    body?: StringFilter<"ReportNote"> | string
+    createdAt?: DateTimeFilter<"ReportNote"> | Date | string
+    report?: XOR<UserReportScalarRelationFilter, UserReportWhereInput>
+    admin?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type ReportNoteOrderByWithRelationInput = {
+    id?: SortOrder
+    reportId?: SortOrder
+    adminId?: SortOrder
+    body?: SortOrder
+    createdAt?: SortOrder
+    report?: UserReportOrderByWithRelationInput
+    admin?: UserOrderByWithRelationInput
+  }
+
+  export type ReportNoteWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ReportNoteWhereInput | ReportNoteWhereInput[]
+    OR?: ReportNoteWhereInput[]
+    NOT?: ReportNoteWhereInput | ReportNoteWhereInput[]
+    reportId?: StringFilter<"ReportNote"> | string
+    adminId?: StringFilter<"ReportNote"> | string
+    body?: StringFilter<"ReportNote"> | string
+    createdAt?: DateTimeFilter<"ReportNote"> | Date | string
+    report?: XOR<UserReportScalarRelationFilter, UserReportWhereInput>
+    admin?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type ReportNoteOrderByWithAggregationInput = {
+    id?: SortOrder
+    reportId?: SortOrder
+    adminId?: SortOrder
+    body?: SortOrder
+    createdAt?: SortOrder
+    _count?: ReportNoteCountOrderByAggregateInput
+    _max?: ReportNoteMaxOrderByAggregateInput
+    _min?: ReportNoteMinOrderByAggregateInput
+  }
+
+  export type ReportNoteScalarWhereWithAggregatesInput = {
+    AND?: ReportNoteScalarWhereWithAggregatesInput | ReportNoteScalarWhereWithAggregatesInput[]
+    OR?: ReportNoteScalarWhereWithAggregatesInput[]
+    NOT?: ReportNoteScalarWhereWithAggregatesInput | ReportNoteScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ReportNote"> | string
+    reportId?: StringWithAggregatesFilter<"ReportNote"> | string
+    adminId?: StringWithAggregatesFilter<"ReportNote"> | string
+    body?: StringWithAggregatesFilter<"ReportNote"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"ReportNote"> | Date | string
+  }
+
+  export type ReportStatusChangeWhereInput = {
+    AND?: ReportStatusChangeWhereInput | ReportStatusChangeWhereInput[]
+    OR?: ReportStatusChangeWhereInput[]
+    NOT?: ReportStatusChangeWhereInput | ReportStatusChangeWhereInput[]
+    id?: StringFilter<"ReportStatusChange"> | string
+    reportId?: StringFilter<"ReportStatusChange"> | string
+    fromStatus?: EnumReportStatusFilter<"ReportStatusChange"> | $Enums.ReportStatus
+    toStatus?: EnumReportStatusFilter<"ReportStatusChange"> | $Enums.ReportStatus
+    adminId?: StringFilter<"ReportStatusChange"> | string
+    reason?: StringNullableFilter<"ReportStatusChange"> | string | null
+    createdAt?: DateTimeFilter<"ReportStatusChange"> | Date | string
+    report?: XOR<UserReportScalarRelationFilter, UserReportWhereInput>
+  }
+
+  export type ReportStatusChangeOrderByWithRelationInput = {
+    id?: SortOrder
+    reportId?: SortOrder
+    fromStatus?: SortOrder
+    toStatus?: SortOrder
+    adminId?: SortOrder
+    reason?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    report?: UserReportOrderByWithRelationInput
+  }
+
+  export type ReportStatusChangeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ReportStatusChangeWhereInput | ReportStatusChangeWhereInput[]
+    OR?: ReportStatusChangeWhereInput[]
+    NOT?: ReportStatusChangeWhereInput | ReportStatusChangeWhereInput[]
+    reportId?: StringFilter<"ReportStatusChange"> | string
+    fromStatus?: EnumReportStatusFilter<"ReportStatusChange"> | $Enums.ReportStatus
+    toStatus?: EnumReportStatusFilter<"ReportStatusChange"> | $Enums.ReportStatus
+    adminId?: StringFilter<"ReportStatusChange"> | string
+    reason?: StringNullableFilter<"ReportStatusChange"> | string | null
+    createdAt?: DateTimeFilter<"ReportStatusChange"> | Date | string
+    report?: XOR<UserReportScalarRelationFilter, UserReportWhereInput>
+  }, "id">
+
+  export type ReportStatusChangeOrderByWithAggregationInput = {
+    id?: SortOrder
+    reportId?: SortOrder
+    fromStatus?: SortOrder
+    toStatus?: SortOrder
+    adminId?: SortOrder
+    reason?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: ReportStatusChangeCountOrderByAggregateInput
+    _max?: ReportStatusChangeMaxOrderByAggregateInput
+    _min?: ReportStatusChangeMinOrderByAggregateInput
+  }
+
+  export type ReportStatusChangeScalarWhereWithAggregatesInput = {
+    AND?: ReportStatusChangeScalarWhereWithAggregatesInput | ReportStatusChangeScalarWhereWithAggregatesInput[]
+    OR?: ReportStatusChangeScalarWhereWithAggregatesInput[]
+    NOT?: ReportStatusChangeScalarWhereWithAggregatesInput | ReportStatusChangeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ReportStatusChange"> | string
+    reportId?: StringWithAggregatesFilter<"ReportStatusChange"> | string
+    fromStatus?: EnumReportStatusWithAggregatesFilter<"ReportStatusChange"> | $Enums.ReportStatus
+    toStatus?: EnumReportStatusWithAggregatesFilter<"ReportStatusChange"> | $Enums.ReportStatus
+    adminId?: StringWithAggregatesFilter<"ReportStatusChange"> | string
+    reason?: StringNullableWithAggregatesFilter<"ReportStatusChange"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"ReportStatusChange"> | Date | string
+  }
+
+  export type ModerationActionWhereInput = {
+    AND?: ModerationActionWhereInput | ModerationActionWhereInput[]
+    OR?: ModerationActionWhereInput[]
+    NOT?: ModerationActionWhereInput | ModerationActionWhereInput[]
+    id?: StringFilter<"ModerationAction"> | string
+    adminId?: StringFilter<"ModerationAction"> | string
+    userId?: StringFilter<"ModerationAction"> | string
+    type?: EnumModerationActionTypeFilter<"ModerationAction"> | $Enums.ModerationActionType
+    reason?: StringFilter<"ModerationAction"> | string
+    startsAt?: DateTimeFilter<"ModerationAction"> | Date | string
+    endsAt?: DateTimeNullableFilter<"ModerationAction"> | Date | string | null
+    revokedAt?: DateTimeNullableFilter<"ModerationAction"> | Date | string | null
+    createdAt?: DateTimeFilter<"ModerationAction"> | Date | string
+    admin?: XOR<UserScalarRelationFilter, UserWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type ModerationActionOrderByWithRelationInput = {
+    id?: SortOrder
+    adminId?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    reason?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrderInput | SortOrder
+    revokedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    admin?: UserOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type ModerationActionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ModerationActionWhereInput | ModerationActionWhereInput[]
+    OR?: ModerationActionWhereInput[]
+    NOT?: ModerationActionWhereInput | ModerationActionWhereInput[]
+    adminId?: StringFilter<"ModerationAction"> | string
+    userId?: StringFilter<"ModerationAction"> | string
+    type?: EnumModerationActionTypeFilter<"ModerationAction"> | $Enums.ModerationActionType
+    reason?: StringFilter<"ModerationAction"> | string
+    startsAt?: DateTimeFilter<"ModerationAction"> | Date | string
+    endsAt?: DateTimeNullableFilter<"ModerationAction"> | Date | string | null
+    revokedAt?: DateTimeNullableFilter<"ModerationAction"> | Date | string | null
+    createdAt?: DateTimeFilter<"ModerationAction"> | Date | string
+    admin?: XOR<UserScalarRelationFilter, UserWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type ModerationActionOrderByWithAggregationInput = {
+    id?: SortOrder
+    adminId?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    reason?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrderInput | SortOrder
+    revokedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: ModerationActionCountOrderByAggregateInput
+    _max?: ModerationActionMaxOrderByAggregateInput
+    _min?: ModerationActionMinOrderByAggregateInput
+  }
+
+  export type ModerationActionScalarWhereWithAggregatesInput = {
+    AND?: ModerationActionScalarWhereWithAggregatesInput | ModerationActionScalarWhereWithAggregatesInput[]
+    OR?: ModerationActionScalarWhereWithAggregatesInput[]
+    NOT?: ModerationActionScalarWhereWithAggregatesInput | ModerationActionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ModerationAction"> | string
+    adminId?: StringWithAggregatesFilter<"ModerationAction"> | string
+    userId?: StringWithAggregatesFilter<"ModerationAction"> | string
+    type?: EnumModerationActionTypeWithAggregatesFilter<"ModerationAction"> | $Enums.ModerationActionType
+    reason?: StringWithAggregatesFilter<"ModerationAction"> | string
+    startsAt?: DateTimeWithAggregatesFilter<"ModerationAction"> | Date | string
+    endsAt?: DateTimeNullableWithAggregatesFilter<"ModerationAction"> | Date | string | null
+    revokedAt?: DateTimeNullableWithAggregatesFilter<"ModerationAction"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"ModerationAction"> | Date | string
+  }
+
+  export type NotificationWhereInput = {
+    AND?: NotificationWhereInput | NotificationWhereInput[]
+    OR?: NotificationWhereInput[]
+    NOT?: NotificationWhereInput | NotificationWhereInput[]
+    id?: StringFilter<"Notification"> | string
+    userId?: StringNullableFilter<"Notification"> | string | null
+    type?: EnumNotificationTypeFilter<"Notification"> | $Enums.NotificationType
+    title?: StringFilter<"Notification"> | string
+    body?: StringFilter<"Notification"> | string
+    link?: StringNullableFilter<"Notification"> | string | null
+    readAt?: DateTimeNullableFilter<"Notification"> | Date | string | null
+    createdAt?: DateTimeFilter<"Notification"> | Date | string
+    user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type NotificationOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    link?: SortOrderInput | SortOrder
+    readAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type NotificationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: NotificationWhereInput | NotificationWhereInput[]
+    OR?: NotificationWhereInput[]
+    NOT?: NotificationWhereInput | NotificationWhereInput[]
+    userId?: StringNullableFilter<"Notification"> | string | null
+    type?: EnumNotificationTypeFilter<"Notification"> | $Enums.NotificationType
+    title?: StringFilter<"Notification"> | string
+    body?: StringFilter<"Notification"> | string
+    link?: StringNullableFilter<"Notification"> | string | null
+    readAt?: DateTimeNullableFilter<"Notification"> | Date | string | null
+    createdAt?: DateTimeFilter<"Notification"> | Date | string
+    user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id">
+
+  export type NotificationOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    link?: SortOrderInput | SortOrder
+    readAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: NotificationCountOrderByAggregateInput
+    _max?: NotificationMaxOrderByAggregateInput
+    _min?: NotificationMinOrderByAggregateInput
+  }
+
+  export type NotificationScalarWhereWithAggregatesInput = {
+    AND?: NotificationScalarWhereWithAggregatesInput | NotificationScalarWhereWithAggregatesInput[]
+    OR?: NotificationScalarWhereWithAggregatesInput[]
+    NOT?: NotificationScalarWhereWithAggregatesInput | NotificationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Notification"> | string
+    userId?: StringNullableWithAggregatesFilter<"Notification"> | string | null
+    type?: EnumNotificationTypeWithAggregatesFilter<"Notification"> | $Enums.NotificationType
+    title?: StringWithAggregatesFilter<"Notification"> | string
+    body?: StringWithAggregatesFilter<"Notification"> | string
+    link?: StringNullableWithAggregatesFilter<"Notification"> | string | null
+    readAt?: DateTimeNullableWithAggregatesFilter<"Notification"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Notification"> | Date | string
+  }
+
   export type SystemSettingCreateInput = {
     id?: string
     key: string
@@ -22322,6 +32338,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -22348,6 +32369,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -22357,6 +32387,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -22383,6 +32418,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserUpdateInput = {
@@ -22392,6 +32436,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -22418,6 +32467,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -22427,6 +32485,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -22453,6 +32516,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -22462,6 +32534,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -22473,6 +32550,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -22484,6 +32566,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -22885,6 +32972,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -22905,6 +32994,7 @@ export namespace Prisma {
     pointHistory?: MatchPointCreateNestedManyWithoutMatchInput
     commands?: MatchCommandCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateInput = {
@@ -22919,6 +33009,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -22936,6 +33028,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUncheckedCreateNestedManyWithoutMatchInput
     commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUpdateInput = {
@@ -22947,6 +33040,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -22967,6 +33062,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateInput = {
@@ -22981,6 +33077,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -22998,6 +33096,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUncheckedUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchCreateManyInput = {
@@ -23012,6 +33111,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -23036,6 +33137,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -23061,6 +33164,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -23074,6 +33179,74 @@ export namespace Prisma {
     version?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatchCorrectionCreateInput = {
+    id?: string
+    reason: string
+    previousResult: string
+    newResult: string
+    createdAt?: Date | string
+    match: MatchCreateNestedOneWithoutCorrectionsInput
+    admin: UserCreateNestedOneWithoutMatchCorrectionsInput
+  }
+
+  export type MatchCorrectionUncheckedCreateInput = {
+    id?: string
+    matchId: string
+    adminId: string
+    reason: string
+    previousResult: string
+    newResult: string
+    createdAt?: Date | string
+  }
+
+  export type MatchCorrectionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    previousResult?: StringFieldUpdateOperationsInput | string
+    newResult?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    match?: MatchUpdateOneRequiredWithoutCorrectionsNestedInput
+    admin?: UserUpdateOneRequiredWithoutMatchCorrectionsNestedInput
+  }
+
+  export type MatchCorrectionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matchId?: StringFieldUpdateOperationsInput | string
+    adminId?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    previousResult?: StringFieldUpdateOperationsInput | string
+    newResult?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatchCorrectionCreateManyInput = {
+    id?: string
+    matchId: string
+    adminId: string
+    reason: string
+    previousResult: string
+    newResult: string
+    createdAt?: Date | string
+  }
+
+  export type MatchCorrectionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    previousResult?: StringFieldUpdateOperationsInput | string
+    newResult?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatchCorrectionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matchId?: StringFieldUpdateOperationsInput | string
+    adminId?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    previousResult?: StringFieldUpdateOperationsInput | string
+    newResult?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type MatchGameCreateInput = {
@@ -23360,6 +33533,8 @@ export namespace Prisma {
     registrationDeadline: Date | string
     format: $Enums.TournamentFormat
     status?: $Enums.TournamentStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     maxParticipants: number
     minParticipants?: number
     bestOf?: number
@@ -23390,6 +33565,8 @@ export namespace Prisma {
     registrationDeadline: Date | string
     format: $Enums.TournamentFormat
     status?: $Enums.TournamentStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     maxParticipants: number
     minParticipants?: number
     bestOf?: number
@@ -23418,6 +33595,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFieldUpdateOperationsInput | Date | string
     format?: EnumTournamentFormatFieldUpdateOperationsInput | $Enums.TournamentFormat
     status?: EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     maxParticipants?: IntFieldUpdateOperationsInput | number
     minParticipants?: IntFieldUpdateOperationsInput | number
     bestOf?: IntFieldUpdateOperationsInput | number
@@ -23448,6 +33627,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFieldUpdateOperationsInput | Date | string
     format?: EnumTournamentFormatFieldUpdateOperationsInput | $Enums.TournamentFormat
     status?: EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     maxParticipants?: IntFieldUpdateOperationsInput | number
     minParticipants?: IntFieldUpdateOperationsInput | number
     bestOf?: IntFieldUpdateOperationsInput | number
@@ -23477,6 +33658,8 @@ export namespace Prisma {
     registrationDeadline: Date | string
     format: $Enums.TournamentFormat
     status?: $Enums.TournamentStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     maxParticipants: number
     minParticipants?: number
     bestOf?: number
@@ -23502,6 +33685,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFieldUpdateOperationsInput | Date | string
     format?: EnumTournamentFormatFieldUpdateOperationsInput | $Enums.TournamentFormat
     status?: EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     maxParticipants?: IntFieldUpdateOperationsInput | number
     minParticipants?: IntFieldUpdateOperationsInput | number
     bestOf?: IntFieldUpdateOperationsInput | number
@@ -23526,6 +33711,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFieldUpdateOperationsInput | Date | string
     format?: EnumTournamentFormatFieldUpdateOperationsInput | $Enums.TournamentFormat
     status?: EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     maxParticipants?: IntFieldUpdateOperationsInput | number
     minParticipants?: IntFieldUpdateOperationsInput | number
     bestOf?: IntFieldUpdateOperationsInput | number
@@ -23821,6 +34008,494 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AdminAuditLogCreateInput = {
+    id?: string
+    action: $Enums.AdminAuditAction
+    targetType: string
+    targetId?: string | null
+    previousValue?: string | null
+    newValue?: string | null
+    reason?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    admin: UserCreateNestedOneWithoutAuditLogsInput
+    targetUser?: UserCreateNestedOneWithoutAuditLogsAsTargetInput
+  }
+
+  export type AdminAuditLogUncheckedCreateInput = {
+    id?: string
+    adminId: string
+    action: $Enums.AdminAuditAction
+    targetType: string
+    targetId?: string | null
+    targetUserId?: string | null
+    previousValue?: string | null
+    newValue?: string | null
+    reason?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type AdminAuditLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: EnumAdminAuditActionFieldUpdateOperationsInput | $Enums.AdminAuditAction
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    previousValue?: NullableStringFieldUpdateOperationsInput | string | null
+    newValue?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin?: UserUpdateOneRequiredWithoutAuditLogsNestedInput
+    targetUser?: UserUpdateOneWithoutAuditLogsAsTargetNestedInput
+  }
+
+  export type AdminAuditLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminId?: StringFieldUpdateOperationsInput | string
+    action?: EnumAdminAuditActionFieldUpdateOperationsInput | $Enums.AdminAuditAction
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    targetUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    previousValue?: NullableStringFieldUpdateOperationsInput | string | null
+    newValue?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AdminAuditLogCreateManyInput = {
+    id?: string
+    adminId: string
+    action: $Enums.AdminAuditAction
+    targetType: string
+    targetId?: string | null
+    targetUserId?: string | null
+    previousValue?: string | null
+    newValue?: string | null
+    reason?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type AdminAuditLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: EnumAdminAuditActionFieldUpdateOperationsInput | $Enums.AdminAuditAction
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    previousValue?: NullableStringFieldUpdateOperationsInput | string | null
+    newValue?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AdminAuditLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminId?: StringFieldUpdateOperationsInput | string
+    action?: EnumAdminAuditActionFieldUpdateOperationsInput | $Enums.AdminAuditAction
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    targetUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    previousValue?: NullableStringFieldUpdateOperationsInput | string | null
+    newValue?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserReportCreateInput = {
+    id?: string
+    category: $Enums.ReportCategory
+    targetType: $Enums.ReportTargetType
+    targetId?: string | null
+    description: string
+    status?: $Enums.ReportStatus
+    resolution?: string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reporter: UserCreateNestedOneWithoutReportsInput
+    resolvedBy?: UserCreateNestedOneWithoutReportsResolvedInput
+    notes?: ReportNoteCreateNestedManyWithoutReportInput
+    statusHistory?: ReportStatusChangeCreateNestedManyWithoutReportInput
+  }
+
+  export type UserReportUncheckedCreateInput = {
+    id?: string
+    reporterId: string
+    category: $Enums.ReportCategory
+    targetType: $Enums.ReportTargetType
+    targetId?: string | null
+    description: string
+    status?: $Enums.ReportStatus
+    resolution?: string | null
+    resolvedById?: string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    notes?: ReportNoteUncheckedCreateNestedManyWithoutReportInput
+    statusHistory?: ReportStatusChangeUncheckedCreateNestedManyWithoutReportInput
+  }
+
+  export type UserReportUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumReportCategoryFieldUpdateOperationsInput | $Enums.ReportCategory
+    targetType?: EnumReportTargetTypeFieldUpdateOperationsInput | $Enums.ReportTargetType
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reporter?: UserUpdateOneRequiredWithoutReportsNestedInput
+    resolvedBy?: UserUpdateOneWithoutReportsResolvedNestedInput
+    notes?: ReportNoteUpdateManyWithoutReportNestedInput
+    statusHistory?: ReportStatusChangeUpdateManyWithoutReportNestedInput
+  }
+
+  export type UserReportUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reporterId?: StringFieldUpdateOperationsInput | string
+    category?: EnumReportCategoryFieldUpdateOperationsInput | $Enums.ReportCategory
+    targetType?: EnumReportTargetTypeFieldUpdateOperationsInput | $Enums.ReportTargetType
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedById?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    notes?: ReportNoteUncheckedUpdateManyWithoutReportNestedInput
+    statusHistory?: ReportStatusChangeUncheckedUpdateManyWithoutReportNestedInput
+  }
+
+  export type UserReportCreateManyInput = {
+    id?: string
+    reporterId: string
+    category: $Enums.ReportCategory
+    targetType: $Enums.ReportTargetType
+    targetId?: string | null
+    description: string
+    status?: $Enums.ReportStatus
+    resolution?: string | null
+    resolvedById?: string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type UserReportUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumReportCategoryFieldUpdateOperationsInput | $Enums.ReportCategory
+    targetType?: EnumReportTargetTypeFieldUpdateOperationsInput | $Enums.ReportTargetType
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserReportUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reporterId?: StringFieldUpdateOperationsInput | string
+    category?: EnumReportCategoryFieldUpdateOperationsInput | $Enums.ReportCategory
+    targetType?: EnumReportTargetTypeFieldUpdateOperationsInput | $Enums.ReportTargetType
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedById?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReportNoteCreateInput = {
+    id?: string
+    body: string
+    createdAt?: Date | string
+    report: UserReportCreateNestedOneWithoutNotesInput
+    admin: UserCreateNestedOneWithoutReportNotesInput
+  }
+
+  export type ReportNoteUncheckedCreateInput = {
+    id?: string
+    reportId: string
+    adminId: string
+    body: string
+    createdAt?: Date | string
+  }
+
+  export type ReportNoteUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    report?: UserReportUpdateOneRequiredWithoutNotesNestedInput
+    admin?: UserUpdateOneRequiredWithoutReportNotesNestedInput
+  }
+
+  export type ReportNoteUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportId?: StringFieldUpdateOperationsInput | string
+    adminId?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReportNoteCreateManyInput = {
+    id?: string
+    reportId: string
+    adminId: string
+    body: string
+    createdAt?: Date | string
+  }
+
+  export type ReportNoteUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReportNoteUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportId?: StringFieldUpdateOperationsInput | string
+    adminId?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReportStatusChangeCreateInput = {
+    id?: string
+    fromStatus: $Enums.ReportStatus
+    toStatus: $Enums.ReportStatus
+    adminId: string
+    reason?: string | null
+    createdAt?: Date | string
+    report: UserReportCreateNestedOneWithoutStatusHistoryInput
+  }
+
+  export type ReportStatusChangeUncheckedCreateInput = {
+    id?: string
+    reportId: string
+    fromStatus: $Enums.ReportStatus
+    toStatus: $Enums.ReportStatus
+    adminId: string
+    reason?: string | null
+    createdAt?: Date | string
+  }
+
+  export type ReportStatusChangeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromStatus?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    toStatus?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    adminId?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    report?: UserReportUpdateOneRequiredWithoutStatusHistoryNestedInput
+  }
+
+  export type ReportStatusChangeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportId?: StringFieldUpdateOperationsInput | string
+    fromStatus?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    toStatus?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    adminId?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReportStatusChangeCreateManyInput = {
+    id?: string
+    reportId: string
+    fromStatus: $Enums.ReportStatus
+    toStatus: $Enums.ReportStatus
+    adminId: string
+    reason?: string | null
+    createdAt?: Date | string
+  }
+
+  export type ReportStatusChangeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromStatus?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    toStatus?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    adminId?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReportStatusChangeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportId?: StringFieldUpdateOperationsInput | string
+    fromStatus?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    toStatus?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    adminId?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ModerationActionCreateInput = {
+    id?: string
+    type: $Enums.ModerationActionType
+    reason: string
+    startsAt?: Date | string
+    endsAt?: Date | string | null
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+    admin: UserCreateNestedOneWithoutModerationActionsInput
+    user: UserCreateNestedOneWithoutModerationActionsReceivedInput
+  }
+
+  export type ModerationActionUncheckedCreateInput = {
+    id?: string
+    adminId: string
+    userId: string
+    type: $Enums.ModerationActionType
+    reason: string
+    startsAt?: Date | string
+    endsAt?: Date | string | null
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type ModerationActionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumModerationActionTypeFieldUpdateOperationsInput | $Enums.ModerationActionType
+    reason?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin?: UserUpdateOneRequiredWithoutModerationActionsNestedInput
+    user?: UserUpdateOneRequiredWithoutModerationActionsReceivedNestedInput
+  }
+
+  export type ModerationActionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    type?: EnumModerationActionTypeFieldUpdateOperationsInput | $Enums.ModerationActionType
+    reason?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ModerationActionCreateManyInput = {
+    id?: string
+    adminId: string
+    userId: string
+    type: $Enums.ModerationActionType
+    reason: string
+    startsAt?: Date | string
+    endsAt?: Date | string | null
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type ModerationActionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumModerationActionTypeFieldUpdateOperationsInput | $Enums.ModerationActionType
+    reason?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ModerationActionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    type?: EnumModerationActionTypeFieldUpdateOperationsInput | $Enums.ModerationActionType
+    reason?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationCreateInput = {
+    id?: string
+    type: $Enums.NotificationType
+    title: string
+    body: string
+    link?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+    user?: UserCreateNestedOneWithoutNotificationsInput
+  }
+
+  export type NotificationUncheckedCreateInput = {
+    id?: string
+    userId?: string | null
+    type: $Enums.NotificationType
+    title: string
+    body: string
+    link?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneWithoutNotificationsNestedInput
+  }
+
+  export type NotificationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationCreateManyInput = {
+    id?: string
+    userId?: string | null
+    type: $Enums.NotificationType
+    title: string
+    body: string
+    link?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -23953,6 +34628,24 @@ export namespace Prisma {
     not?: NestedEnumPlayerRoleFilter<$PrismaModel> | $Enums.PlayerRole
   }
 
+  export type EnumUserAccountStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserAccountStatus | EnumUserAccountStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.UserAccountStatus[] | ListEnumUserAccountStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.UserAccountStatus[] | ListEnumUserAccountStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumUserAccountStatusFilter<$PrismaModel> | $Enums.UserAccountStatus
+  }
+
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type SessionListRelationFilter = {
     every?: SessionWhereInput
     some?: SessionWhereInput
@@ -24018,6 +34711,42 @@ export namespace Prisma {
     none?: TournamentFixtureWhereInput
   }
 
+  export type AdminAuditLogListRelationFilter = {
+    every?: AdminAuditLogWhereInput
+    some?: AdminAuditLogWhereInput
+    none?: AdminAuditLogWhereInput
+  }
+
+  export type UserReportListRelationFilter = {
+    every?: UserReportWhereInput
+    some?: UserReportWhereInput
+    none?: UserReportWhereInput
+  }
+
+  export type ModerationActionListRelationFilter = {
+    every?: ModerationActionWhereInput
+    some?: ModerationActionWhereInput
+    none?: ModerationActionWhereInput
+  }
+
+  export type NotificationListRelationFilter = {
+    every?: NotificationWhereInput
+    some?: NotificationWhereInput
+    none?: NotificationWhereInput
+  }
+
+  export type MatchCorrectionListRelationFilter = {
+    every?: MatchCorrectionWhereInput
+    some?: MatchCorrectionWhereInput
+    none?: MatchCorrectionWhereInput
+  }
+
+  export type ReportNoteListRelationFilter = {
+    every?: ReportNoteWhereInput
+    some?: ReportNoteWhereInput
+    none?: ReportNoteWhereInput
+  }
+
   export type SessionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -24058,6 +34787,30 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type AdminAuditLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type UserReportOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ModerationActionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type NotificationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type MatchCorrectionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ReportNoteOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type UserCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
@@ -24065,6 +34818,11 @@ export namespace Prisma {
     emailVerified?: SortOrder
     image?: SortOrder
     role?: SortOrder
+    status?: SortOrder
+    suspendedUntil?: SortOrder
+    suspensionReason?: SortOrder
+    deletedAt?: SortOrder
+    lastActiveAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -24076,6 +34834,11 @@ export namespace Prisma {
     emailVerified?: SortOrder
     image?: SortOrder
     role?: SortOrder
+    status?: SortOrder
+    suspendedUntil?: SortOrder
+    suspensionReason?: SortOrder
+    deletedAt?: SortOrder
+    lastActiveAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -24087,6 +34850,11 @@ export namespace Prisma {
     emailVerified?: SortOrder
     image?: SortOrder
     role?: SortOrder
+    status?: SortOrder
+    suspendedUntil?: SortOrder
+    suspensionReason?: SortOrder
+    deletedAt?: SortOrder
+    lastActiveAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -24107,6 +34875,30 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPlayerRoleFilter<$PrismaModel>
     _max?: NestedEnumPlayerRoleFilter<$PrismaModel>
+  }
+
+  export type EnumUserAccountStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserAccountStatus | EnumUserAccountStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.UserAccountStatus[] | ListEnumUserAccountStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.UserAccountStatus[] | ListEnumUserAccountStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumUserAccountStatusWithAggregatesFilter<$PrismaModel> | $Enums.UserAccountStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumUserAccountStatusFilter<$PrismaModel>
+    _max?: NestedEnumUserAccountStatusFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type UserScalarRelationFilter = {
@@ -24145,17 +34937,6 @@ export namespace Prisma {
     ipAddress?: SortOrder
     userAgent?: SortOrder
     userId?: SortOrder
-  }
-
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type AccountProviderIdAccountIdCompoundUniqueInput = {
@@ -24209,20 +34990,6 @@ export namespace Prisma {
     password?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-  }
-
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type UserNullableScalarRelationFilter = {
@@ -24398,6 +35165,13 @@ export namespace Prisma {
     not?: NestedEnumMatchStatusFilter<$PrismaModel> | $Enums.MatchStatus
   }
 
+  export type EnumMatchReviewStateFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatchReviewState | EnumMatchReviewStateFieldRefInput<$PrismaModel>
+    in?: $Enums.MatchReviewState[] | ListEnumMatchReviewStateFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatchReviewState[] | ListEnumMatchReviewStateFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatchReviewStateFilter<$PrismaModel> | $Enums.MatchReviewState
+  }
+
   export type IntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -24426,6 +35200,8 @@ export namespace Prisma {
     location?: SortOrder
     notes?: SortOrder
     status?: SortOrder
+    reviewState?: SortOrder
+    adminNote?: SortOrder
     startedAt?: SortOrder
     completedAt?: SortOrder
     abandonedAt?: SortOrder
@@ -24463,6 +35239,8 @@ export namespace Prisma {
     location?: SortOrder
     notes?: SortOrder
     status?: SortOrder
+    reviewState?: SortOrder
+    adminNote?: SortOrder
     startedAt?: SortOrder
     completedAt?: SortOrder
     abandonedAt?: SortOrder
@@ -24490,6 +35268,8 @@ export namespace Prisma {
     location?: SortOrder
     notes?: SortOrder
     status?: SortOrder
+    reviewState?: SortOrder
+    adminNote?: SortOrder
     startedAt?: SortOrder
     completedAt?: SortOrder
     abandonedAt?: SortOrder
@@ -24551,6 +35331,16 @@ export namespace Prisma {
     _max?: NestedEnumMatchStatusFilter<$PrismaModel>
   }
 
+  export type EnumMatchReviewStateWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatchReviewState | EnumMatchReviewStateFieldRefInput<$PrismaModel>
+    in?: $Enums.MatchReviewState[] | ListEnumMatchReviewStateFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatchReviewState[] | ListEnumMatchReviewStateFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatchReviewStateWithAggregatesFilter<$PrismaModel> | $Enums.MatchReviewState
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMatchReviewStateFilter<$PrismaModel>
+    _max?: NestedEnumMatchReviewStateFilter<$PrismaModel>
+  }
+
   export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -24567,16 +35357,46 @@ export namespace Prisma {
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
+  export type MatchScalarRelationFilter = {
+    is?: MatchWhereInput
+    isNot?: MatchWhereInput
+  }
+
+  export type MatchCorrectionCountOrderByAggregateInput = {
+    id?: SortOrder
+    matchId?: SortOrder
+    adminId?: SortOrder
+    reason?: SortOrder
+    previousResult?: SortOrder
+    newResult?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type MatchCorrectionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    matchId?: SortOrder
+    adminId?: SortOrder
+    reason?: SortOrder
+    previousResult?: SortOrder
+    newResult?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type MatchCorrectionMinOrderByAggregateInput = {
+    id?: SortOrder
+    matchId?: SortOrder
+    adminId?: SortOrder
+    reason?: SortOrder
+    previousResult?: SortOrder
+    newResult?: SortOrder
+    createdAt?: SortOrder
+  }
+
   export type EnumMatchGameStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.MatchGameStatus | EnumMatchGameStatusFieldRefInput<$PrismaModel>
     in?: $Enums.MatchGameStatus[] | ListEnumMatchGameStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.MatchGameStatus[] | ListEnumMatchGameStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumMatchGameStatusFilter<$PrismaModel> | $Enums.MatchGameStatus
-  }
-
-  export type MatchScalarRelationFilter = {
-    is?: MatchWhereInput
-    isNot?: MatchWhereInput
   }
 
   export type MatchGameMatchIdNumberCompoundUniqueInput = {
@@ -24828,6 +35648,8 @@ export namespace Prisma {
     registrationDeadline?: SortOrder
     format?: SortOrder
     status?: SortOrder
+    reviewState?: SortOrder
+    adminNote?: SortOrder
     maxParticipants?: SortOrder
     minParticipants?: SortOrder
     bestOf?: SortOrder
@@ -24860,6 +35682,8 @@ export namespace Prisma {
     registrationDeadline?: SortOrder
     format?: SortOrder
     status?: SortOrder
+    reviewState?: SortOrder
+    adminNote?: SortOrder
     maxParticipants?: SortOrder
     minParticipants?: SortOrder
     bestOf?: SortOrder
@@ -24886,6 +35710,8 @@ export namespace Prisma {
     registrationDeadline?: SortOrder
     format?: SortOrder
     status?: SortOrder
+    reviewState?: SortOrder
+    adminNote?: SortOrder
     maxParticipants?: SortOrder
     minParticipants?: SortOrder
     bestOf?: SortOrder
@@ -25161,6 +35987,380 @@ export namespace Prisma {
     _max?: NestedEnumTournamentFixtureStatusFilter<$PrismaModel>
   }
 
+  export type EnumAdminAuditActionFilter<$PrismaModel = never> = {
+    equals?: $Enums.AdminAuditAction | EnumAdminAuditActionFieldRefInput<$PrismaModel>
+    in?: $Enums.AdminAuditAction[] | ListEnumAdminAuditActionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AdminAuditAction[] | ListEnumAdminAuditActionFieldRefInput<$PrismaModel>
+    not?: NestedEnumAdminAuditActionFilter<$PrismaModel> | $Enums.AdminAuditAction
+  }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type AdminAuditLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    adminId?: SortOrder
+    action?: SortOrder
+    targetType?: SortOrder
+    targetId?: SortOrder
+    targetUserId?: SortOrder
+    previousValue?: SortOrder
+    newValue?: SortOrder
+    reason?: SortOrder
+    metadata?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AdminAuditLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    adminId?: SortOrder
+    action?: SortOrder
+    targetType?: SortOrder
+    targetId?: SortOrder
+    targetUserId?: SortOrder
+    previousValue?: SortOrder
+    newValue?: SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AdminAuditLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    adminId?: SortOrder
+    action?: SortOrder
+    targetType?: SortOrder
+    targetId?: SortOrder
+    targetUserId?: SortOrder
+    previousValue?: SortOrder
+    newValue?: SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EnumAdminAuditActionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AdminAuditAction | EnumAdminAuditActionFieldRefInput<$PrismaModel>
+    in?: $Enums.AdminAuditAction[] | ListEnumAdminAuditActionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AdminAuditAction[] | ListEnumAdminAuditActionFieldRefInput<$PrismaModel>
+    not?: NestedEnumAdminAuditActionWithAggregatesFilter<$PrismaModel> | $Enums.AdminAuditAction
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAdminAuditActionFilter<$PrismaModel>
+    _max?: NestedEnumAdminAuditActionFilter<$PrismaModel>
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
+
+  export type EnumReportCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportCategory | EnumReportCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportCategory[] | ListEnumReportCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportCategory[] | ListEnumReportCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportCategoryFilter<$PrismaModel> | $Enums.ReportCategory
+  }
+
+  export type EnumReportTargetTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportTargetType | EnumReportTargetTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportTargetType[] | ListEnumReportTargetTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportTargetType[] | ListEnumReportTargetTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportTargetTypeFilter<$PrismaModel> | $Enums.ReportTargetType
+  }
+
+  export type EnumReportStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportStatusFilter<$PrismaModel> | $Enums.ReportStatus
+  }
+
+  export type ReportStatusChangeListRelationFilter = {
+    every?: ReportStatusChangeWhereInput
+    some?: ReportStatusChangeWhereInput
+    none?: ReportStatusChangeWhereInput
+  }
+
+  export type ReportStatusChangeOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type UserReportCountOrderByAggregateInput = {
+    id?: SortOrder
+    reporterId?: SortOrder
+    category?: SortOrder
+    targetType?: SortOrder
+    targetId?: SortOrder
+    description?: SortOrder
+    status?: SortOrder
+    resolution?: SortOrder
+    resolvedById?: SortOrder
+    resolvedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type UserReportMaxOrderByAggregateInput = {
+    id?: SortOrder
+    reporterId?: SortOrder
+    category?: SortOrder
+    targetType?: SortOrder
+    targetId?: SortOrder
+    description?: SortOrder
+    status?: SortOrder
+    resolution?: SortOrder
+    resolvedById?: SortOrder
+    resolvedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type UserReportMinOrderByAggregateInput = {
+    id?: SortOrder
+    reporterId?: SortOrder
+    category?: SortOrder
+    targetType?: SortOrder
+    targetId?: SortOrder
+    description?: SortOrder
+    status?: SortOrder
+    resolution?: SortOrder
+    resolvedById?: SortOrder
+    resolvedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumReportCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportCategory | EnumReportCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportCategory[] | ListEnumReportCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportCategory[] | ListEnumReportCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportCategoryWithAggregatesFilter<$PrismaModel> | $Enums.ReportCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReportCategoryFilter<$PrismaModel>
+    _max?: NestedEnumReportCategoryFilter<$PrismaModel>
+  }
+
+  export type EnumReportTargetTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportTargetType | EnumReportTargetTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportTargetType[] | ListEnumReportTargetTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportTargetType[] | ListEnumReportTargetTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportTargetTypeWithAggregatesFilter<$PrismaModel> | $Enums.ReportTargetType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReportTargetTypeFilter<$PrismaModel>
+    _max?: NestedEnumReportTargetTypeFilter<$PrismaModel>
+  }
+
+  export type EnumReportStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReportStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReportStatusFilter<$PrismaModel>
+    _max?: NestedEnumReportStatusFilter<$PrismaModel>
+  }
+
+  export type UserReportScalarRelationFilter = {
+    is?: UserReportWhereInput
+    isNot?: UserReportWhereInput
+  }
+
+  export type ReportNoteCountOrderByAggregateInput = {
+    id?: SortOrder
+    reportId?: SortOrder
+    adminId?: SortOrder
+    body?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ReportNoteMaxOrderByAggregateInput = {
+    id?: SortOrder
+    reportId?: SortOrder
+    adminId?: SortOrder
+    body?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ReportNoteMinOrderByAggregateInput = {
+    id?: SortOrder
+    reportId?: SortOrder
+    adminId?: SortOrder
+    body?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ReportStatusChangeCountOrderByAggregateInput = {
+    id?: SortOrder
+    reportId?: SortOrder
+    fromStatus?: SortOrder
+    toStatus?: SortOrder
+    adminId?: SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ReportStatusChangeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    reportId?: SortOrder
+    fromStatus?: SortOrder
+    toStatus?: SortOrder
+    adminId?: SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ReportStatusChangeMinOrderByAggregateInput = {
+    id?: SortOrder
+    reportId?: SortOrder
+    fromStatus?: SortOrder
+    toStatus?: SortOrder
+    adminId?: SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EnumModerationActionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.ModerationActionType | EnumModerationActionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ModerationActionType[] | ListEnumModerationActionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ModerationActionType[] | ListEnumModerationActionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumModerationActionTypeFilter<$PrismaModel> | $Enums.ModerationActionType
+  }
+
+  export type ModerationActionCountOrderByAggregateInput = {
+    id?: SortOrder
+    adminId?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    reason?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    revokedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ModerationActionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    adminId?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    reason?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    revokedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ModerationActionMinOrderByAggregateInput = {
+    id?: SortOrder
+    adminId?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    reason?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    revokedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EnumModerationActionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ModerationActionType | EnumModerationActionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ModerationActionType[] | ListEnumModerationActionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ModerationActionType[] | ListEnumModerationActionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumModerationActionTypeWithAggregatesFilter<$PrismaModel> | $Enums.ModerationActionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumModerationActionTypeFilter<$PrismaModel>
+    _max?: NestedEnumModerationActionTypeFilter<$PrismaModel>
+  }
+
+  export type EnumNotificationTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.NotificationType | EnumNotificationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumNotificationTypeFilter<$PrismaModel> | $Enums.NotificationType
+  }
+
+  export type NotificationCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    link?: SortOrder
+    readAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type NotificationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    link?: SortOrder
+    readAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type NotificationMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    link?: SortOrder
+    readAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EnumNotificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.NotificationType | EnumNotificationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumNotificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.NotificationType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumNotificationTypeFilter<$PrismaModel>
+    _max?: NestedEnumNotificationTypeFilter<$PrismaModel>
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -25340,6 +36540,69 @@ export namespace Prisma {
     connect?: TournamentFixtureWhereUniqueInput | TournamentFixtureWhereUniqueInput[]
   }
 
+  export type AdminAuditLogCreateNestedManyWithoutAdminInput = {
+    create?: XOR<AdminAuditLogCreateWithoutAdminInput, AdminAuditLogUncheckedCreateWithoutAdminInput> | AdminAuditLogCreateWithoutAdminInput[] | AdminAuditLogUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: AdminAuditLogCreateOrConnectWithoutAdminInput | AdminAuditLogCreateOrConnectWithoutAdminInput[]
+    createMany?: AdminAuditLogCreateManyAdminInputEnvelope
+    connect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+  }
+
+  export type AdminAuditLogCreateNestedManyWithoutTargetUserInput = {
+    create?: XOR<AdminAuditLogCreateWithoutTargetUserInput, AdminAuditLogUncheckedCreateWithoutTargetUserInput> | AdminAuditLogCreateWithoutTargetUserInput[] | AdminAuditLogUncheckedCreateWithoutTargetUserInput[]
+    connectOrCreate?: AdminAuditLogCreateOrConnectWithoutTargetUserInput | AdminAuditLogCreateOrConnectWithoutTargetUserInput[]
+    createMany?: AdminAuditLogCreateManyTargetUserInputEnvelope
+    connect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+  }
+
+  export type UserReportCreateNestedManyWithoutReporterInput = {
+    create?: XOR<UserReportCreateWithoutReporterInput, UserReportUncheckedCreateWithoutReporterInput> | UserReportCreateWithoutReporterInput[] | UserReportUncheckedCreateWithoutReporterInput[]
+    connectOrCreate?: UserReportCreateOrConnectWithoutReporterInput | UserReportCreateOrConnectWithoutReporterInput[]
+    createMany?: UserReportCreateManyReporterInputEnvelope
+    connect?: UserReportWhereUniqueInput | UserReportWhereUniqueInput[]
+  }
+
+  export type UserReportCreateNestedManyWithoutResolvedByInput = {
+    create?: XOR<UserReportCreateWithoutResolvedByInput, UserReportUncheckedCreateWithoutResolvedByInput> | UserReportCreateWithoutResolvedByInput[] | UserReportUncheckedCreateWithoutResolvedByInput[]
+    connectOrCreate?: UserReportCreateOrConnectWithoutResolvedByInput | UserReportCreateOrConnectWithoutResolvedByInput[]
+    createMany?: UserReportCreateManyResolvedByInputEnvelope
+    connect?: UserReportWhereUniqueInput | UserReportWhereUniqueInput[]
+  }
+
+  export type ModerationActionCreateNestedManyWithoutAdminInput = {
+    create?: XOR<ModerationActionCreateWithoutAdminInput, ModerationActionUncheckedCreateWithoutAdminInput> | ModerationActionCreateWithoutAdminInput[] | ModerationActionUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: ModerationActionCreateOrConnectWithoutAdminInput | ModerationActionCreateOrConnectWithoutAdminInput[]
+    createMany?: ModerationActionCreateManyAdminInputEnvelope
+    connect?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+  }
+
+  export type ModerationActionCreateNestedManyWithoutUserInput = {
+    create?: XOR<ModerationActionCreateWithoutUserInput, ModerationActionUncheckedCreateWithoutUserInput> | ModerationActionCreateWithoutUserInput[] | ModerationActionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ModerationActionCreateOrConnectWithoutUserInput | ModerationActionCreateOrConnectWithoutUserInput[]
+    createMany?: ModerationActionCreateManyUserInputEnvelope
+    connect?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+  }
+
+  export type NotificationCreateNestedManyWithoutUserInput = {
+    create?: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput> | NotificationCreateWithoutUserInput[] | NotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
+    createMany?: NotificationCreateManyUserInputEnvelope
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+  }
+
+  export type MatchCorrectionCreateNestedManyWithoutAdminInput = {
+    create?: XOR<MatchCorrectionCreateWithoutAdminInput, MatchCorrectionUncheckedCreateWithoutAdminInput> | MatchCorrectionCreateWithoutAdminInput[] | MatchCorrectionUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: MatchCorrectionCreateOrConnectWithoutAdminInput | MatchCorrectionCreateOrConnectWithoutAdminInput[]
+    createMany?: MatchCorrectionCreateManyAdminInputEnvelope
+    connect?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+  }
+
+  export type ReportNoteCreateNestedManyWithoutAdminInput = {
+    create?: XOR<ReportNoteCreateWithoutAdminInput, ReportNoteUncheckedCreateWithoutAdminInput> | ReportNoteCreateWithoutAdminInput[] | ReportNoteUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: ReportNoteCreateOrConnectWithoutAdminInput | ReportNoteCreateOrConnectWithoutAdminInput[]
+    createMany?: ReportNoteCreateManyAdminInputEnvelope
+    connect?: ReportNoteWhereUniqueInput | ReportNoteWhereUniqueInput[]
+  }
+
   export type SessionUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -25507,12 +36770,83 @@ export namespace Prisma {
     connect?: TournamentFixtureWhereUniqueInput | TournamentFixtureWhereUniqueInput[]
   }
 
+  export type AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput = {
+    create?: XOR<AdminAuditLogCreateWithoutAdminInput, AdminAuditLogUncheckedCreateWithoutAdminInput> | AdminAuditLogCreateWithoutAdminInput[] | AdminAuditLogUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: AdminAuditLogCreateOrConnectWithoutAdminInput | AdminAuditLogCreateOrConnectWithoutAdminInput[]
+    createMany?: AdminAuditLogCreateManyAdminInputEnvelope
+    connect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+  }
+
+  export type AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput = {
+    create?: XOR<AdminAuditLogCreateWithoutTargetUserInput, AdminAuditLogUncheckedCreateWithoutTargetUserInput> | AdminAuditLogCreateWithoutTargetUserInput[] | AdminAuditLogUncheckedCreateWithoutTargetUserInput[]
+    connectOrCreate?: AdminAuditLogCreateOrConnectWithoutTargetUserInput | AdminAuditLogCreateOrConnectWithoutTargetUserInput[]
+    createMany?: AdminAuditLogCreateManyTargetUserInputEnvelope
+    connect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+  }
+
+  export type UserReportUncheckedCreateNestedManyWithoutReporterInput = {
+    create?: XOR<UserReportCreateWithoutReporterInput, UserReportUncheckedCreateWithoutReporterInput> | UserReportCreateWithoutReporterInput[] | UserReportUncheckedCreateWithoutReporterInput[]
+    connectOrCreate?: UserReportCreateOrConnectWithoutReporterInput | UserReportCreateOrConnectWithoutReporterInput[]
+    createMany?: UserReportCreateManyReporterInputEnvelope
+    connect?: UserReportWhereUniqueInput | UserReportWhereUniqueInput[]
+  }
+
+  export type UserReportUncheckedCreateNestedManyWithoutResolvedByInput = {
+    create?: XOR<UserReportCreateWithoutResolvedByInput, UserReportUncheckedCreateWithoutResolvedByInput> | UserReportCreateWithoutResolvedByInput[] | UserReportUncheckedCreateWithoutResolvedByInput[]
+    connectOrCreate?: UserReportCreateOrConnectWithoutResolvedByInput | UserReportCreateOrConnectWithoutResolvedByInput[]
+    createMany?: UserReportCreateManyResolvedByInputEnvelope
+    connect?: UserReportWhereUniqueInput | UserReportWhereUniqueInput[]
+  }
+
+  export type ModerationActionUncheckedCreateNestedManyWithoutAdminInput = {
+    create?: XOR<ModerationActionCreateWithoutAdminInput, ModerationActionUncheckedCreateWithoutAdminInput> | ModerationActionCreateWithoutAdminInput[] | ModerationActionUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: ModerationActionCreateOrConnectWithoutAdminInput | ModerationActionCreateOrConnectWithoutAdminInput[]
+    createMany?: ModerationActionCreateManyAdminInputEnvelope
+    connect?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+  }
+
+  export type ModerationActionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<ModerationActionCreateWithoutUserInput, ModerationActionUncheckedCreateWithoutUserInput> | ModerationActionCreateWithoutUserInput[] | ModerationActionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ModerationActionCreateOrConnectWithoutUserInput | ModerationActionCreateOrConnectWithoutUserInput[]
+    createMany?: ModerationActionCreateManyUserInputEnvelope
+    connect?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+  }
+
+  export type NotificationUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput> | NotificationCreateWithoutUserInput[] | NotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
+    createMany?: NotificationCreateManyUserInputEnvelope
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+  }
+
+  export type MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput = {
+    create?: XOR<MatchCorrectionCreateWithoutAdminInput, MatchCorrectionUncheckedCreateWithoutAdminInput> | MatchCorrectionCreateWithoutAdminInput[] | MatchCorrectionUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: MatchCorrectionCreateOrConnectWithoutAdminInput | MatchCorrectionCreateOrConnectWithoutAdminInput[]
+    createMany?: MatchCorrectionCreateManyAdminInputEnvelope
+    connect?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+  }
+
+  export type ReportNoteUncheckedCreateNestedManyWithoutAdminInput = {
+    create?: XOR<ReportNoteCreateWithoutAdminInput, ReportNoteUncheckedCreateWithoutAdminInput> | ReportNoteCreateWithoutAdminInput[] | ReportNoteUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: ReportNoteCreateOrConnectWithoutAdminInput | ReportNoteCreateOrConnectWithoutAdminInput[]
+    createMany?: ReportNoteCreateManyAdminInputEnvelope
+    connect?: ReportNoteWhereUniqueInput | ReportNoteWhereUniqueInput[]
+  }
+
   export type BoolFieldUpdateOperationsInput = {
     set?: boolean
   }
 
   export type EnumPlayerRoleFieldUpdateOperationsInput = {
     set?: $Enums.PlayerRole
+  }
+
+  export type EnumUserAccountStatusFieldUpdateOperationsInput = {
+    set?: $Enums.UserAccountStatus
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
   }
 
   export type SessionUpdateManyWithoutUserNestedInput = {
@@ -25847,6 +37181,132 @@ export namespace Prisma {
     deleteMany?: TournamentFixtureScalarWhereInput | TournamentFixtureScalarWhereInput[]
   }
 
+  export type AdminAuditLogUpdateManyWithoutAdminNestedInput = {
+    create?: XOR<AdminAuditLogCreateWithoutAdminInput, AdminAuditLogUncheckedCreateWithoutAdminInput> | AdminAuditLogCreateWithoutAdminInput[] | AdminAuditLogUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: AdminAuditLogCreateOrConnectWithoutAdminInput | AdminAuditLogCreateOrConnectWithoutAdminInput[]
+    upsert?: AdminAuditLogUpsertWithWhereUniqueWithoutAdminInput | AdminAuditLogUpsertWithWhereUniqueWithoutAdminInput[]
+    createMany?: AdminAuditLogCreateManyAdminInputEnvelope
+    set?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    disconnect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    delete?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    connect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    update?: AdminAuditLogUpdateWithWhereUniqueWithoutAdminInput | AdminAuditLogUpdateWithWhereUniqueWithoutAdminInput[]
+    updateMany?: AdminAuditLogUpdateManyWithWhereWithoutAdminInput | AdminAuditLogUpdateManyWithWhereWithoutAdminInput[]
+    deleteMany?: AdminAuditLogScalarWhereInput | AdminAuditLogScalarWhereInput[]
+  }
+
+  export type AdminAuditLogUpdateManyWithoutTargetUserNestedInput = {
+    create?: XOR<AdminAuditLogCreateWithoutTargetUserInput, AdminAuditLogUncheckedCreateWithoutTargetUserInput> | AdminAuditLogCreateWithoutTargetUserInput[] | AdminAuditLogUncheckedCreateWithoutTargetUserInput[]
+    connectOrCreate?: AdminAuditLogCreateOrConnectWithoutTargetUserInput | AdminAuditLogCreateOrConnectWithoutTargetUserInput[]
+    upsert?: AdminAuditLogUpsertWithWhereUniqueWithoutTargetUserInput | AdminAuditLogUpsertWithWhereUniqueWithoutTargetUserInput[]
+    createMany?: AdminAuditLogCreateManyTargetUserInputEnvelope
+    set?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    disconnect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    delete?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    connect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    update?: AdminAuditLogUpdateWithWhereUniqueWithoutTargetUserInput | AdminAuditLogUpdateWithWhereUniqueWithoutTargetUserInput[]
+    updateMany?: AdminAuditLogUpdateManyWithWhereWithoutTargetUserInput | AdminAuditLogUpdateManyWithWhereWithoutTargetUserInput[]
+    deleteMany?: AdminAuditLogScalarWhereInput | AdminAuditLogScalarWhereInput[]
+  }
+
+  export type UserReportUpdateManyWithoutReporterNestedInput = {
+    create?: XOR<UserReportCreateWithoutReporterInput, UserReportUncheckedCreateWithoutReporterInput> | UserReportCreateWithoutReporterInput[] | UserReportUncheckedCreateWithoutReporterInput[]
+    connectOrCreate?: UserReportCreateOrConnectWithoutReporterInput | UserReportCreateOrConnectWithoutReporterInput[]
+    upsert?: UserReportUpsertWithWhereUniqueWithoutReporterInput | UserReportUpsertWithWhereUniqueWithoutReporterInput[]
+    createMany?: UserReportCreateManyReporterInputEnvelope
+    set?: UserReportWhereUniqueInput | UserReportWhereUniqueInput[]
+    disconnect?: UserReportWhereUniqueInput | UserReportWhereUniqueInput[]
+    delete?: UserReportWhereUniqueInput | UserReportWhereUniqueInput[]
+    connect?: UserReportWhereUniqueInput | UserReportWhereUniqueInput[]
+    update?: UserReportUpdateWithWhereUniqueWithoutReporterInput | UserReportUpdateWithWhereUniqueWithoutReporterInput[]
+    updateMany?: UserReportUpdateManyWithWhereWithoutReporterInput | UserReportUpdateManyWithWhereWithoutReporterInput[]
+    deleteMany?: UserReportScalarWhereInput | UserReportScalarWhereInput[]
+  }
+
+  export type UserReportUpdateManyWithoutResolvedByNestedInput = {
+    create?: XOR<UserReportCreateWithoutResolvedByInput, UserReportUncheckedCreateWithoutResolvedByInput> | UserReportCreateWithoutResolvedByInput[] | UserReportUncheckedCreateWithoutResolvedByInput[]
+    connectOrCreate?: UserReportCreateOrConnectWithoutResolvedByInput | UserReportCreateOrConnectWithoutResolvedByInput[]
+    upsert?: UserReportUpsertWithWhereUniqueWithoutResolvedByInput | UserReportUpsertWithWhereUniqueWithoutResolvedByInput[]
+    createMany?: UserReportCreateManyResolvedByInputEnvelope
+    set?: UserReportWhereUniqueInput | UserReportWhereUniqueInput[]
+    disconnect?: UserReportWhereUniqueInput | UserReportWhereUniqueInput[]
+    delete?: UserReportWhereUniqueInput | UserReportWhereUniqueInput[]
+    connect?: UserReportWhereUniqueInput | UserReportWhereUniqueInput[]
+    update?: UserReportUpdateWithWhereUniqueWithoutResolvedByInput | UserReportUpdateWithWhereUniqueWithoutResolvedByInput[]
+    updateMany?: UserReportUpdateManyWithWhereWithoutResolvedByInput | UserReportUpdateManyWithWhereWithoutResolvedByInput[]
+    deleteMany?: UserReportScalarWhereInput | UserReportScalarWhereInput[]
+  }
+
+  export type ModerationActionUpdateManyWithoutAdminNestedInput = {
+    create?: XOR<ModerationActionCreateWithoutAdminInput, ModerationActionUncheckedCreateWithoutAdminInput> | ModerationActionCreateWithoutAdminInput[] | ModerationActionUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: ModerationActionCreateOrConnectWithoutAdminInput | ModerationActionCreateOrConnectWithoutAdminInput[]
+    upsert?: ModerationActionUpsertWithWhereUniqueWithoutAdminInput | ModerationActionUpsertWithWhereUniqueWithoutAdminInput[]
+    createMany?: ModerationActionCreateManyAdminInputEnvelope
+    set?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+    disconnect?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+    delete?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+    connect?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+    update?: ModerationActionUpdateWithWhereUniqueWithoutAdminInput | ModerationActionUpdateWithWhereUniqueWithoutAdminInput[]
+    updateMany?: ModerationActionUpdateManyWithWhereWithoutAdminInput | ModerationActionUpdateManyWithWhereWithoutAdminInput[]
+    deleteMany?: ModerationActionScalarWhereInput | ModerationActionScalarWhereInput[]
+  }
+
+  export type ModerationActionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ModerationActionCreateWithoutUserInput, ModerationActionUncheckedCreateWithoutUserInput> | ModerationActionCreateWithoutUserInput[] | ModerationActionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ModerationActionCreateOrConnectWithoutUserInput | ModerationActionCreateOrConnectWithoutUserInput[]
+    upsert?: ModerationActionUpsertWithWhereUniqueWithoutUserInput | ModerationActionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ModerationActionCreateManyUserInputEnvelope
+    set?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+    disconnect?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+    delete?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+    connect?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+    update?: ModerationActionUpdateWithWhereUniqueWithoutUserInput | ModerationActionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ModerationActionUpdateManyWithWhereWithoutUserInput | ModerationActionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ModerationActionScalarWhereInput | ModerationActionScalarWhereInput[]
+  }
+
+  export type NotificationUpdateManyWithoutUserNestedInput = {
+    create?: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput> | NotificationCreateWithoutUserInput[] | NotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
+    upsert?: NotificationUpsertWithWhereUniqueWithoutUserInput | NotificationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: NotificationCreateManyUserInputEnvelope
+    set?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    disconnect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    delete?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    update?: NotificationUpdateWithWhereUniqueWithoutUserInput | NotificationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: NotificationUpdateManyWithWhereWithoutUserInput | NotificationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+  }
+
+  export type MatchCorrectionUpdateManyWithoutAdminNestedInput = {
+    create?: XOR<MatchCorrectionCreateWithoutAdminInput, MatchCorrectionUncheckedCreateWithoutAdminInput> | MatchCorrectionCreateWithoutAdminInput[] | MatchCorrectionUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: MatchCorrectionCreateOrConnectWithoutAdminInput | MatchCorrectionCreateOrConnectWithoutAdminInput[]
+    upsert?: MatchCorrectionUpsertWithWhereUniqueWithoutAdminInput | MatchCorrectionUpsertWithWhereUniqueWithoutAdminInput[]
+    createMany?: MatchCorrectionCreateManyAdminInputEnvelope
+    set?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+    disconnect?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+    delete?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+    connect?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+    update?: MatchCorrectionUpdateWithWhereUniqueWithoutAdminInput | MatchCorrectionUpdateWithWhereUniqueWithoutAdminInput[]
+    updateMany?: MatchCorrectionUpdateManyWithWhereWithoutAdminInput | MatchCorrectionUpdateManyWithWhereWithoutAdminInput[]
+    deleteMany?: MatchCorrectionScalarWhereInput | MatchCorrectionScalarWhereInput[]
+  }
+
+  export type ReportNoteUpdateManyWithoutAdminNestedInput = {
+    create?: XOR<ReportNoteCreateWithoutAdminInput, ReportNoteUncheckedCreateWithoutAdminInput> | ReportNoteCreateWithoutAdminInput[] | ReportNoteUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: ReportNoteCreateOrConnectWithoutAdminInput | ReportNoteCreateOrConnectWithoutAdminInput[]
+    upsert?: ReportNoteUpsertWithWhereUniqueWithoutAdminInput | ReportNoteUpsertWithWhereUniqueWithoutAdminInput[]
+    createMany?: ReportNoteCreateManyAdminInputEnvelope
+    set?: ReportNoteWhereUniqueInput | ReportNoteWhereUniqueInput[]
+    disconnect?: ReportNoteWhereUniqueInput | ReportNoteWhereUniqueInput[]
+    delete?: ReportNoteWhereUniqueInput | ReportNoteWhereUniqueInput[]
+    connect?: ReportNoteWhereUniqueInput | ReportNoteWhereUniqueInput[]
+    update?: ReportNoteUpdateWithWhereUniqueWithoutAdminInput | ReportNoteUpdateWithWhereUniqueWithoutAdminInput[]
+    updateMany?: ReportNoteUpdateManyWithWhereWithoutAdminInput | ReportNoteUpdateManyWithWhereWithoutAdminInput[]
+    deleteMany?: ReportNoteScalarWhereInput | ReportNoteScalarWhereInput[]
+  }
+
   export type SessionUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -26179,6 +37639,132 @@ export namespace Prisma {
     deleteMany?: TournamentFixtureScalarWhereInput | TournamentFixtureScalarWhereInput[]
   }
 
+  export type AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput = {
+    create?: XOR<AdminAuditLogCreateWithoutAdminInput, AdminAuditLogUncheckedCreateWithoutAdminInput> | AdminAuditLogCreateWithoutAdminInput[] | AdminAuditLogUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: AdminAuditLogCreateOrConnectWithoutAdminInput | AdminAuditLogCreateOrConnectWithoutAdminInput[]
+    upsert?: AdminAuditLogUpsertWithWhereUniqueWithoutAdminInput | AdminAuditLogUpsertWithWhereUniqueWithoutAdminInput[]
+    createMany?: AdminAuditLogCreateManyAdminInputEnvelope
+    set?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    disconnect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    delete?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    connect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    update?: AdminAuditLogUpdateWithWhereUniqueWithoutAdminInput | AdminAuditLogUpdateWithWhereUniqueWithoutAdminInput[]
+    updateMany?: AdminAuditLogUpdateManyWithWhereWithoutAdminInput | AdminAuditLogUpdateManyWithWhereWithoutAdminInput[]
+    deleteMany?: AdminAuditLogScalarWhereInput | AdminAuditLogScalarWhereInput[]
+  }
+
+  export type AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput = {
+    create?: XOR<AdminAuditLogCreateWithoutTargetUserInput, AdminAuditLogUncheckedCreateWithoutTargetUserInput> | AdminAuditLogCreateWithoutTargetUserInput[] | AdminAuditLogUncheckedCreateWithoutTargetUserInput[]
+    connectOrCreate?: AdminAuditLogCreateOrConnectWithoutTargetUserInput | AdminAuditLogCreateOrConnectWithoutTargetUserInput[]
+    upsert?: AdminAuditLogUpsertWithWhereUniqueWithoutTargetUserInput | AdminAuditLogUpsertWithWhereUniqueWithoutTargetUserInput[]
+    createMany?: AdminAuditLogCreateManyTargetUserInputEnvelope
+    set?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    disconnect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    delete?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    connect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    update?: AdminAuditLogUpdateWithWhereUniqueWithoutTargetUserInput | AdminAuditLogUpdateWithWhereUniqueWithoutTargetUserInput[]
+    updateMany?: AdminAuditLogUpdateManyWithWhereWithoutTargetUserInput | AdminAuditLogUpdateManyWithWhereWithoutTargetUserInput[]
+    deleteMany?: AdminAuditLogScalarWhereInput | AdminAuditLogScalarWhereInput[]
+  }
+
+  export type UserReportUncheckedUpdateManyWithoutReporterNestedInput = {
+    create?: XOR<UserReportCreateWithoutReporterInput, UserReportUncheckedCreateWithoutReporterInput> | UserReportCreateWithoutReporterInput[] | UserReportUncheckedCreateWithoutReporterInput[]
+    connectOrCreate?: UserReportCreateOrConnectWithoutReporterInput | UserReportCreateOrConnectWithoutReporterInput[]
+    upsert?: UserReportUpsertWithWhereUniqueWithoutReporterInput | UserReportUpsertWithWhereUniqueWithoutReporterInput[]
+    createMany?: UserReportCreateManyReporterInputEnvelope
+    set?: UserReportWhereUniqueInput | UserReportWhereUniqueInput[]
+    disconnect?: UserReportWhereUniqueInput | UserReportWhereUniqueInput[]
+    delete?: UserReportWhereUniqueInput | UserReportWhereUniqueInput[]
+    connect?: UserReportWhereUniqueInput | UserReportWhereUniqueInput[]
+    update?: UserReportUpdateWithWhereUniqueWithoutReporterInput | UserReportUpdateWithWhereUniqueWithoutReporterInput[]
+    updateMany?: UserReportUpdateManyWithWhereWithoutReporterInput | UserReportUpdateManyWithWhereWithoutReporterInput[]
+    deleteMany?: UserReportScalarWhereInput | UserReportScalarWhereInput[]
+  }
+
+  export type UserReportUncheckedUpdateManyWithoutResolvedByNestedInput = {
+    create?: XOR<UserReportCreateWithoutResolvedByInput, UserReportUncheckedCreateWithoutResolvedByInput> | UserReportCreateWithoutResolvedByInput[] | UserReportUncheckedCreateWithoutResolvedByInput[]
+    connectOrCreate?: UserReportCreateOrConnectWithoutResolvedByInput | UserReportCreateOrConnectWithoutResolvedByInput[]
+    upsert?: UserReportUpsertWithWhereUniqueWithoutResolvedByInput | UserReportUpsertWithWhereUniqueWithoutResolvedByInput[]
+    createMany?: UserReportCreateManyResolvedByInputEnvelope
+    set?: UserReportWhereUniqueInput | UserReportWhereUniqueInput[]
+    disconnect?: UserReportWhereUniqueInput | UserReportWhereUniqueInput[]
+    delete?: UserReportWhereUniqueInput | UserReportWhereUniqueInput[]
+    connect?: UserReportWhereUniqueInput | UserReportWhereUniqueInput[]
+    update?: UserReportUpdateWithWhereUniqueWithoutResolvedByInput | UserReportUpdateWithWhereUniqueWithoutResolvedByInput[]
+    updateMany?: UserReportUpdateManyWithWhereWithoutResolvedByInput | UserReportUpdateManyWithWhereWithoutResolvedByInput[]
+    deleteMany?: UserReportScalarWhereInput | UserReportScalarWhereInput[]
+  }
+
+  export type ModerationActionUncheckedUpdateManyWithoutAdminNestedInput = {
+    create?: XOR<ModerationActionCreateWithoutAdminInput, ModerationActionUncheckedCreateWithoutAdminInput> | ModerationActionCreateWithoutAdminInput[] | ModerationActionUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: ModerationActionCreateOrConnectWithoutAdminInput | ModerationActionCreateOrConnectWithoutAdminInput[]
+    upsert?: ModerationActionUpsertWithWhereUniqueWithoutAdminInput | ModerationActionUpsertWithWhereUniqueWithoutAdminInput[]
+    createMany?: ModerationActionCreateManyAdminInputEnvelope
+    set?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+    disconnect?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+    delete?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+    connect?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+    update?: ModerationActionUpdateWithWhereUniqueWithoutAdminInput | ModerationActionUpdateWithWhereUniqueWithoutAdminInput[]
+    updateMany?: ModerationActionUpdateManyWithWhereWithoutAdminInput | ModerationActionUpdateManyWithWhereWithoutAdminInput[]
+    deleteMany?: ModerationActionScalarWhereInput | ModerationActionScalarWhereInput[]
+  }
+
+  export type ModerationActionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ModerationActionCreateWithoutUserInput, ModerationActionUncheckedCreateWithoutUserInput> | ModerationActionCreateWithoutUserInput[] | ModerationActionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ModerationActionCreateOrConnectWithoutUserInput | ModerationActionCreateOrConnectWithoutUserInput[]
+    upsert?: ModerationActionUpsertWithWhereUniqueWithoutUserInput | ModerationActionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ModerationActionCreateManyUserInputEnvelope
+    set?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+    disconnect?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+    delete?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+    connect?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+    update?: ModerationActionUpdateWithWhereUniqueWithoutUserInput | ModerationActionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ModerationActionUpdateManyWithWhereWithoutUserInput | ModerationActionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ModerationActionScalarWhereInput | ModerationActionScalarWhereInput[]
+  }
+
+  export type NotificationUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput> | NotificationCreateWithoutUserInput[] | NotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
+    upsert?: NotificationUpsertWithWhereUniqueWithoutUserInput | NotificationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: NotificationCreateManyUserInputEnvelope
+    set?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    disconnect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    delete?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    update?: NotificationUpdateWithWhereUniqueWithoutUserInput | NotificationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: NotificationUpdateManyWithWhereWithoutUserInput | NotificationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+  }
+
+  export type MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput = {
+    create?: XOR<MatchCorrectionCreateWithoutAdminInput, MatchCorrectionUncheckedCreateWithoutAdminInput> | MatchCorrectionCreateWithoutAdminInput[] | MatchCorrectionUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: MatchCorrectionCreateOrConnectWithoutAdminInput | MatchCorrectionCreateOrConnectWithoutAdminInput[]
+    upsert?: MatchCorrectionUpsertWithWhereUniqueWithoutAdminInput | MatchCorrectionUpsertWithWhereUniqueWithoutAdminInput[]
+    createMany?: MatchCorrectionCreateManyAdminInputEnvelope
+    set?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+    disconnect?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+    delete?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+    connect?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+    update?: MatchCorrectionUpdateWithWhereUniqueWithoutAdminInput | MatchCorrectionUpdateWithWhereUniqueWithoutAdminInput[]
+    updateMany?: MatchCorrectionUpdateManyWithWhereWithoutAdminInput | MatchCorrectionUpdateManyWithWhereWithoutAdminInput[]
+    deleteMany?: MatchCorrectionScalarWhereInput | MatchCorrectionScalarWhereInput[]
+  }
+
+  export type ReportNoteUncheckedUpdateManyWithoutAdminNestedInput = {
+    create?: XOR<ReportNoteCreateWithoutAdminInput, ReportNoteUncheckedCreateWithoutAdminInput> | ReportNoteCreateWithoutAdminInput[] | ReportNoteUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: ReportNoteCreateOrConnectWithoutAdminInput | ReportNoteCreateOrConnectWithoutAdminInput[]
+    upsert?: ReportNoteUpsertWithWhereUniqueWithoutAdminInput | ReportNoteUpsertWithWhereUniqueWithoutAdminInput[]
+    createMany?: ReportNoteCreateManyAdminInputEnvelope
+    set?: ReportNoteWhereUniqueInput | ReportNoteWhereUniqueInput[]
+    disconnect?: ReportNoteWhereUniqueInput | ReportNoteWhereUniqueInput[]
+    delete?: ReportNoteWhereUniqueInput | ReportNoteWhereUniqueInput[]
+    connect?: ReportNoteWhereUniqueInput | ReportNoteWhereUniqueInput[]
+    update?: ReportNoteUpdateWithWhereUniqueWithoutAdminInput | ReportNoteUpdateWithWhereUniqueWithoutAdminInput[]
+    updateMany?: ReportNoteUpdateManyWithWhereWithoutAdminInput | ReportNoteUpdateManyWithWhereWithoutAdminInput[]
+    deleteMany?: ReportNoteScalarWhereInput | ReportNoteScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutSessionsInput = {
     create?: XOR<UserCreateWithoutSessionsInput, UserUncheckedCreateWithoutSessionsInput>
     connectOrCreate?: UserCreateOrConnectWithoutSessionsInput
@@ -26197,10 +37783,6 @@ export namespace Prisma {
     create?: XOR<UserCreateWithoutAccountsInput, UserUncheckedCreateWithoutAccountsInput>
     connectOrCreate?: UserCreateOrConnectWithoutAccountsInput
     connect?: UserWhereUniqueInput
-  }
-
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
   }
 
   export type UserUpdateOneRequiredWithoutAccountsNestedInput = {
@@ -26310,6 +37892,13 @@ export namespace Prisma {
     connect?: TournamentFixtureWhereUniqueInput
   }
 
+  export type MatchCorrectionCreateNestedManyWithoutMatchInput = {
+    create?: XOR<MatchCorrectionCreateWithoutMatchInput, MatchCorrectionUncheckedCreateWithoutMatchInput> | MatchCorrectionCreateWithoutMatchInput[] | MatchCorrectionUncheckedCreateWithoutMatchInput[]
+    connectOrCreate?: MatchCorrectionCreateOrConnectWithoutMatchInput | MatchCorrectionCreateOrConnectWithoutMatchInput[]
+    createMany?: MatchCorrectionCreateManyMatchInputEnvelope
+    connect?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+  }
+
   export type MatchGameUncheckedCreateNestedManyWithoutMatchInput = {
     create?: XOR<MatchGameCreateWithoutMatchInput, MatchGameUncheckedCreateWithoutMatchInput> | MatchGameCreateWithoutMatchInput[] | MatchGameUncheckedCreateWithoutMatchInput[]
     connectOrCreate?: MatchGameCreateOrConnectWithoutMatchInput | MatchGameCreateOrConnectWithoutMatchInput[]
@@ -26337,6 +37926,13 @@ export namespace Prisma {
     connect?: TournamentFixtureWhereUniqueInput
   }
 
+  export type MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput = {
+    create?: XOR<MatchCorrectionCreateWithoutMatchInput, MatchCorrectionUncheckedCreateWithoutMatchInput> | MatchCorrectionCreateWithoutMatchInput[] | MatchCorrectionUncheckedCreateWithoutMatchInput[]
+    connectOrCreate?: MatchCorrectionCreateOrConnectWithoutMatchInput | MatchCorrectionCreateOrConnectWithoutMatchInput[]
+    createMany?: MatchCorrectionCreateManyMatchInputEnvelope
+    connect?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+  }
+
   export type EnumMatchTypeFieldUpdateOperationsInput = {
     set?: $Enums.MatchType
   }
@@ -26351,6 +37947,10 @@ export namespace Prisma {
 
   export type EnumMatchStatusFieldUpdateOperationsInput = {
     set?: $Enums.MatchStatus
+  }
+
+  export type EnumMatchReviewStateFieldUpdateOperationsInput = {
+    set?: $Enums.MatchReviewState
   }
 
   export type NullableIntFieldUpdateOperationsInput = {
@@ -26457,6 +38057,20 @@ export namespace Prisma {
     update?: XOR<XOR<TournamentFixtureUpdateToOneWithWhereWithoutMatchInput, TournamentFixtureUpdateWithoutMatchInput>, TournamentFixtureUncheckedUpdateWithoutMatchInput>
   }
 
+  export type MatchCorrectionUpdateManyWithoutMatchNestedInput = {
+    create?: XOR<MatchCorrectionCreateWithoutMatchInput, MatchCorrectionUncheckedCreateWithoutMatchInput> | MatchCorrectionCreateWithoutMatchInput[] | MatchCorrectionUncheckedCreateWithoutMatchInput[]
+    connectOrCreate?: MatchCorrectionCreateOrConnectWithoutMatchInput | MatchCorrectionCreateOrConnectWithoutMatchInput[]
+    upsert?: MatchCorrectionUpsertWithWhereUniqueWithoutMatchInput | MatchCorrectionUpsertWithWhereUniqueWithoutMatchInput[]
+    createMany?: MatchCorrectionCreateManyMatchInputEnvelope
+    set?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+    disconnect?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+    delete?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+    connect?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+    update?: MatchCorrectionUpdateWithWhereUniqueWithoutMatchInput | MatchCorrectionUpdateWithWhereUniqueWithoutMatchInput[]
+    updateMany?: MatchCorrectionUpdateManyWithWhereWithoutMatchInput | MatchCorrectionUpdateManyWithWhereWithoutMatchInput[]
+    deleteMany?: MatchCorrectionScalarWhereInput | MatchCorrectionScalarWhereInput[]
+  }
+
   export type MatchGameUncheckedUpdateManyWithoutMatchNestedInput = {
     create?: XOR<MatchGameCreateWithoutMatchInput, MatchGameUncheckedCreateWithoutMatchInput> | MatchGameCreateWithoutMatchInput[] | MatchGameUncheckedCreateWithoutMatchInput[]
     connectOrCreate?: MatchGameCreateOrConnectWithoutMatchInput | MatchGameCreateOrConnectWithoutMatchInput[]
@@ -26507,6 +38121,48 @@ export namespace Prisma {
     delete?: TournamentFixtureWhereInput | boolean
     connect?: TournamentFixtureWhereUniqueInput
     update?: XOR<XOR<TournamentFixtureUpdateToOneWithWhereWithoutMatchInput, TournamentFixtureUpdateWithoutMatchInput>, TournamentFixtureUncheckedUpdateWithoutMatchInput>
+  }
+
+  export type MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput = {
+    create?: XOR<MatchCorrectionCreateWithoutMatchInput, MatchCorrectionUncheckedCreateWithoutMatchInput> | MatchCorrectionCreateWithoutMatchInput[] | MatchCorrectionUncheckedCreateWithoutMatchInput[]
+    connectOrCreate?: MatchCorrectionCreateOrConnectWithoutMatchInput | MatchCorrectionCreateOrConnectWithoutMatchInput[]
+    upsert?: MatchCorrectionUpsertWithWhereUniqueWithoutMatchInput | MatchCorrectionUpsertWithWhereUniqueWithoutMatchInput[]
+    createMany?: MatchCorrectionCreateManyMatchInputEnvelope
+    set?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+    disconnect?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+    delete?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+    connect?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+    update?: MatchCorrectionUpdateWithWhereUniqueWithoutMatchInput | MatchCorrectionUpdateWithWhereUniqueWithoutMatchInput[]
+    updateMany?: MatchCorrectionUpdateManyWithWhereWithoutMatchInput | MatchCorrectionUpdateManyWithWhereWithoutMatchInput[]
+    deleteMany?: MatchCorrectionScalarWhereInput | MatchCorrectionScalarWhereInput[]
+  }
+
+  export type MatchCreateNestedOneWithoutCorrectionsInput = {
+    create?: XOR<MatchCreateWithoutCorrectionsInput, MatchUncheckedCreateWithoutCorrectionsInput>
+    connectOrCreate?: MatchCreateOrConnectWithoutCorrectionsInput
+    connect?: MatchWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutMatchCorrectionsInput = {
+    create?: XOR<UserCreateWithoutMatchCorrectionsInput, UserUncheckedCreateWithoutMatchCorrectionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMatchCorrectionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type MatchUpdateOneRequiredWithoutCorrectionsNestedInput = {
+    create?: XOR<MatchCreateWithoutCorrectionsInput, MatchUncheckedCreateWithoutCorrectionsInput>
+    connectOrCreate?: MatchCreateOrConnectWithoutCorrectionsInput
+    upsert?: MatchUpsertWithoutCorrectionsInput
+    connect?: MatchWhereUniqueInput
+    update?: XOR<XOR<MatchUpdateToOneWithWhereWithoutCorrectionsInput, MatchUpdateWithoutCorrectionsInput>, MatchUncheckedUpdateWithoutCorrectionsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutMatchCorrectionsNestedInput = {
+    create?: XOR<UserCreateWithoutMatchCorrectionsInput, UserUncheckedCreateWithoutMatchCorrectionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMatchCorrectionsInput
+    upsert?: UserUpsertWithoutMatchCorrectionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutMatchCorrectionsInput, UserUpdateWithoutMatchCorrectionsInput>, UserUncheckedUpdateWithoutMatchCorrectionsInput>
   }
 
   export type MatchCreateNestedOneWithoutGamesInput = {
@@ -27109,6 +38765,260 @@ export namespace Prisma {
     update?: XOR<XOR<MatchUpdateToOneWithWhereWithoutTournamentFixtureInput, MatchUpdateWithoutTournamentFixtureInput>, MatchUncheckedUpdateWithoutTournamentFixtureInput>
   }
 
+  export type UserCreateNestedOneWithoutAuditLogsInput = {
+    create?: XOR<UserCreateWithoutAuditLogsInput, UserUncheckedCreateWithoutAuditLogsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAuditLogsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutAuditLogsAsTargetInput = {
+    create?: XOR<UserCreateWithoutAuditLogsAsTargetInput, UserUncheckedCreateWithoutAuditLogsAsTargetInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAuditLogsAsTargetInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumAdminAuditActionFieldUpdateOperationsInput = {
+    set?: $Enums.AdminAuditAction
+  }
+
+  export type UserUpdateOneRequiredWithoutAuditLogsNestedInput = {
+    create?: XOR<UserCreateWithoutAuditLogsInput, UserUncheckedCreateWithoutAuditLogsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAuditLogsInput
+    upsert?: UserUpsertWithoutAuditLogsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAuditLogsInput, UserUpdateWithoutAuditLogsInput>, UserUncheckedUpdateWithoutAuditLogsInput>
+  }
+
+  export type UserUpdateOneWithoutAuditLogsAsTargetNestedInput = {
+    create?: XOR<UserCreateWithoutAuditLogsAsTargetInput, UserUncheckedCreateWithoutAuditLogsAsTargetInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAuditLogsAsTargetInput
+    upsert?: UserUpsertWithoutAuditLogsAsTargetInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAuditLogsAsTargetInput, UserUpdateWithoutAuditLogsAsTargetInput>, UserUncheckedUpdateWithoutAuditLogsAsTargetInput>
+  }
+
+  export type UserCreateNestedOneWithoutReportsInput = {
+    create?: XOR<UserCreateWithoutReportsInput, UserUncheckedCreateWithoutReportsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutReportsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutReportsResolvedInput = {
+    create?: XOR<UserCreateWithoutReportsResolvedInput, UserUncheckedCreateWithoutReportsResolvedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutReportsResolvedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ReportNoteCreateNestedManyWithoutReportInput = {
+    create?: XOR<ReportNoteCreateWithoutReportInput, ReportNoteUncheckedCreateWithoutReportInput> | ReportNoteCreateWithoutReportInput[] | ReportNoteUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: ReportNoteCreateOrConnectWithoutReportInput | ReportNoteCreateOrConnectWithoutReportInput[]
+    createMany?: ReportNoteCreateManyReportInputEnvelope
+    connect?: ReportNoteWhereUniqueInput | ReportNoteWhereUniqueInput[]
+  }
+
+  export type ReportStatusChangeCreateNestedManyWithoutReportInput = {
+    create?: XOR<ReportStatusChangeCreateWithoutReportInput, ReportStatusChangeUncheckedCreateWithoutReportInput> | ReportStatusChangeCreateWithoutReportInput[] | ReportStatusChangeUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: ReportStatusChangeCreateOrConnectWithoutReportInput | ReportStatusChangeCreateOrConnectWithoutReportInput[]
+    createMany?: ReportStatusChangeCreateManyReportInputEnvelope
+    connect?: ReportStatusChangeWhereUniqueInput | ReportStatusChangeWhereUniqueInput[]
+  }
+
+  export type ReportNoteUncheckedCreateNestedManyWithoutReportInput = {
+    create?: XOR<ReportNoteCreateWithoutReportInput, ReportNoteUncheckedCreateWithoutReportInput> | ReportNoteCreateWithoutReportInput[] | ReportNoteUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: ReportNoteCreateOrConnectWithoutReportInput | ReportNoteCreateOrConnectWithoutReportInput[]
+    createMany?: ReportNoteCreateManyReportInputEnvelope
+    connect?: ReportNoteWhereUniqueInput | ReportNoteWhereUniqueInput[]
+  }
+
+  export type ReportStatusChangeUncheckedCreateNestedManyWithoutReportInput = {
+    create?: XOR<ReportStatusChangeCreateWithoutReportInput, ReportStatusChangeUncheckedCreateWithoutReportInput> | ReportStatusChangeCreateWithoutReportInput[] | ReportStatusChangeUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: ReportStatusChangeCreateOrConnectWithoutReportInput | ReportStatusChangeCreateOrConnectWithoutReportInput[]
+    createMany?: ReportStatusChangeCreateManyReportInputEnvelope
+    connect?: ReportStatusChangeWhereUniqueInput | ReportStatusChangeWhereUniqueInput[]
+  }
+
+  export type EnumReportCategoryFieldUpdateOperationsInput = {
+    set?: $Enums.ReportCategory
+  }
+
+  export type EnumReportTargetTypeFieldUpdateOperationsInput = {
+    set?: $Enums.ReportTargetType
+  }
+
+  export type EnumReportStatusFieldUpdateOperationsInput = {
+    set?: $Enums.ReportStatus
+  }
+
+  export type UserUpdateOneRequiredWithoutReportsNestedInput = {
+    create?: XOR<UserCreateWithoutReportsInput, UserUncheckedCreateWithoutReportsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutReportsInput
+    upsert?: UserUpsertWithoutReportsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutReportsInput, UserUpdateWithoutReportsInput>, UserUncheckedUpdateWithoutReportsInput>
+  }
+
+  export type UserUpdateOneWithoutReportsResolvedNestedInput = {
+    create?: XOR<UserCreateWithoutReportsResolvedInput, UserUncheckedCreateWithoutReportsResolvedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutReportsResolvedInput
+    upsert?: UserUpsertWithoutReportsResolvedInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutReportsResolvedInput, UserUpdateWithoutReportsResolvedInput>, UserUncheckedUpdateWithoutReportsResolvedInput>
+  }
+
+  export type ReportNoteUpdateManyWithoutReportNestedInput = {
+    create?: XOR<ReportNoteCreateWithoutReportInput, ReportNoteUncheckedCreateWithoutReportInput> | ReportNoteCreateWithoutReportInput[] | ReportNoteUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: ReportNoteCreateOrConnectWithoutReportInput | ReportNoteCreateOrConnectWithoutReportInput[]
+    upsert?: ReportNoteUpsertWithWhereUniqueWithoutReportInput | ReportNoteUpsertWithWhereUniqueWithoutReportInput[]
+    createMany?: ReportNoteCreateManyReportInputEnvelope
+    set?: ReportNoteWhereUniqueInput | ReportNoteWhereUniqueInput[]
+    disconnect?: ReportNoteWhereUniqueInput | ReportNoteWhereUniqueInput[]
+    delete?: ReportNoteWhereUniqueInput | ReportNoteWhereUniqueInput[]
+    connect?: ReportNoteWhereUniqueInput | ReportNoteWhereUniqueInput[]
+    update?: ReportNoteUpdateWithWhereUniqueWithoutReportInput | ReportNoteUpdateWithWhereUniqueWithoutReportInput[]
+    updateMany?: ReportNoteUpdateManyWithWhereWithoutReportInput | ReportNoteUpdateManyWithWhereWithoutReportInput[]
+    deleteMany?: ReportNoteScalarWhereInput | ReportNoteScalarWhereInput[]
+  }
+
+  export type ReportStatusChangeUpdateManyWithoutReportNestedInput = {
+    create?: XOR<ReportStatusChangeCreateWithoutReportInput, ReportStatusChangeUncheckedCreateWithoutReportInput> | ReportStatusChangeCreateWithoutReportInput[] | ReportStatusChangeUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: ReportStatusChangeCreateOrConnectWithoutReportInput | ReportStatusChangeCreateOrConnectWithoutReportInput[]
+    upsert?: ReportStatusChangeUpsertWithWhereUniqueWithoutReportInput | ReportStatusChangeUpsertWithWhereUniqueWithoutReportInput[]
+    createMany?: ReportStatusChangeCreateManyReportInputEnvelope
+    set?: ReportStatusChangeWhereUniqueInput | ReportStatusChangeWhereUniqueInput[]
+    disconnect?: ReportStatusChangeWhereUniqueInput | ReportStatusChangeWhereUniqueInput[]
+    delete?: ReportStatusChangeWhereUniqueInput | ReportStatusChangeWhereUniqueInput[]
+    connect?: ReportStatusChangeWhereUniqueInput | ReportStatusChangeWhereUniqueInput[]
+    update?: ReportStatusChangeUpdateWithWhereUniqueWithoutReportInput | ReportStatusChangeUpdateWithWhereUniqueWithoutReportInput[]
+    updateMany?: ReportStatusChangeUpdateManyWithWhereWithoutReportInput | ReportStatusChangeUpdateManyWithWhereWithoutReportInput[]
+    deleteMany?: ReportStatusChangeScalarWhereInput | ReportStatusChangeScalarWhereInput[]
+  }
+
+  export type ReportNoteUncheckedUpdateManyWithoutReportNestedInput = {
+    create?: XOR<ReportNoteCreateWithoutReportInput, ReportNoteUncheckedCreateWithoutReportInput> | ReportNoteCreateWithoutReportInput[] | ReportNoteUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: ReportNoteCreateOrConnectWithoutReportInput | ReportNoteCreateOrConnectWithoutReportInput[]
+    upsert?: ReportNoteUpsertWithWhereUniqueWithoutReportInput | ReportNoteUpsertWithWhereUniqueWithoutReportInput[]
+    createMany?: ReportNoteCreateManyReportInputEnvelope
+    set?: ReportNoteWhereUniqueInput | ReportNoteWhereUniqueInput[]
+    disconnect?: ReportNoteWhereUniqueInput | ReportNoteWhereUniqueInput[]
+    delete?: ReportNoteWhereUniqueInput | ReportNoteWhereUniqueInput[]
+    connect?: ReportNoteWhereUniqueInput | ReportNoteWhereUniqueInput[]
+    update?: ReportNoteUpdateWithWhereUniqueWithoutReportInput | ReportNoteUpdateWithWhereUniqueWithoutReportInput[]
+    updateMany?: ReportNoteUpdateManyWithWhereWithoutReportInput | ReportNoteUpdateManyWithWhereWithoutReportInput[]
+    deleteMany?: ReportNoteScalarWhereInput | ReportNoteScalarWhereInput[]
+  }
+
+  export type ReportStatusChangeUncheckedUpdateManyWithoutReportNestedInput = {
+    create?: XOR<ReportStatusChangeCreateWithoutReportInput, ReportStatusChangeUncheckedCreateWithoutReportInput> | ReportStatusChangeCreateWithoutReportInput[] | ReportStatusChangeUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: ReportStatusChangeCreateOrConnectWithoutReportInput | ReportStatusChangeCreateOrConnectWithoutReportInput[]
+    upsert?: ReportStatusChangeUpsertWithWhereUniqueWithoutReportInput | ReportStatusChangeUpsertWithWhereUniqueWithoutReportInput[]
+    createMany?: ReportStatusChangeCreateManyReportInputEnvelope
+    set?: ReportStatusChangeWhereUniqueInput | ReportStatusChangeWhereUniqueInput[]
+    disconnect?: ReportStatusChangeWhereUniqueInput | ReportStatusChangeWhereUniqueInput[]
+    delete?: ReportStatusChangeWhereUniqueInput | ReportStatusChangeWhereUniqueInput[]
+    connect?: ReportStatusChangeWhereUniqueInput | ReportStatusChangeWhereUniqueInput[]
+    update?: ReportStatusChangeUpdateWithWhereUniqueWithoutReportInput | ReportStatusChangeUpdateWithWhereUniqueWithoutReportInput[]
+    updateMany?: ReportStatusChangeUpdateManyWithWhereWithoutReportInput | ReportStatusChangeUpdateManyWithWhereWithoutReportInput[]
+    deleteMany?: ReportStatusChangeScalarWhereInput | ReportStatusChangeScalarWhereInput[]
+  }
+
+  export type UserReportCreateNestedOneWithoutNotesInput = {
+    create?: XOR<UserReportCreateWithoutNotesInput, UserReportUncheckedCreateWithoutNotesInput>
+    connectOrCreate?: UserReportCreateOrConnectWithoutNotesInput
+    connect?: UserReportWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutReportNotesInput = {
+    create?: XOR<UserCreateWithoutReportNotesInput, UserUncheckedCreateWithoutReportNotesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutReportNotesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserReportUpdateOneRequiredWithoutNotesNestedInput = {
+    create?: XOR<UserReportCreateWithoutNotesInput, UserReportUncheckedCreateWithoutNotesInput>
+    connectOrCreate?: UserReportCreateOrConnectWithoutNotesInput
+    upsert?: UserReportUpsertWithoutNotesInput
+    connect?: UserReportWhereUniqueInput
+    update?: XOR<XOR<UserReportUpdateToOneWithWhereWithoutNotesInput, UserReportUpdateWithoutNotesInput>, UserReportUncheckedUpdateWithoutNotesInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutReportNotesNestedInput = {
+    create?: XOR<UserCreateWithoutReportNotesInput, UserUncheckedCreateWithoutReportNotesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutReportNotesInput
+    upsert?: UserUpsertWithoutReportNotesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutReportNotesInput, UserUpdateWithoutReportNotesInput>, UserUncheckedUpdateWithoutReportNotesInput>
+  }
+
+  export type UserReportCreateNestedOneWithoutStatusHistoryInput = {
+    create?: XOR<UserReportCreateWithoutStatusHistoryInput, UserReportUncheckedCreateWithoutStatusHistoryInput>
+    connectOrCreate?: UserReportCreateOrConnectWithoutStatusHistoryInput
+    connect?: UserReportWhereUniqueInput
+  }
+
+  export type UserReportUpdateOneRequiredWithoutStatusHistoryNestedInput = {
+    create?: XOR<UserReportCreateWithoutStatusHistoryInput, UserReportUncheckedCreateWithoutStatusHistoryInput>
+    connectOrCreate?: UserReportCreateOrConnectWithoutStatusHistoryInput
+    upsert?: UserReportUpsertWithoutStatusHistoryInput
+    connect?: UserReportWhereUniqueInput
+    update?: XOR<XOR<UserReportUpdateToOneWithWhereWithoutStatusHistoryInput, UserReportUpdateWithoutStatusHistoryInput>, UserReportUncheckedUpdateWithoutStatusHistoryInput>
+  }
+
+  export type UserCreateNestedOneWithoutModerationActionsInput = {
+    create?: XOR<UserCreateWithoutModerationActionsInput, UserUncheckedCreateWithoutModerationActionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutModerationActionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutModerationActionsReceivedInput = {
+    create?: XOR<UserCreateWithoutModerationActionsReceivedInput, UserUncheckedCreateWithoutModerationActionsReceivedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutModerationActionsReceivedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumModerationActionTypeFieldUpdateOperationsInput = {
+    set?: $Enums.ModerationActionType
+  }
+
+  export type UserUpdateOneRequiredWithoutModerationActionsNestedInput = {
+    create?: XOR<UserCreateWithoutModerationActionsInput, UserUncheckedCreateWithoutModerationActionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutModerationActionsInput
+    upsert?: UserUpsertWithoutModerationActionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutModerationActionsInput, UserUpdateWithoutModerationActionsInput>, UserUncheckedUpdateWithoutModerationActionsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutModerationActionsReceivedNestedInput = {
+    create?: XOR<UserCreateWithoutModerationActionsReceivedInput, UserUncheckedCreateWithoutModerationActionsReceivedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutModerationActionsReceivedInput
+    upsert?: UserUpsertWithoutModerationActionsReceivedInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutModerationActionsReceivedInput, UserUpdateWithoutModerationActionsReceivedInput>, UserUncheckedUpdateWithoutModerationActionsReceivedInput>
+  }
+
+  export type UserCreateNestedOneWithoutNotificationsInput = {
+    create?: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutNotificationsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumNotificationTypeFieldUpdateOperationsInput = {
+    set?: $Enums.NotificationType
+  }
+
+  export type UserUpdateOneWithoutNotificationsNestedInput = {
+    create?: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutNotificationsInput
+    upsert?: UserUpsertWithoutNotificationsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutNotificationsInput, UserUpdateWithoutNotificationsInput>, UserUncheckedUpdateWithoutNotificationsInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -27230,6 +39140,24 @@ export namespace Prisma {
     not?: NestedEnumPlayerRoleFilter<$PrismaModel> | $Enums.PlayerRole
   }
 
+  export type NestedEnumUserAccountStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserAccountStatus | EnumUserAccountStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.UserAccountStatus[] | ListEnumUserAccountStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.UserAccountStatus[] | ListEnumUserAccountStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumUserAccountStatusFilter<$PrismaModel> | $Enums.UserAccountStatus
+  }
+
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel>
     not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
@@ -27248,15 +39176,14 @@ export namespace Prisma {
     _max?: NestedEnumPlayerRoleFilter<$PrismaModel>
   }
 
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  export type NestedEnumUserAccountStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserAccountStatus | EnumUserAccountStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.UserAccountStatus[] | ListEnumUserAccountStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.UserAccountStatus[] | ListEnumUserAccountStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumUserAccountStatusWithAggregatesFilter<$PrismaModel> | $Enums.UserAccountStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumUserAccountStatusFilter<$PrismaModel>
+    _max?: NestedEnumUserAccountStatusFilter<$PrismaModel>
   }
 
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -27338,6 +39265,13 @@ export namespace Prisma {
     not?: NestedEnumMatchStatusFilter<$PrismaModel> | $Enums.MatchStatus
   }
 
+  export type NestedEnumMatchReviewStateFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatchReviewState | EnumMatchReviewStateFieldRefInput<$PrismaModel>
+    in?: $Enums.MatchReviewState[] | ListEnumMatchReviewStateFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatchReviewState[] | ListEnumMatchReviewStateFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatchReviewStateFilter<$PrismaModel> | $Enums.MatchReviewState
+  }
+
   export type NestedEnumMatchTypeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.MatchType | EnumMatchTypeFieldRefInput<$PrismaModel>
     in?: $Enums.MatchType[] | ListEnumMatchTypeFieldRefInput<$PrismaModel>
@@ -27383,6 +39317,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumMatchStatusFilter<$PrismaModel>
     _max?: NestedEnumMatchStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumMatchReviewStateWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatchReviewState | EnumMatchReviewStateFieldRefInput<$PrismaModel>
+    in?: $Enums.MatchReviewState[] | ListEnumMatchReviewStateFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatchReviewState[] | ListEnumMatchReviewStateFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatchReviewStateWithAggregatesFilter<$PrismaModel> | $Enums.MatchReviewState
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMatchReviewStateFilter<$PrismaModel>
+    _max?: NestedEnumMatchReviewStateFilter<$PrismaModel>
   }
 
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -27548,6 +39492,131 @@ export namespace Prisma {
     _max?: NestedEnumTournamentFixtureStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumAdminAuditActionFilter<$PrismaModel = never> = {
+    equals?: $Enums.AdminAuditAction | EnumAdminAuditActionFieldRefInput<$PrismaModel>
+    in?: $Enums.AdminAuditAction[] | ListEnumAdminAuditActionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AdminAuditAction[] | ListEnumAdminAuditActionFieldRefInput<$PrismaModel>
+    not?: NestedEnumAdminAuditActionFilter<$PrismaModel> | $Enums.AdminAuditAction
+  }
+
+  export type NestedEnumAdminAuditActionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AdminAuditAction | EnumAdminAuditActionFieldRefInput<$PrismaModel>
+    in?: $Enums.AdminAuditAction[] | ListEnumAdminAuditActionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AdminAuditAction[] | ListEnumAdminAuditActionFieldRefInput<$PrismaModel>
+    not?: NestedEnumAdminAuditActionWithAggregatesFilter<$PrismaModel> | $Enums.AdminAuditAction
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAdminAuditActionFilter<$PrismaModel>
+    _max?: NestedEnumAdminAuditActionFilter<$PrismaModel>
+  }
+  export type NestedJsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedEnumReportCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportCategory | EnumReportCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportCategory[] | ListEnumReportCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportCategory[] | ListEnumReportCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportCategoryFilter<$PrismaModel> | $Enums.ReportCategory
+  }
+
+  export type NestedEnumReportTargetTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportTargetType | EnumReportTargetTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportTargetType[] | ListEnumReportTargetTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportTargetType[] | ListEnumReportTargetTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportTargetTypeFilter<$PrismaModel> | $Enums.ReportTargetType
+  }
+
+  export type NestedEnumReportStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportStatusFilter<$PrismaModel> | $Enums.ReportStatus
+  }
+
+  export type NestedEnumReportCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportCategory | EnumReportCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportCategory[] | ListEnumReportCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportCategory[] | ListEnumReportCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportCategoryWithAggregatesFilter<$PrismaModel> | $Enums.ReportCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReportCategoryFilter<$PrismaModel>
+    _max?: NestedEnumReportCategoryFilter<$PrismaModel>
+  }
+
+  export type NestedEnumReportTargetTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportTargetType | EnumReportTargetTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportTargetType[] | ListEnumReportTargetTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportTargetType[] | ListEnumReportTargetTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportTargetTypeWithAggregatesFilter<$PrismaModel> | $Enums.ReportTargetType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReportTargetTypeFilter<$PrismaModel>
+    _max?: NestedEnumReportTargetTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumReportStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReportStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReportStatusFilter<$PrismaModel>
+    _max?: NestedEnumReportStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumModerationActionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.ModerationActionType | EnumModerationActionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ModerationActionType[] | ListEnumModerationActionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ModerationActionType[] | ListEnumModerationActionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumModerationActionTypeFilter<$PrismaModel> | $Enums.ModerationActionType
+  }
+
+  export type NestedEnumModerationActionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ModerationActionType | EnumModerationActionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ModerationActionType[] | ListEnumModerationActionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ModerationActionType[] | ListEnumModerationActionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumModerationActionTypeWithAggregatesFilter<$PrismaModel> | $Enums.ModerationActionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumModerationActionTypeFilter<$PrismaModel>
+    _max?: NestedEnumModerationActionTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumNotificationTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.NotificationType | EnumNotificationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumNotificationTypeFilter<$PrismaModel> | $Enums.NotificationType
+  }
+
+  export type NestedEnumNotificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.NotificationType | EnumNotificationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumNotificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.NotificationType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumNotificationTypeFilter<$PrismaModel>
+    _max?: NestedEnumNotificationTypeFilter<$PrismaModel>
+  }
+
   export type SessionCreateWithoutUserInput = {
     id?: string
     expiresAt: Date | string
@@ -27696,6 +39765,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -27715,6 +39786,7 @@ export namespace Prisma {
     pointHistory?: MatchPointCreateNestedManyWithoutMatchInput
     commands?: MatchCommandCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutCreatedByInput = {
@@ -27728,6 +39800,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -27745,6 +39819,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUncheckedCreateNestedManyWithoutMatchInput
     commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutCreatedByInput = {
@@ -27766,6 +39841,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -27785,6 +39862,7 @@ export namespace Prisma {
     pointHistory?: MatchPointCreateNestedManyWithoutMatchInput
     commands?: MatchCommandCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutPlayer1Input = {
@@ -27798,6 +39876,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -27815,6 +39895,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUncheckedCreateNestedManyWithoutMatchInput
     commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutPlayer1Input = {
@@ -27836,6 +39917,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -27855,6 +39938,7 @@ export namespace Prisma {
     pointHistory?: MatchPointCreateNestedManyWithoutMatchInput
     commands?: MatchCommandCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutPlayer2Input = {
@@ -27868,6 +39952,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -27885,6 +39971,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUncheckedCreateNestedManyWithoutMatchInput
     commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutPlayer2Input = {
@@ -27906,6 +39993,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -27925,6 +40014,7 @@ export namespace Prisma {
     pointHistory?: MatchPointCreateNestedManyWithoutMatchInput
     commands?: MatchCommandCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutWinnerInput = {
@@ -27939,6 +40029,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -27955,6 +40047,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUncheckedCreateNestedManyWithoutMatchInput
     commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutWinnerInput = {
@@ -27976,6 +40069,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -27995,6 +40090,7 @@ export namespace Prisma {
     pointHistory?: MatchPointCreateNestedManyWithoutMatchInput
     commands?: MatchCommandCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutLoserInput = {
@@ -28009,6 +40105,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -28025,6 +40123,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUncheckedCreateNestedManyWithoutMatchInput
     commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutLoserInput = {
@@ -28322,6 +40421,8 @@ export namespace Prisma {
     registrationDeadline: Date | string
     format: $Enums.TournamentFormat
     status?: $Enums.TournamentStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     maxParticipants: number
     minParticipants?: number
     bestOf?: number
@@ -28350,6 +40451,8 @@ export namespace Prisma {
     registrationDeadline: Date | string
     format: $Enums.TournamentFormat
     status?: $Enums.TournamentStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     maxParticipants: number
     minParticipants?: number
     bestOf?: number
@@ -28388,6 +40491,8 @@ export namespace Prisma {
     registrationDeadline: Date | string
     format: $Enums.TournamentFormat
     status?: $Enums.TournamentStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     maxParticipants: number
     minParticipants?: number
     bestOf?: number
@@ -28417,6 +40522,8 @@ export namespace Prisma {
     registrationDeadline: Date | string
     format: $Enums.TournamentFormat
     status?: $Enums.TournamentStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     maxParticipants: number
     minParticipants?: number
     bestOf?: number
@@ -28454,6 +40561,8 @@ export namespace Prisma {
     registrationDeadline: Date | string
     format: $Enums.TournamentFormat
     status?: $Enums.TournamentStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     maxParticipants: number
     minParticipants?: number
     bestOf?: number
@@ -28483,6 +40592,8 @@ export namespace Prisma {
     registrationDeadline: Date | string
     format: $Enums.TournamentFormat
     status?: $Enums.TournamentStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     maxParticipants: number
     minParticipants?: number
     bestOf?: number
@@ -28733,6 +40844,308 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type AdminAuditLogCreateWithoutAdminInput = {
+    id?: string
+    action: $Enums.AdminAuditAction
+    targetType: string
+    targetId?: string | null
+    previousValue?: string | null
+    newValue?: string | null
+    reason?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    targetUser?: UserCreateNestedOneWithoutAuditLogsAsTargetInput
+  }
+
+  export type AdminAuditLogUncheckedCreateWithoutAdminInput = {
+    id?: string
+    action: $Enums.AdminAuditAction
+    targetType: string
+    targetId?: string | null
+    targetUserId?: string | null
+    previousValue?: string | null
+    newValue?: string | null
+    reason?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type AdminAuditLogCreateOrConnectWithoutAdminInput = {
+    where: AdminAuditLogWhereUniqueInput
+    create: XOR<AdminAuditLogCreateWithoutAdminInput, AdminAuditLogUncheckedCreateWithoutAdminInput>
+  }
+
+  export type AdminAuditLogCreateManyAdminInputEnvelope = {
+    data: AdminAuditLogCreateManyAdminInput | AdminAuditLogCreateManyAdminInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AdminAuditLogCreateWithoutTargetUserInput = {
+    id?: string
+    action: $Enums.AdminAuditAction
+    targetType: string
+    targetId?: string | null
+    previousValue?: string | null
+    newValue?: string | null
+    reason?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    admin: UserCreateNestedOneWithoutAuditLogsInput
+  }
+
+  export type AdminAuditLogUncheckedCreateWithoutTargetUserInput = {
+    id?: string
+    adminId: string
+    action: $Enums.AdminAuditAction
+    targetType: string
+    targetId?: string | null
+    previousValue?: string | null
+    newValue?: string | null
+    reason?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type AdminAuditLogCreateOrConnectWithoutTargetUserInput = {
+    where: AdminAuditLogWhereUniqueInput
+    create: XOR<AdminAuditLogCreateWithoutTargetUserInput, AdminAuditLogUncheckedCreateWithoutTargetUserInput>
+  }
+
+  export type AdminAuditLogCreateManyTargetUserInputEnvelope = {
+    data: AdminAuditLogCreateManyTargetUserInput | AdminAuditLogCreateManyTargetUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserReportCreateWithoutReporterInput = {
+    id?: string
+    category: $Enums.ReportCategory
+    targetType: $Enums.ReportTargetType
+    targetId?: string | null
+    description: string
+    status?: $Enums.ReportStatus
+    resolution?: string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    resolvedBy?: UserCreateNestedOneWithoutReportsResolvedInput
+    notes?: ReportNoteCreateNestedManyWithoutReportInput
+    statusHistory?: ReportStatusChangeCreateNestedManyWithoutReportInput
+  }
+
+  export type UserReportUncheckedCreateWithoutReporterInput = {
+    id?: string
+    category: $Enums.ReportCategory
+    targetType: $Enums.ReportTargetType
+    targetId?: string | null
+    description: string
+    status?: $Enums.ReportStatus
+    resolution?: string | null
+    resolvedById?: string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    notes?: ReportNoteUncheckedCreateNestedManyWithoutReportInput
+    statusHistory?: ReportStatusChangeUncheckedCreateNestedManyWithoutReportInput
+  }
+
+  export type UserReportCreateOrConnectWithoutReporterInput = {
+    where: UserReportWhereUniqueInput
+    create: XOR<UserReportCreateWithoutReporterInput, UserReportUncheckedCreateWithoutReporterInput>
+  }
+
+  export type UserReportCreateManyReporterInputEnvelope = {
+    data: UserReportCreateManyReporterInput | UserReportCreateManyReporterInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserReportCreateWithoutResolvedByInput = {
+    id?: string
+    category: $Enums.ReportCategory
+    targetType: $Enums.ReportTargetType
+    targetId?: string | null
+    description: string
+    status?: $Enums.ReportStatus
+    resolution?: string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reporter: UserCreateNestedOneWithoutReportsInput
+    notes?: ReportNoteCreateNestedManyWithoutReportInput
+    statusHistory?: ReportStatusChangeCreateNestedManyWithoutReportInput
+  }
+
+  export type UserReportUncheckedCreateWithoutResolvedByInput = {
+    id?: string
+    reporterId: string
+    category: $Enums.ReportCategory
+    targetType: $Enums.ReportTargetType
+    targetId?: string | null
+    description: string
+    status?: $Enums.ReportStatus
+    resolution?: string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    notes?: ReportNoteUncheckedCreateNestedManyWithoutReportInput
+    statusHistory?: ReportStatusChangeUncheckedCreateNestedManyWithoutReportInput
+  }
+
+  export type UserReportCreateOrConnectWithoutResolvedByInput = {
+    where: UserReportWhereUniqueInput
+    create: XOR<UserReportCreateWithoutResolvedByInput, UserReportUncheckedCreateWithoutResolvedByInput>
+  }
+
+  export type UserReportCreateManyResolvedByInputEnvelope = {
+    data: UserReportCreateManyResolvedByInput | UserReportCreateManyResolvedByInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ModerationActionCreateWithoutAdminInput = {
+    id?: string
+    type: $Enums.ModerationActionType
+    reason: string
+    startsAt?: Date | string
+    endsAt?: Date | string | null
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutModerationActionsReceivedInput
+  }
+
+  export type ModerationActionUncheckedCreateWithoutAdminInput = {
+    id?: string
+    userId: string
+    type: $Enums.ModerationActionType
+    reason: string
+    startsAt?: Date | string
+    endsAt?: Date | string | null
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type ModerationActionCreateOrConnectWithoutAdminInput = {
+    where: ModerationActionWhereUniqueInput
+    create: XOR<ModerationActionCreateWithoutAdminInput, ModerationActionUncheckedCreateWithoutAdminInput>
+  }
+
+  export type ModerationActionCreateManyAdminInputEnvelope = {
+    data: ModerationActionCreateManyAdminInput | ModerationActionCreateManyAdminInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ModerationActionCreateWithoutUserInput = {
+    id?: string
+    type: $Enums.ModerationActionType
+    reason: string
+    startsAt?: Date | string
+    endsAt?: Date | string | null
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+    admin: UserCreateNestedOneWithoutModerationActionsInput
+  }
+
+  export type ModerationActionUncheckedCreateWithoutUserInput = {
+    id?: string
+    adminId: string
+    type: $Enums.ModerationActionType
+    reason: string
+    startsAt?: Date | string
+    endsAt?: Date | string | null
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type ModerationActionCreateOrConnectWithoutUserInput = {
+    where: ModerationActionWhereUniqueInput
+    create: XOR<ModerationActionCreateWithoutUserInput, ModerationActionUncheckedCreateWithoutUserInput>
+  }
+
+  export type ModerationActionCreateManyUserInputEnvelope = {
+    data: ModerationActionCreateManyUserInput | ModerationActionCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type NotificationCreateWithoutUserInput = {
+    id?: string
+    type: $Enums.NotificationType
+    title: string
+    body: string
+    link?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationUncheckedCreateWithoutUserInput = {
+    id?: string
+    type: $Enums.NotificationType
+    title: string
+    body: string
+    link?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationCreateOrConnectWithoutUserInput = {
+    where: NotificationWhereUniqueInput
+    create: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput>
+  }
+
+  export type NotificationCreateManyUserInputEnvelope = {
+    data: NotificationCreateManyUserInput | NotificationCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MatchCorrectionCreateWithoutAdminInput = {
+    id?: string
+    reason: string
+    previousResult: string
+    newResult: string
+    createdAt?: Date | string
+    match: MatchCreateNestedOneWithoutCorrectionsInput
+  }
+
+  export type MatchCorrectionUncheckedCreateWithoutAdminInput = {
+    id?: string
+    matchId: string
+    reason: string
+    previousResult: string
+    newResult: string
+    createdAt?: Date | string
+  }
+
+  export type MatchCorrectionCreateOrConnectWithoutAdminInput = {
+    where: MatchCorrectionWhereUniqueInput
+    create: XOR<MatchCorrectionCreateWithoutAdminInput, MatchCorrectionUncheckedCreateWithoutAdminInput>
+  }
+
+  export type MatchCorrectionCreateManyAdminInputEnvelope = {
+    data: MatchCorrectionCreateManyAdminInput | MatchCorrectionCreateManyAdminInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ReportNoteCreateWithoutAdminInput = {
+    id?: string
+    body: string
+    createdAt?: Date | string
+    report: UserReportCreateNestedOneWithoutNotesInput
+  }
+
+  export type ReportNoteUncheckedCreateWithoutAdminInput = {
+    id?: string
+    reportId: string
+    body: string
+    createdAt?: Date | string
+  }
+
+  export type ReportNoteCreateOrConnectWithoutAdminInput = {
+    where: ReportNoteWhereUniqueInput
+    create: XOR<ReportNoteCreateWithoutAdminInput, ReportNoteUncheckedCreateWithoutAdminInput>
+  }
+
+  export type ReportNoteCreateManyAdminInputEnvelope = {
+    data: ReportNoteCreateManyAdminInput | ReportNoteCreateManyAdminInput[]
+    skipDuplicates?: boolean
+  }
+
   export type SessionUpsertWithWhereUniqueWithoutUserInput = {
     where: SessionWhereUniqueInput
     update: XOR<SessionUpdateWithoutUserInput, SessionUncheckedUpdateWithoutUserInput>
@@ -28905,6 +41318,8 @@ export namespace Prisma {
     location?: StringNullableFilter<"Match"> | string | null
     notes?: StringNullableFilter<"Match"> | string | null
     status?: EnumMatchStatusFilter<"Match"> | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFilter<"Match"> | $Enums.MatchReviewState
+    adminNote?: StringNullableFilter<"Match"> | string | null
     startedAt?: DateTimeNullableFilter<"Match"> | Date | string | null
     completedAt?: DateTimeNullableFilter<"Match"> | Date | string | null
     abandonedAt?: DateTimeNullableFilter<"Match"> | Date | string | null
@@ -29176,6 +41591,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFilter<"Tournament"> | Date | string
     format?: EnumTournamentFormatFilter<"Tournament"> | $Enums.TournamentFormat
     status?: EnumTournamentStatusFilter<"Tournament"> | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFilter<"Tournament"> | $Enums.MatchReviewState
+    adminNote?: StringNullableFilter<"Tournament"> | string | null
     maxParticipants?: IntFilter<"Tournament"> | number
     minParticipants?: IntFilter<"Tournament"> | number
     bestOf?: IntFilter<"Tournament"> | number
@@ -29340,6 +41757,238 @@ export namespace Prisma {
     data: XOR<TournamentFixtureUpdateManyMutationInput, TournamentFixtureUncheckedUpdateManyWithoutLoserInput>
   }
 
+  export type AdminAuditLogUpsertWithWhereUniqueWithoutAdminInput = {
+    where: AdminAuditLogWhereUniqueInput
+    update: XOR<AdminAuditLogUpdateWithoutAdminInput, AdminAuditLogUncheckedUpdateWithoutAdminInput>
+    create: XOR<AdminAuditLogCreateWithoutAdminInput, AdminAuditLogUncheckedCreateWithoutAdminInput>
+  }
+
+  export type AdminAuditLogUpdateWithWhereUniqueWithoutAdminInput = {
+    where: AdminAuditLogWhereUniqueInput
+    data: XOR<AdminAuditLogUpdateWithoutAdminInput, AdminAuditLogUncheckedUpdateWithoutAdminInput>
+  }
+
+  export type AdminAuditLogUpdateManyWithWhereWithoutAdminInput = {
+    where: AdminAuditLogScalarWhereInput
+    data: XOR<AdminAuditLogUpdateManyMutationInput, AdminAuditLogUncheckedUpdateManyWithoutAdminInput>
+  }
+
+  export type AdminAuditLogScalarWhereInput = {
+    AND?: AdminAuditLogScalarWhereInput | AdminAuditLogScalarWhereInput[]
+    OR?: AdminAuditLogScalarWhereInput[]
+    NOT?: AdminAuditLogScalarWhereInput | AdminAuditLogScalarWhereInput[]
+    id?: StringFilter<"AdminAuditLog"> | string
+    adminId?: StringFilter<"AdminAuditLog"> | string
+    action?: EnumAdminAuditActionFilter<"AdminAuditLog"> | $Enums.AdminAuditAction
+    targetType?: StringFilter<"AdminAuditLog"> | string
+    targetId?: StringNullableFilter<"AdminAuditLog"> | string | null
+    targetUserId?: StringNullableFilter<"AdminAuditLog"> | string | null
+    previousValue?: StringNullableFilter<"AdminAuditLog"> | string | null
+    newValue?: StringNullableFilter<"AdminAuditLog"> | string | null
+    reason?: StringNullableFilter<"AdminAuditLog"> | string | null
+    metadata?: JsonNullableFilter<"AdminAuditLog">
+    createdAt?: DateTimeFilter<"AdminAuditLog"> | Date | string
+  }
+
+  export type AdminAuditLogUpsertWithWhereUniqueWithoutTargetUserInput = {
+    where: AdminAuditLogWhereUniqueInput
+    update: XOR<AdminAuditLogUpdateWithoutTargetUserInput, AdminAuditLogUncheckedUpdateWithoutTargetUserInput>
+    create: XOR<AdminAuditLogCreateWithoutTargetUserInput, AdminAuditLogUncheckedCreateWithoutTargetUserInput>
+  }
+
+  export type AdminAuditLogUpdateWithWhereUniqueWithoutTargetUserInput = {
+    where: AdminAuditLogWhereUniqueInput
+    data: XOR<AdminAuditLogUpdateWithoutTargetUserInput, AdminAuditLogUncheckedUpdateWithoutTargetUserInput>
+  }
+
+  export type AdminAuditLogUpdateManyWithWhereWithoutTargetUserInput = {
+    where: AdminAuditLogScalarWhereInput
+    data: XOR<AdminAuditLogUpdateManyMutationInput, AdminAuditLogUncheckedUpdateManyWithoutTargetUserInput>
+  }
+
+  export type UserReportUpsertWithWhereUniqueWithoutReporterInput = {
+    where: UserReportWhereUniqueInput
+    update: XOR<UserReportUpdateWithoutReporterInput, UserReportUncheckedUpdateWithoutReporterInput>
+    create: XOR<UserReportCreateWithoutReporterInput, UserReportUncheckedCreateWithoutReporterInput>
+  }
+
+  export type UserReportUpdateWithWhereUniqueWithoutReporterInput = {
+    where: UserReportWhereUniqueInput
+    data: XOR<UserReportUpdateWithoutReporterInput, UserReportUncheckedUpdateWithoutReporterInput>
+  }
+
+  export type UserReportUpdateManyWithWhereWithoutReporterInput = {
+    where: UserReportScalarWhereInput
+    data: XOR<UserReportUpdateManyMutationInput, UserReportUncheckedUpdateManyWithoutReporterInput>
+  }
+
+  export type UserReportScalarWhereInput = {
+    AND?: UserReportScalarWhereInput | UserReportScalarWhereInput[]
+    OR?: UserReportScalarWhereInput[]
+    NOT?: UserReportScalarWhereInput | UserReportScalarWhereInput[]
+    id?: StringFilter<"UserReport"> | string
+    reporterId?: StringFilter<"UserReport"> | string
+    category?: EnumReportCategoryFilter<"UserReport"> | $Enums.ReportCategory
+    targetType?: EnumReportTargetTypeFilter<"UserReport"> | $Enums.ReportTargetType
+    targetId?: StringNullableFilter<"UserReport"> | string | null
+    description?: StringFilter<"UserReport"> | string
+    status?: EnumReportStatusFilter<"UserReport"> | $Enums.ReportStatus
+    resolution?: StringNullableFilter<"UserReport"> | string | null
+    resolvedById?: StringNullableFilter<"UserReport"> | string | null
+    resolvedAt?: DateTimeNullableFilter<"UserReport"> | Date | string | null
+    createdAt?: DateTimeFilter<"UserReport"> | Date | string
+    updatedAt?: DateTimeFilter<"UserReport"> | Date | string
+  }
+
+  export type UserReportUpsertWithWhereUniqueWithoutResolvedByInput = {
+    where: UserReportWhereUniqueInput
+    update: XOR<UserReportUpdateWithoutResolvedByInput, UserReportUncheckedUpdateWithoutResolvedByInput>
+    create: XOR<UserReportCreateWithoutResolvedByInput, UserReportUncheckedCreateWithoutResolvedByInput>
+  }
+
+  export type UserReportUpdateWithWhereUniqueWithoutResolvedByInput = {
+    where: UserReportWhereUniqueInput
+    data: XOR<UserReportUpdateWithoutResolvedByInput, UserReportUncheckedUpdateWithoutResolvedByInput>
+  }
+
+  export type UserReportUpdateManyWithWhereWithoutResolvedByInput = {
+    where: UserReportScalarWhereInput
+    data: XOR<UserReportUpdateManyMutationInput, UserReportUncheckedUpdateManyWithoutResolvedByInput>
+  }
+
+  export type ModerationActionUpsertWithWhereUniqueWithoutAdminInput = {
+    where: ModerationActionWhereUniqueInput
+    update: XOR<ModerationActionUpdateWithoutAdminInput, ModerationActionUncheckedUpdateWithoutAdminInput>
+    create: XOR<ModerationActionCreateWithoutAdminInput, ModerationActionUncheckedCreateWithoutAdminInput>
+  }
+
+  export type ModerationActionUpdateWithWhereUniqueWithoutAdminInput = {
+    where: ModerationActionWhereUniqueInput
+    data: XOR<ModerationActionUpdateWithoutAdminInput, ModerationActionUncheckedUpdateWithoutAdminInput>
+  }
+
+  export type ModerationActionUpdateManyWithWhereWithoutAdminInput = {
+    where: ModerationActionScalarWhereInput
+    data: XOR<ModerationActionUpdateManyMutationInput, ModerationActionUncheckedUpdateManyWithoutAdminInput>
+  }
+
+  export type ModerationActionScalarWhereInput = {
+    AND?: ModerationActionScalarWhereInput | ModerationActionScalarWhereInput[]
+    OR?: ModerationActionScalarWhereInput[]
+    NOT?: ModerationActionScalarWhereInput | ModerationActionScalarWhereInput[]
+    id?: StringFilter<"ModerationAction"> | string
+    adminId?: StringFilter<"ModerationAction"> | string
+    userId?: StringFilter<"ModerationAction"> | string
+    type?: EnumModerationActionTypeFilter<"ModerationAction"> | $Enums.ModerationActionType
+    reason?: StringFilter<"ModerationAction"> | string
+    startsAt?: DateTimeFilter<"ModerationAction"> | Date | string
+    endsAt?: DateTimeNullableFilter<"ModerationAction"> | Date | string | null
+    revokedAt?: DateTimeNullableFilter<"ModerationAction"> | Date | string | null
+    createdAt?: DateTimeFilter<"ModerationAction"> | Date | string
+  }
+
+  export type ModerationActionUpsertWithWhereUniqueWithoutUserInput = {
+    where: ModerationActionWhereUniqueInput
+    update: XOR<ModerationActionUpdateWithoutUserInput, ModerationActionUncheckedUpdateWithoutUserInput>
+    create: XOR<ModerationActionCreateWithoutUserInput, ModerationActionUncheckedCreateWithoutUserInput>
+  }
+
+  export type ModerationActionUpdateWithWhereUniqueWithoutUserInput = {
+    where: ModerationActionWhereUniqueInput
+    data: XOR<ModerationActionUpdateWithoutUserInput, ModerationActionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ModerationActionUpdateManyWithWhereWithoutUserInput = {
+    where: ModerationActionScalarWhereInput
+    data: XOR<ModerationActionUpdateManyMutationInput, ModerationActionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type NotificationUpsertWithWhereUniqueWithoutUserInput = {
+    where: NotificationWhereUniqueInput
+    update: XOR<NotificationUpdateWithoutUserInput, NotificationUncheckedUpdateWithoutUserInput>
+    create: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput>
+  }
+
+  export type NotificationUpdateWithWhereUniqueWithoutUserInput = {
+    where: NotificationWhereUniqueInput
+    data: XOR<NotificationUpdateWithoutUserInput, NotificationUncheckedUpdateWithoutUserInput>
+  }
+
+  export type NotificationUpdateManyWithWhereWithoutUserInput = {
+    where: NotificationScalarWhereInput
+    data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type NotificationScalarWhereInput = {
+    AND?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+    OR?: NotificationScalarWhereInput[]
+    NOT?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+    id?: StringFilter<"Notification"> | string
+    userId?: StringNullableFilter<"Notification"> | string | null
+    type?: EnumNotificationTypeFilter<"Notification"> | $Enums.NotificationType
+    title?: StringFilter<"Notification"> | string
+    body?: StringFilter<"Notification"> | string
+    link?: StringNullableFilter<"Notification"> | string | null
+    readAt?: DateTimeNullableFilter<"Notification"> | Date | string | null
+    createdAt?: DateTimeFilter<"Notification"> | Date | string
+  }
+
+  export type MatchCorrectionUpsertWithWhereUniqueWithoutAdminInput = {
+    where: MatchCorrectionWhereUniqueInput
+    update: XOR<MatchCorrectionUpdateWithoutAdminInput, MatchCorrectionUncheckedUpdateWithoutAdminInput>
+    create: XOR<MatchCorrectionCreateWithoutAdminInput, MatchCorrectionUncheckedCreateWithoutAdminInput>
+  }
+
+  export type MatchCorrectionUpdateWithWhereUniqueWithoutAdminInput = {
+    where: MatchCorrectionWhereUniqueInput
+    data: XOR<MatchCorrectionUpdateWithoutAdminInput, MatchCorrectionUncheckedUpdateWithoutAdminInput>
+  }
+
+  export type MatchCorrectionUpdateManyWithWhereWithoutAdminInput = {
+    where: MatchCorrectionScalarWhereInput
+    data: XOR<MatchCorrectionUpdateManyMutationInput, MatchCorrectionUncheckedUpdateManyWithoutAdminInput>
+  }
+
+  export type MatchCorrectionScalarWhereInput = {
+    AND?: MatchCorrectionScalarWhereInput | MatchCorrectionScalarWhereInput[]
+    OR?: MatchCorrectionScalarWhereInput[]
+    NOT?: MatchCorrectionScalarWhereInput | MatchCorrectionScalarWhereInput[]
+    id?: StringFilter<"MatchCorrection"> | string
+    matchId?: StringFilter<"MatchCorrection"> | string
+    adminId?: StringFilter<"MatchCorrection"> | string
+    reason?: StringFilter<"MatchCorrection"> | string
+    previousResult?: StringFilter<"MatchCorrection"> | string
+    newResult?: StringFilter<"MatchCorrection"> | string
+    createdAt?: DateTimeFilter<"MatchCorrection"> | Date | string
+  }
+
+  export type ReportNoteUpsertWithWhereUniqueWithoutAdminInput = {
+    where: ReportNoteWhereUniqueInput
+    update: XOR<ReportNoteUpdateWithoutAdminInput, ReportNoteUncheckedUpdateWithoutAdminInput>
+    create: XOR<ReportNoteCreateWithoutAdminInput, ReportNoteUncheckedCreateWithoutAdminInput>
+  }
+
+  export type ReportNoteUpdateWithWhereUniqueWithoutAdminInput = {
+    where: ReportNoteWhereUniqueInput
+    data: XOR<ReportNoteUpdateWithoutAdminInput, ReportNoteUncheckedUpdateWithoutAdminInput>
+  }
+
+  export type ReportNoteUpdateManyWithWhereWithoutAdminInput = {
+    where: ReportNoteScalarWhereInput
+    data: XOR<ReportNoteUpdateManyMutationInput, ReportNoteUncheckedUpdateManyWithoutAdminInput>
+  }
+
+  export type ReportNoteScalarWhereInput = {
+    AND?: ReportNoteScalarWhereInput | ReportNoteScalarWhereInput[]
+    OR?: ReportNoteScalarWhereInput[]
+    NOT?: ReportNoteScalarWhereInput | ReportNoteScalarWhereInput[]
+    id?: StringFilter<"ReportNote"> | string
+    reportId?: StringFilter<"ReportNote"> | string
+    adminId?: StringFilter<"ReportNote"> | string
+    body?: StringFilter<"ReportNote"> | string
+    createdAt?: DateTimeFilter<"ReportNote"> | Date | string
+  }
+
   export type UserCreateWithoutSessionsInput = {
     id?: string
     name: string
@@ -29347,6 +41996,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountCreateNestedManyWithoutUserInput
@@ -29372,6 +42026,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -29381,6 +42044,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
@@ -29406,6 +42074,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -29431,6 +42108,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUpdateManyWithoutUserNestedInput
@@ -29456,6 +42138,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -29465,6 +42156,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -29490,6 +42186,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type UserCreateWithoutAccountsInput = {
@@ -29499,6 +42204,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -29524,6 +42234,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutAccountsInput = {
@@ -29533,6 +42252,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -29558,6 +42282,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutAccountsInput = {
@@ -29583,6 +42316,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -29608,6 +42346,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -29617,6 +42364,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -29642,6 +42394,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type UserCreateWithoutVerificationsInput = {
@@ -29651,6 +42412,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -29676,6 +42442,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutVerificationsInput = {
@@ -29685,6 +42460,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -29710,6 +42490,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutVerificationsInput = {
@@ -29735,6 +42524,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -29760,6 +42554,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutVerificationsInput = {
@@ -29769,6 +42572,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -29794,6 +42602,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type UserCreateWithoutPlayerProfileInput = {
@@ -29803,6 +42620,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -29828,6 +42650,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutPlayerProfileInput = {
@@ -29837,6 +42668,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -29862,6 +42698,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutPlayerProfileInput = {
@@ -29887,6 +42732,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -29912,6 +42762,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPlayerProfileInput = {
@@ -29921,6 +42780,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -29946,6 +42810,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type UserCreateWithoutMatchesCreatedInput = {
@@ -29955,6 +42828,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -29980,6 +42858,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutMatchesCreatedInput = {
@@ -29989,6 +42876,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -30014,6 +42906,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutMatchesCreatedInput = {
@@ -30028,6 +42929,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -30053,6 +42959,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutMatchesAsPlayer1Input = {
@@ -30062,6 +42977,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -30087,6 +43007,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutMatchesAsPlayer1Input = {
@@ -30101,6 +43030,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -30126,6 +43060,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutMatchesAsPlayer2Input = {
@@ -30135,6 +43078,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -30160,6 +43108,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutMatchesAsPlayer2Input = {
@@ -30174,6 +43131,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -30199,6 +43161,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutMatchesWonInput = {
@@ -30208,6 +43179,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -30233,6 +43209,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutMatchesWonInput = {
@@ -30247,6 +43232,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -30272,6 +43262,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutMatchesLostInput = {
@@ -30281,6 +43280,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -30306,6 +43310,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutMatchesLostInput = {
@@ -30462,6 +43475,34 @@ export namespace Prisma {
     create: XOR<TournamentFixtureCreateWithoutMatchInput, TournamentFixtureUncheckedCreateWithoutMatchInput>
   }
 
+  export type MatchCorrectionCreateWithoutMatchInput = {
+    id?: string
+    reason: string
+    previousResult: string
+    newResult: string
+    createdAt?: Date | string
+    admin: UserCreateNestedOneWithoutMatchCorrectionsInput
+  }
+
+  export type MatchCorrectionUncheckedCreateWithoutMatchInput = {
+    id?: string
+    adminId: string
+    reason: string
+    previousResult: string
+    newResult: string
+    createdAt?: Date | string
+  }
+
+  export type MatchCorrectionCreateOrConnectWithoutMatchInput = {
+    where: MatchCorrectionWhereUniqueInput
+    create: XOR<MatchCorrectionCreateWithoutMatchInput, MatchCorrectionUncheckedCreateWithoutMatchInput>
+  }
+
+  export type MatchCorrectionCreateManyMatchInputEnvelope = {
+    data: MatchCorrectionCreateManyMatchInput | MatchCorrectionCreateManyMatchInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutMatchesCreatedInput = {
     update: XOR<UserUpdateWithoutMatchesCreatedInput, UserUncheckedUpdateWithoutMatchesCreatedInput>
     create: XOR<UserCreateWithoutMatchesCreatedInput, UserUncheckedCreateWithoutMatchesCreatedInput>
@@ -30480,6 +43521,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -30505,6 +43551,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatchesCreatedInput = {
@@ -30514,6 +43569,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -30539,6 +43599,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUpsertWithoutMatchesAsPlayer1Input = {
@@ -30559,6 +43628,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -30584,6 +43658,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatchesAsPlayer1Input = {
@@ -30593,6 +43676,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -30618,6 +43706,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUpsertWithoutMatchesAsPlayer2Input = {
@@ -30638,6 +43735,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -30663,6 +43765,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatchesAsPlayer2Input = {
@@ -30672,6 +43783,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -30697,6 +43813,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUpsertWithoutMatchesWonInput = {
@@ -30717,6 +43842,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -30742,6 +43872,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatchesWonInput = {
@@ -30751,6 +43890,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -30776,6 +43920,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUpsertWithoutMatchesLostInput = {
@@ -30796,6 +43949,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -30821,6 +43979,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatchesLostInput = {
@@ -30830,6 +43997,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -30855,6 +44027,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type MatchGameUpsertWithWhereUniqueWithoutMatchInput = {
@@ -30954,6 +44135,378 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type MatchCorrectionUpsertWithWhereUniqueWithoutMatchInput = {
+    where: MatchCorrectionWhereUniqueInput
+    update: XOR<MatchCorrectionUpdateWithoutMatchInput, MatchCorrectionUncheckedUpdateWithoutMatchInput>
+    create: XOR<MatchCorrectionCreateWithoutMatchInput, MatchCorrectionUncheckedCreateWithoutMatchInput>
+  }
+
+  export type MatchCorrectionUpdateWithWhereUniqueWithoutMatchInput = {
+    where: MatchCorrectionWhereUniqueInput
+    data: XOR<MatchCorrectionUpdateWithoutMatchInput, MatchCorrectionUncheckedUpdateWithoutMatchInput>
+  }
+
+  export type MatchCorrectionUpdateManyWithWhereWithoutMatchInput = {
+    where: MatchCorrectionScalarWhereInput
+    data: XOR<MatchCorrectionUpdateManyMutationInput, MatchCorrectionUncheckedUpdateManyWithoutMatchInput>
+  }
+
+  export type MatchCreateWithoutCorrectionsInput = {
+    id?: string
+    requestId: string
+    matchType?: $Enums.MatchType
+    bestOf: number
+    scheduledAt: Date | string
+    location?: string | null
+    notes?: string | null
+    status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
+    startedAt?: Date | string | null
+    completedAt?: Date | string | null
+    abandonedAt?: Date | string | null
+    durationSeconds?: number | null
+    player1GamesWon?: number
+    player2GamesWon?: number
+    player1TotalPoints?: number
+    player2TotalPoints?: number
+    version?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy: UserCreateNestedOneWithoutMatchesCreatedInput
+    player1: UserCreateNestedOneWithoutMatchesAsPlayer1Input
+    player2: UserCreateNestedOneWithoutMatchesAsPlayer2Input
+    winner?: UserCreateNestedOneWithoutMatchesWonInput
+    loser?: UserCreateNestedOneWithoutMatchesLostInput
+    games?: MatchGameCreateNestedManyWithoutMatchInput
+    pointHistory?: MatchPointCreateNestedManyWithoutMatchInput
+    commands?: MatchCommandCreateNestedManyWithoutMatchInput
+    tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
+  }
+
+  export type MatchUncheckedCreateWithoutCorrectionsInput = {
+    id?: string
+    requestId: string
+    createdById: string
+    player1Id: string
+    player2Id: string
+    matchType?: $Enums.MatchType
+    bestOf: number
+    scheduledAt: Date | string
+    location?: string | null
+    notes?: string | null
+    status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
+    startedAt?: Date | string | null
+    completedAt?: Date | string | null
+    abandonedAt?: Date | string | null
+    durationSeconds?: number | null
+    winnerId?: string | null
+    loserId?: string | null
+    player1GamesWon?: number
+    player2GamesWon?: number
+    player1TotalPoints?: number
+    player2TotalPoints?: number
+    version?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    games?: MatchGameUncheckedCreateNestedManyWithoutMatchInput
+    pointHistory?: MatchPointUncheckedCreateNestedManyWithoutMatchInput
+    commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
+    tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
+  }
+
+  export type MatchCreateOrConnectWithoutCorrectionsInput = {
+    where: MatchWhereUniqueInput
+    create: XOR<MatchCreateWithoutCorrectionsInput, MatchUncheckedCreateWithoutCorrectionsInput>
+  }
+
+  export type UserCreateWithoutMatchCorrectionsInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserUncheckedCreateWithoutMatchCorrectionsInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointUncheckedCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointUncheckedCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointUncheckedCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointUncheckedCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandUncheckedCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentUncheckedCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantUncheckedCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserCreateOrConnectWithoutMatchCorrectionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutMatchCorrectionsInput, UserUncheckedCreateWithoutMatchCorrectionsInput>
+  }
+
+  export type MatchUpsertWithoutCorrectionsInput = {
+    update: XOR<MatchUpdateWithoutCorrectionsInput, MatchUncheckedUpdateWithoutCorrectionsInput>
+    create: XOR<MatchCreateWithoutCorrectionsInput, MatchUncheckedCreateWithoutCorrectionsInput>
+    where?: MatchWhereInput
+  }
+
+  export type MatchUpdateToOneWithWhereWithoutCorrectionsInput = {
+    where?: MatchWhereInput
+    data: XOR<MatchUpdateWithoutCorrectionsInput, MatchUncheckedUpdateWithoutCorrectionsInput>
+  }
+
+  export type MatchUpdateWithoutCorrectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    requestId?: StringFieldUpdateOperationsInput | string
+    matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
+    bestOf?: IntFieldUpdateOperationsInput | number
+    scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    player1GamesWon?: IntFieldUpdateOperationsInput | number
+    player2GamesWon?: IntFieldUpdateOperationsInput | number
+    player1TotalPoints?: IntFieldUpdateOperationsInput | number
+    player2TotalPoints?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneRequiredWithoutMatchesCreatedNestedInput
+    player1?: UserUpdateOneRequiredWithoutMatchesAsPlayer1NestedInput
+    player2?: UserUpdateOneRequiredWithoutMatchesAsPlayer2NestedInput
+    winner?: UserUpdateOneWithoutMatchesWonNestedInput
+    loser?: UserUpdateOneWithoutMatchesLostNestedInput
+    games?: MatchGameUpdateManyWithoutMatchNestedInput
+    pointHistory?: MatchPointUpdateManyWithoutMatchNestedInput
+    commands?: MatchCommandUpdateManyWithoutMatchNestedInput
+    tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
+  }
+
+  export type MatchUncheckedUpdateWithoutCorrectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    requestId?: StringFieldUpdateOperationsInput | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    player1Id?: StringFieldUpdateOperationsInput | string
+    player2Id?: StringFieldUpdateOperationsInput | string
+    matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
+    bestOf?: IntFieldUpdateOperationsInput | number
+    scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    winnerId?: NullableStringFieldUpdateOperationsInput | string | null
+    loserId?: NullableStringFieldUpdateOperationsInput | string | null
+    player1GamesWon?: IntFieldUpdateOperationsInput | number
+    player2GamesWon?: IntFieldUpdateOperationsInput | number
+    player1TotalPoints?: IntFieldUpdateOperationsInput | number
+    player2TotalPoints?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    games?: MatchGameUncheckedUpdateManyWithoutMatchNestedInput
+    pointHistory?: MatchPointUncheckedUpdateManyWithoutMatchNestedInput
+    commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
+    tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
+  }
+
+  export type UserUpsertWithoutMatchCorrectionsInput = {
+    update: XOR<UserUpdateWithoutMatchCorrectionsInput, UserUncheckedUpdateWithoutMatchCorrectionsInput>
+    create: XOR<UserCreateWithoutMatchCorrectionsInput, UserUncheckedCreateWithoutMatchCorrectionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutMatchCorrectionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutMatchCorrectionsInput, UserUncheckedUpdateWithoutMatchCorrectionsInput>
+  }
+
+  export type UserUpdateWithoutMatchCorrectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutMatchCorrectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUncheckedUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUncheckedUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUncheckedUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUncheckedUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUncheckedUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUncheckedUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUncheckedUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
   export type MatchCreateWithoutGamesInput = {
     id?: string
     requestId: string
@@ -30963,6 +44516,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -30982,6 +44537,7 @@ export namespace Prisma {
     pointHistory?: MatchPointCreateNestedManyWithoutMatchInput
     commands?: MatchCommandCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutGamesInput = {
@@ -30996,6 +44552,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -31012,6 +44570,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUncheckedCreateNestedManyWithoutMatchInput
     commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutGamesInput = {
@@ -31026,6 +44585,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -31051,6 +44615,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutGamesAsFirstServerInput = {
@@ -31060,6 +44633,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -31085,6 +44663,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutGamesAsFirstServerInput = {
@@ -31099,6 +44686,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -31124,6 +44716,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutGamesWonInput = {
@@ -31133,6 +44734,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -31158,6 +44764,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutGamesWonInput = {
@@ -31229,6 +44844,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -31248,6 +44865,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutGamesInput = {
@@ -31262,6 +44880,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -31278,6 +44898,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUncheckedUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type UserUpsertWithoutGamesAsFirstServerInput = {
@@ -31298,6 +44919,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -31323,6 +44949,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutGamesAsFirstServerInput = {
@@ -31332,6 +44967,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -31357,6 +44997,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUpsertWithoutGamesWonInput = {
@@ -31377,6 +45026,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -31402,6 +45056,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutGamesWonInput = {
@@ -31411,6 +45074,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -31436,6 +45104,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type MatchPointUpsertWithWhereUniqueWithoutGameInput = {
@@ -31463,6 +45140,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -31482,6 +45161,7 @@ export namespace Prisma {
     games?: MatchGameCreateNestedManyWithoutMatchInput
     commands?: MatchCommandCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutPointHistoryInput = {
@@ -31496,6 +45176,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -31512,6 +45194,7 @@ export namespace Prisma {
     games?: MatchGameUncheckedCreateNestedManyWithoutMatchInput
     commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutPointHistoryInput = {
@@ -31557,6 +45240,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -31582,6 +45270,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutPointsAwardedInput = {
@@ -31591,6 +45288,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -31616,6 +45318,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutPointsAwardedInput = {
@@ -31630,6 +45341,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -31655,6 +45371,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutPointsServedInput = {
@@ -31664,6 +45389,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -31689,6 +45419,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutPointsServedInput = {
@@ -31703,6 +45442,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -31728,6 +45472,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutPointActionsInput = {
@@ -31737,6 +45490,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -31762,6 +45520,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutPointActionsInput = {
@@ -31776,6 +45543,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -31801,6 +45573,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutPointsUndoneInput = {
@@ -31810,6 +45591,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -31835,6 +45621,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutPointsUndoneInput = {
@@ -31862,6 +45657,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -31881,6 +45678,7 @@ export namespace Prisma {
     games?: MatchGameUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutPointHistoryInput = {
@@ -31895,6 +45693,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -31911,6 +45711,7 @@ export namespace Prisma {
     games?: MatchGameUncheckedUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchGameUpsertWithoutPointsInput = {
@@ -31968,6 +45769,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -31993,6 +45799,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPointsAwardedInput = {
@@ -32002,6 +45817,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -32027,6 +45847,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUpsertWithoutPointsServedInput = {
@@ -32047,6 +45876,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -32072,6 +45906,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPointsServedInput = {
@@ -32081,6 +45924,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -32106,6 +45954,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUpsertWithoutPointActionsInput = {
@@ -32126,6 +45983,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -32151,6 +46013,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPointActionsInput = {
@@ -32160,6 +46031,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -32185,6 +46061,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUpsertWithoutPointsUndoneInput = {
@@ -32205,6 +46090,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -32230,6 +46120,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPointsUndoneInput = {
@@ -32239,6 +46138,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -32264,6 +46168,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type MatchCreateWithoutCommandsInput = {
@@ -32275,6 +46188,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -32294,6 +46209,7 @@ export namespace Prisma {
     games?: MatchGameCreateNestedManyWithoutMatchInput
     pointHistory?: MatchPointCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutCommandsInput = {
@@ -32308,6 +46224,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -32324,6 +46242,7 @@ export namespace Prisma {
     games?: MatchGameUncheckedCreateNestedManyWithoutMatchInput
     pointHistory?: MatchPointUncheckedCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutCommandsInput = {
@@ -32338,6 +46257,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -32363,6 +46287,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutMatchCommandsInput = {
@@ -32372,6 +46305,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -32397,6 +46335,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutMatchCommandsInput = {
@@ -32424,6 +46371,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -32443,6 +46392,7 @@ export namespace Prisma {
     games?: MatchGameUpdateManyWithoutMatchNestedInput
     pointHistory?: MatchPointUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutCommandsInput = {
@@ -32457,6 +46407,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -32473,6 +46425,7 @@ export namespace Prisma {
     games?: MatchGameUncheckedUpdateManyWithoutMatchNestedInput
     pointHistory?: MatchPointUncheckedUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type UserUpsertWithoutMatchCommandsInput = {
@@ -32493,6 +46446,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -32518,6 +46476,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatchCommandsInput = {
@@ -32527,6 +46494,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -32552,6 +46524,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type UserCreateWithoutTournamentsCreatedInput = {
@@ -32561,6 +46542,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -32586,6 +46572,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutTournamentsCreatedInput = {
@@ -32595,6 +46590,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -32620,6 +46620,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutTournamentsCreatedInput = {
@@ -32634,6 +46643,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -32659,6 +46673,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutTournamentsWonInput = {
@@ -32668,6 +46691,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -32693,6 +46721,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutTournamentsWonInput = {
@@ -32707,6 +46744,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -32732,6 +46774,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutTournamentsRunnerUpInput = {
@@ -32741,6 +46792,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -32766,6 +46822,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutTournamentsRunnerUpInput = {
@@ -32899,6 +46964,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -32924,6 +46994,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTournamentsCreatedInput = {
@@ -32933,6 +47012,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -32958,6 +47042,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUpsertWithoutTournamentsWonInput = {
@@ -32978,6 +47071,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -33003,6 +47101,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTournamentsWonInput = {
@@ -33012,6 +47119,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -33037,6 +47149,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUpsertWithoutTournamentsRunnerUpInput = {
@@ -33057,6 +47178,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -33082,6 +47208,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTournamentsRunnerUpInput = {
@@ -33091,6 +47226,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -33116,6 +47256,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type TournamentParticipantUpsertWithWhereUniqueWithoutTournamentInput = {
@@ -33189,6 +47338,8 @@ export namespace Prisma {
     registrationDeadline: Date | string
     format: $Enums.TournamentFormat
     status?: $Enums.TournamentStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     maxParticipants: number
     minParticipants?: number
     bestOf?: number
@@ -33218,6 +47369,8 @@ export namespace Prisma {
     registrationDeadline: Date | string
     format: $Enums.TournamentFormat
     status?: $Enums.TournamentStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     maxParticipants: number
     minParticipants?: number
     bestOf?: number
@@ -33246,6 +47399,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -33271,6 +47429,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutTournamentRegistrationsInput = {
@@ -33280,6 +47447,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -33305,6 +47477,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutTournamentRegistrationsInput = {
@@ -33334,6 +47515,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFieldUpdateOperationsInput | Date | string
     format?: EnumTournamentFormatFieldUpdateOperationsInput | $Enums.TournamentFormat
     status?: EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     maxParticipants?: IntFieldUpdateOperationsInput | number
     minParticipants?: IntFieldUpdateOperationsInput | number
     bestOf?: IntFieldUpdateOperationsInput | number
@@ -33363,6 +47546,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFieldUpdateOperationsInput | Date | string
     format?: EnumTournamentFormatFieldUpdateOperationsInput | $Enums.TournamentFormat
     status?: EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     maxParticipants?: IntFieldUpdateOperationsInput | number
     minParticipants?: IntFieldUpdateOperationsInput | number
     bestOf?: IntFieldUpdateOperationsInput | number
@@ -33397,6 +47582,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -33422,6 +47612,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTournamentRegistrationsInput = {
@@ -33431,6 +47630,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -33456,6 +47660,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type TournamentCreateWithoutRoundsInput = {
@@ -33469,6 +47682,8 @@ export namespace Prisma {
     registrationDeadline: Date | string
     format: $Enums.TournamentFormat
     status?: $Enums.TournamentStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     maxParticipants: number
     minParticipants?: number
     bestOf?: number
@@ -33498,6 +47713,8 @@ export namespace Prisma {
     registrationDeadline: Date | string
     format: $Enums.TournamentFormat
     status?: $Enums.TournamentStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     maxParticipants: number
     minParticipants?: number
     bestOf?: number
@@ -33589,6 +47806,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFieldUpdateOperationsInput | Date | string
     format?: EnumTournamentFormatFieldUpdateOperationsInput | $Enums.TournamentFormat
     status?: EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     maxParticipants?: IntFieldUpdateOperationsInput | number
     minParticipants?: IntFieldUpdateOperationsInput | number
     bestOf?: IntFieldUpdateOperationsInput | number
@@ -33618,6 +47837,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFieldUpdateOperationsInput | Date | string
     format?: EnumTournamentFormatFieldUpdateOperationsInput | $Enums.TournamentFormat
     status?: EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     maxParticipants?: IntFieldUpdateOperationsInput | number
     minParticipants?: IntFieldUpdateOperationsInput | number
     bestOf?: IntFieldUpdateOperationsInput | number
@@ -33661,6 +47882,8 @@ export namespace Prisma {
     registrationDeadline: Date | string
     format: $Enums.TournamentFormat
     status?: $Enums.TournamentStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     maxParticipants: number
     minParticipants?: number
     bestOf?: number
@@ -33690,6 +47913,8 @@ export namespace Prisma {
     registrationDeadline: Date | string
     format: $Enums.TournamentFormat
     status?: $Enums.TournamentStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     maxParticipants: number
     minParticipants?: number
     bestOf?: number
@@ -33741,6 +47966,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -33766,6 +47996,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutTournamentFixturesAsPlayer1Input = {
@@ -33775,6 +48014,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -33800,6 +48044,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutTournamentFixturesAsPlayer1Input = {
@@ -33814,6 +48067,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -33839,6 +48097,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutTournamentFixturesAsPlayer2Input = {
@@ -33848,6 +48115,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -33873,6 +48145,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutTournamentFixturesAsPlayer2Input = {
@@ -33887,6 +48168,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -33912,6 +48198,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutTournamentFixturesWonInput = {
@@ -33921,6 +48216,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -33946,6 +48246,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutTournamentFixturesWonInput = {
@@ -33960,6 +48269,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -33985,6 +48299,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
     tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
   export type UserUncheckedCreateWithoutTournamentFixturesLostInput = {
@@ -33994,6 +48317,11 @@ export namespace Prisma {
     emailVerified?: boolean
     image?: string | null
     role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -34019,6 +48347,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
     tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type UserCreateOrConnectWithoutTournamentFixturesLostInput = {
@@ -34035,6 +48372,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -34054,6 +48393,7 @@ export namespace Prisma {
     games?: MatchGameCreateNestedManyWithoutMatchInput
     pointHistory?: MatchPointCreateNestedManyWithoutMatchInput
     commands?: MatchCommandCreateNestedManyWithoutMatchInput
+    corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutTournamentFixtureInput = {
@@ -34068,6 +48408,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -34084,6 +48426,7 @@ export namespace Prisma {
     games?: MatchGameUncheckedCreateNestedManyWithoutMatchInput
     pointHistory?: MatchPointUncheckedCreateNestedManyWithoutMatchInput
     commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
+    corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutTournamentFixtureInput = {
@@ -34113,6 +48456,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFieldUpdateOperationsInput | Date | string
     format?: EnumTournamentFormatFieldUpdateOperationsInput | $Enums.TournamentFormat
     status?: EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     maxParticipants?: IntFieldUpdateOperationsInput | number
     minParticipants?: IntFieldUpdateOperationsInput | number
     bestOf?: IntFieldUpdateOperationsInput | number
@@ -34142,6 +48487,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFieldUpdateOperationsInput | Date | string
     format?: EnumTournamentFormatFieldUpdateOperationsInput | $Enums.TournamentFormat
     status?: EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     maxParticipants?: IntFieldUpdateOperationsInput | number
     minParticipants?: IntFieldUpdateOperationsInput | number
     bestOf?: IntFieldUpdateOperationsInput | number
@@ -34205,6 +48552,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -34230,6 +48582,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTournamentFixturesAsPlayer1Input = {
@@ -34239,6 +48600,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -34264,6 +48630,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUpsertWithoutTournamentFixturesAsPlayer2Input = {
@@ -34284,6 +48659,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -34309,6 +48689,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTournamentFixturesAsPlayer2Input = {
@@ -34318,6 +48707,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -34343,6 +48737,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUpsertWithoutTournamentFixturesWonInput = {
@@ -34363,6 +48766,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -34388,6 +48796,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTournamentFixturesWonInput = {
@@ -34397,6 +48814,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -34422,6 +48844,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUpsertWithoutTournamentFixturesLostInput = {
@@ -34442,6 +48873,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -34467,6 +48903,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
     tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTournamentFixturesLostInput = {
@@ -34476,6 +48921,11 @@ export namespace Prisma {
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -34501,6 +48951,15 @@ export namespace Prisma {
     tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
     tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
     tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type MatchUpsertWithoutTournamentFixtureInput = {
@@ -34523,6 +48982,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -34542,6 +49003,7 @@ export namespace Prisma {
     games?: MatchGameUpdateManyWithoutMatchNestedInput
     pointHistory?: MatchPointUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUpdateManyWithoutMatchNestedInput
+    corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutTournamentFixtureInput = {
@@ -34556,6 +49018,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -34572,6 +49036,1928 @@ export namespace Prisma {
     games?: MatchGameUncheckedUpdateManyWithoutMatchNestedInput
     pointHistory?: MatchPointUncheckedUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
+    corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
+  }
+
+  export type UserCreateWithoutAuditLogsInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserUncheckedCreateWithoutAuditLogsInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointUncheckedCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointUncheckedCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointUncheckedCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointUncheckedCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandUncheckedCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentUncheckedCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantUncheckedCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserCreateOrConnectWithoutAuditLogsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAuditLogsInput, UserUncheckedCreateWithoutAuditLogsInput>
+  }
+
+  export type UserCreateWithoutAuditLogsAsTargetInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserUncheckedCreateWithoutAuditLogsAsTargetInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointUncheckedCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointUncheckedCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointUncheckedCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointUncheckedCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandUncheckedCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentUncheckedCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantUncheckedCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserCreateOrConnectWithoutAuditLogsAsTargetInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAuditLogsAsTargetInput, UserUncheckedCreateWithoutAuditLogsAsTargetInput>
+  }
+
+  export type UserUpsertWithoutAuditLogsInput = {
+    update: XOR<UserUpdateWithoutAuditLogsInput, UserUncheckedUpdateWithoutAuditLogsInput>
+    create: XOR<UserCreateWithoutAuditLogsInput, UserUncheckedCreateWithoutAuditLogsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAuditLogsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAuditLogsInput, UserUncheckedUpdateWithoutAuditLogsInput>
+  }
+
+  export type UserUpdateWithoutAuditLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAuditLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUncheckedUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUncheckedUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUncheckedUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUncheckedUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUncheckedUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUncheckedUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUncheckedUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUpsertWithoutAuditLogsAsTargetInput = {
+    update: XOR<UserUpdateWithoutAuditLogsAsTargetInput, UserUncheckedUpdateWithoutAuditLogsAsTargetInput>
+    create: XOR<UserCreateWithoutAuditLogsAsTargetInput, UserUncheckedCreateWithoutAuditLogsAsTargetInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAuditLogsAsTargetInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAuditLogsAsTargetInput, UserUncheckedUpdateWithoutAuditLogsAsTargetInput>
+  }
+
+  export type UserUpdateWithoutAuditLogsAsTargetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAuditLogsAsTargetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUncheckedUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUncheckedUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUncheckedUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUncheckedUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUncheckedUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUncheckedUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUncheckedUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserCreateWithoutReportsInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserUncheckedCreateWithoutReportsInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointUncheckedCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointUncheckedCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointUncheckedCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointUncheckedCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandUncheckedCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentUncheckedCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantUncheckedCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserCreateOrConnectWithoutReportsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutReportsInput, UserUncheckedCreateWithoutReportsInput>
+  }
+
+  export type UserCreateWithoutReportsResolvedInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserUncheckedCreateWithoutReportsResolvedInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointUncheckedCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointUncheckedCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointUncheckedCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointUncheckedCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandUncheckedCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentUncheckedCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantUncheckedCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserCreateOrConnectWithoutReportsResolvedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutReportsResolvedInput, UserUncheckedCreateWithoutReportsResolvedInput>
+  }
+
+  export type ReportNoteCreateWithoutReportInput = {
+    id?: string
+    body: string
+    createdAt?: Date | string
+    admin: UserCreateNestedOneWithoutReportNotesInput
+  }
+
+  export type ReportNoteUncheckedCreateWithoutReportInput = {
+    id?: string
+    adminId: string
+    body: string
+    createdAt?: Date | string
+  }
+
+  export type ReportNoteCreateOrConnectWithoutReportInput = {
+    where: ReportNoteWhereUniqueInput
+    create: XOR<ReportNoteCreateWithoutReportInput, ReportNoteUncheckedCreateWithoutReportInput>
+  }
+
+  export type ReportNoteCreateManyReportInputEnvelope = {
+    data: ReportNoteCreateManyReportInput | ReportNoteCreateManyReportInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ReportStatusChangeCreateWithoutReportInput = {
+    id?: string
+    fromStatus: $Enums.ReportStatus
+    toStatus: $Enums.ReportStatus
+    adminId: string
+    reason?: string | null
+    createdAt?: Date | string
+  }
+
+  export type ReportStatusChangeUncheckedCreateWithoutReportInput = {
+    id?: string
+    fromStatus: $Enums.ReportStatus
+    toStatus: $Enums.ReportStatus
+    adminId: string
+    reason?: string | null
+    createdAt?: Date | string
+  }
+
+  export type ReportStatusChangeCreateOrConnectWithoutReportInput = {
+    where: ReportStatusChangeWhereUniqueInput
+    create: XOR<ReportStatusChangeCreateWithoutReportInput, ReportStatusChangeUncheckedCreateWithoutReportInput>
+  }
+
+  export type ReportStatusChangeCreateManyReportInputEnvelope = {
+    data: ReportStatusChangeCreateManyReportInput | ReportStatusChangeCreateManyReportInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutReportsInput = {
+    update: XOR<UserUpdateWithoutReportsInput, UserUncheckedUpdateWithoutReportsInput>
+    create: XOR<UserCreateWithoutReportsInput, UserUncheckedCreateWithoutReportsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutReportsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutReportsInput, UserUncheckedUpdateWithoutReportsInput>
+  }
+
+  export type UserUpdateWithoutReportsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutReportsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUncheckedUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUncheckedUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUncheckedUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUncheckedUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUncheckedUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUncheckedUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUncheckedUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUpsertWithoutReportsResolvedInput = {
+    update: XOR<UserUpdateWithoutReportsResolvedInput, UserUncheckedUpdateWithoutReportsResolvedInput>
+    create: XOR<UserCreateWithoutReportsResolvedInput, UserUncheckedCreateWithoutReportsResolvedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutReportsResolvedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutReportsResolvedInput, UserUncheckedUpdateWithoutReportsResolvedInput>
+  }
+
+  export type UserUpdateWithoutReportsResolvedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutReportsResolvedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUncheckedUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUncheckedUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUncheckedUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUncheckedUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUncheckedUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUncheckedUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUncheckedUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type ReportNoteUpsertWithWhereUniqueWithoutReportInput = {
+    where: ReportNoteWhereUniqueInput
+    update: XOR<ReportNoteUpdateWithoutReportInput, ReportNoteUncheckedUpdateWithoutReportInput>
+    create: XOR<ReportNoteCreateWithoutReportInput, ReportNoteUncheckedCreateWithoutReportInput>
+  }
+
+  export type ReportNoteUpdateWithWhereUniqueWithoutReportInput = {
+    where: ReportNoteWhereUniqueInput
+    data: XOR<ReportNoteUpdateWithoutReportInput, ReportNoteUncheckedUpdateWithoutReportInput>
+  }
+
+  export type ReportNoteUpdateManyWithWhereWithoutReportInput = {
+    where: ReportNoteScalarWhereInput
+    data: XOR<ReportNoteUpdateManyMutationInput, ReportNoteUncheckedUpdateManyWithoutReportInput>
+  }
+
+  export type ReportStatusChangeUpsertWithWhereUniqueWithoutReportInput = {
+    where: ReportStatusChangeWhereUniqueInput
+    update: XOR<ReportStatusChangeUpdateWithoutReportInput, ReportStatusChangeUncheckedUpdateWithoutReportInput>
+    create: XOR<ReportStatusChangeCreateWithoutReportInput, ReportStatusChangeUncheckedCreateWithoutReportInput>
+  }
+
+  export type ReportStatusChangeUpdateWithWhereUniqueWithoutReportInput = {
+    where: ReportStatusChangeWhereUniqueInput
+    data: XOR<ReportStatusChangeUpdateWithoutReportInput, ReportStatusChangeUncheckedUpdateWithoutReportInput>
+  }
+
+  export type ReportStatusChangeUpdateManyWithWhereWithoutReportInput = {
+    where: ReportStatusChangeScalarWhereInput
+    data: XOR<ReportStatusChangeUpdateManyMutationInput, ReportStatusChangeUncheckedUpdateManyWithoutReportInput>
+  }
+
+  export type ReportStatusChangeScalarWhereInput = {
+    AND?: ReportStatusChangeScalarWhereInput | ReportStatusChangeScalarWhereInput[]
+    OR?: ReportStatusChangeScalarWhereInput[]
+    NOT?: ReportStatusChangeScalarWhereInput | ReportStatusChangeScalarWhereInput[]
+    id?: StringFilter<"ReportStatusChange"> | string
+    reportId?: StringFilter<"ReportStatusChange"> | string
+    fromStatus?: EnumReportStatusFilter<"ReportStatusChange"> | $Enums.ReportStatus
+    toStatus?: EnumReportStatusFilter<"ReportStatusChange"> | $Enums.ReportStatus
+    adminId?: StringFilter<"ReportStatusChange"> | string
+    reason?: StringNullableFilter<"ReportStatusChange"> | string | null
+    createdAt?: DateTimeFilter<"ReportStatusChange"> | Date | string
+  }
+
+  export type UserReportCreateWithoutNotesInput = {
+    id?: string
+    category: $Enums.ReportCategory
+    targetType: $Enums.ReportTargetType
+    targetId?: string | null
+    description: string
+    status?: $Enums.ReportStatus
+    resolution?: string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reporter: UserCreateNestedOneWithoutReportsInput
+    resolvedBy?: UserCreateNestedOneWithoutReportsResolvedInput
+    statusHistory?: ReportStatusChangeCreateNestedManyWithoutReportInput
+  }
+
+  export type UserReportUncheckedCreateWithoutNotesInput = {
+    id?: string
+    reporterId: string
+    category: $Enums.ReportCategory
+    targetType: $Enums.ReportTargetType
+    targetId?: string | null
+    description: string
+    status?: $Enums.ReportStatus
+    resolution?: string | null
+    resolvedById?: string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    statusHistory?: ReportStatusChangeUncheckedCreateNestedManyWithoutReportInput
+  }
+
+  export type UserReportCreateOrConnectWithoutNotesInput = {
+    where: UserReportWhereUniqueInput
+    create: XOR<UserReportCreateWithoutNotesInput, UserReportUncheckedCreateWithoutNotesInput>
+  }
+
+  export type UserCreateWithoutReportNotesInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserUncheckedCreateWithoutReportNotesInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointUncheckedCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointUncheckedCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointUncheckedCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointUncheckedCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandUncheckedCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentUncheckedCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantUncheckedCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserCreateOrConnectWithoutReportNotesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutReportNotesInput, UserUncheckedCreateWithoutReportNotesInput>
+  }
+
+  export type UserReportUpsertWithoutNotesInput = {
+    update: XOR<UserReportUpdateWithoutNotesInput, UserReportUncheckedUpdateWithoutNotesInput>
+    create: XOR<UserReportCreateWithoutNotesInput, UserReportUncheckedCreateWithoutNotesInput>
+    where?: UserReportWhereInput
+  }
+
+  export type UserReportUpdateToOneWithWhereWithoutNotesInput = {
+    where?: UserReportWhereInput
+    data: XOR<UserReportUpdateWithoutNotesInput, UserReportUncheckedUpdateWithoutNotesInput>
+  }
+
+  export type UserReportUpdateWithoutNotesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumReportCategoryFieldUpdateOperationsInput | $Enums.ReportCategory
+    targetType?: EnumReportTargetTypeFieldUpdateOperationsInput | $Enums.ReportTargetType
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reporter?: UserUpdateOneRequiredWithoutReportsNestedInput
+    resolvedBy?: UserUpdateOneWithoutReportsResolvedNestedInput
+    statusHistory?: ReportStatusChangeUpdateManyWithoutReportNestedInput
+  }
+
+  export type UserReportUncheckedUpdateWithoutNotesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reporterId?: StringFieldUpdateOperationsInput | string
+    category?: EnumReportCategoryFieldUpdateOperationsInput | $Enums.ReportCategory
+    targetType?: EnumReportTargetTypeFieldUpdateOperationsInput | $Enums.ReportTargetType
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedById?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    statusHistory?: ReportStatusChangeUncheckedUpdateManyWithoutReportNestedInput
+  }
+
+  export type UserUpsertWithoutReportNotesInput = {
+    update: XOR<UserUpdateWithoutReportNotesInput, UserUncheckedUpdateWithoutReportNotesInput>
+    create: XOR<UserCreateWithoutReportNotesInput, UserUncheckedCreateWithoutReportNotesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutReportNotesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutReportNotesInput, UserUncheckedUpdateWithoutReportNotesInput>
+  }
+
+  export type UserUpdateWithoutReportNotesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutReportNotesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUncheckedUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUncheckedUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUncheckedUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUncheckedUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUncheckedUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUncheckedUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUncheckedUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserReportCreateWithoutStatusHistoryInput = {
+    id?: string
+    category: $Enums.ReportCategory
+    targetType: $Enums.ReportTargetType
+    targetId?: string | null
+    description: string
+    status?: $Enums.ReportStatus
+    resolution?: string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reporter: UserCreateNestedOneWithoutReportsInput
+    resolvedBy?: UserCreateNestedOneWithoutReportsResolvedInput
+    notes?: ReportNoteCreateNestedManyWithoutReportInput
+  }
+
+  export type UserReportUncheckedCreateWithoutStatusHistoryInput = {
+    id?: string
+    reporterId: string
+    category: $Enums.ReportCategory
+    targetType: $Enums.ReportTargetType
+    targetId?: string | null
+    description: string
+    status?: $Enums.ReportStatus
+    resolution?: string | null
+    resolvedById?: string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    notes?: ReportNoteUncheckedCreateNestedManyWithoutReportInput
+  }
+
+  export type UserReportCreateOrConnectWithoutStatusHistoryInput = {
+    where: UserReportWhereUniqueInput
+    create: XOR<UserReportCreateWithoutStatusHistoryInput, UserReportUncheckedCreateWithoutStatusHistoryInput>
+  }
+
+  export type UserReportUpsertWithoutStatusHistoryInput = {
+    update: XOR<UserReportUpdateWithoutStatusHistoryInput, UserReportUncheckedUpdateWithoutStatusHistoryInput>
+    create: XOR<UserReportCreateWithoutStatusHistoryInput, UserReportUncheckedCreateWithoutStatusHistoryInput>
+    where?: UserReportWhereInput
+  }
+
+  export type UserReportUpdateToOneWithWhereWithoutStatusHistoryInput = {
+    where?: UserReportWhereInput
+    data: XOR<UserReportUpdateWithoutStatusHistoryInput, UserReportUncheckedUpdateWithoutStatusHistoryInput>
+  }
+
+  export type UserReportUpdateWithoutStatusHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumReportCategoryFieldUpdateOperationsInput | $Enums.ReportCategory
+    targetType?: EnumReportTargetTypeFieldUpdateOperationsInput | $Enums.ReportTargetType
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reporter?: UserUpdateOneRequiredWithoutReportsNestedInput
+    resolvedBy?: UserUpdateOneWithoutReportsResolvedNestedInput
+    notes?: ReportNoteUpdateManyWithoutReportNestedInput
+  }
+
+  export type UserReportUncheckedUpdateWithoutStatusHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reporterId?: StringFieldUpdateOperationsInput | string
+    category?: EnumReportCategoryFieldUpdateOperationsInput | $Enums.ReportCategory
+    targetType?: EnumReportTargetTypeFieldUpdateOperationsInput | $Enums.ReportTargetType
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedById?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    notes?: ReportNoteUncheckedUpdateManyWithoutReportNestedInput
+  }
+
+  export type UserCreateWithoutModerationActionsInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserUncheckedCreateWithoutModerationActionsInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointUncheckedCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointUncheckedCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointUncheckedCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointUncheckedCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandUncheckedCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentUncheckedCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantUncheckedCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserCreateOrConnectWithoutModerationActionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutModerationActionsInput, UserUncheckedCreateWithoutModerationActionsInput>
+  }
+
+  export type UserCreateWithoutModerationActionsReceivedInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserUncheckedCreateWithoutModerationActionsReceivedInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointUncheckedCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointUncheckedCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointUncheckedCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointUncheckedCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandUncheckedCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentUncheckedCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantUncheckedCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserCreateOrConnectWithoutModerationActionsReceivedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutModerationActionsReceivedInput, UserUncheckedCreateWithoutModerationActionsReceivedInput>
+  }
+
+  export type UserUpsertWithoutModerationActionsInput = {
+    update: XOR<UserUpdateWithoutModerationActionsInput, UserUncheckedUpdateWithoutModerationActionsInput>
+    create: XOR<UserCreateWithoutModerationActionsInput, UserUncheckedCreateWithoutModerationActionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutModerationActionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutModerationActionsInput, UserUncheckedUpdateWithoutModerationActionsInput>
+  }
+
+  export type UserUpdateWithoutModerationActionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutModerationActionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUncheckedUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUncheckedUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUncheckedUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUncheckedUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUncheckedUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUncheckedUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUncheckedUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUpsertWithoutModerationActionsReceivedInput = {
+    update: XOR<UserUpdateWithoutModerationActionsReceivedInput, UserUncheckedUpdateWithoutModerationActionsReceivedInput>
+    create: XOR<UserCreateWithoutModerationActionsReceivedInput, UserUncheckedCreateWithoutModerationActionsReceivedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutModerationActionsReceivedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutModerationActionsReceivedInput, UserUncheckedUpdateWithoutModerationActionsReceivedInput>
+  }
+
+  export type UserUpdateWithoutModerationActionsReceivedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutModerationActionsReceivedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUncheckedUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUncheckedUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUncheckedUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUncheckedUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUncheckedUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUncheckedUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUncheckedUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserCreateWithoutNotificationsInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserUncheckedCreateWithoutNotificationsInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointUncheckedCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointUncheckedCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointUncheckedCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointUncheckedCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandUncheckedCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentUncheckedCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantUncheckedCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserCreateOrConnectWithoutNotificationsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+  }
+
+  export type UserUpsertWithoutNotificationsInput = {
+    update: XOR<UserUpdateWithoutNotificationsInput, UserUncheckedUpdateWithoutNotificationsInput>
+    create: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutNotificationsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutNotificationsInput, UserUncheckedUpdateWithoutNotificationsInput>
+  }
+
+  export type UserUpdateWithoutNotificationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutNotificationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUncheckedUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUncheckedUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUncheckedUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUncheckedUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUncheckedUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUncheckedUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUncheckedUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type SessionCreateManyUserInput = {
@@ -34619,6 +51005,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -34645,6 +51033,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -34671,6 +51061,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -34698,6 +51090,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -34724,6 +51118,8 @@ export namespace Prisma {
     location?: string | null
     notes?: string | null
     status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     abandonedAt?: Date | string | null
@@ -34849,6 +51245,8 @@ export namespace Prisma {
     registrationDeadline: Date | string
     format: $Enums.TournamentFormat
     status?: $Enums.TournamentStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     maxParticipants: number
     minParticipants?: number
     bestOf?: number
@@ -34875,6 +51273,8 @@ export namespace Prisma {
     registrationDeadline: Date | string
     format: $Enums.TournamentFormat
     status?: $Enums.TournamentStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     maxParticipants: number
     minParticipants?: number
     bestOf?: number
@@ -34900,6 +51300,8 @@ export namespace Prisma {
     registrationDeadline: Date | string
     format: $Enums.TournamentFormat
     status?: $Enums.TournamentStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
     maxParticipants: number
     minParticipants?: number
     bestOf?: number
@@ -34998,6 +51400,108 @@ export namespace Prisma {
     resultProcessedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type AdminAuditLogCreateManyAdminInput = {
+    id?: string
+    action: $Enums.AdminAuditAction
+    targetType: string
+    targetId?: string | null
+    targetUserId?: string | null
+    previousValue?: string | null
+    newValue?: string | null
+    reason?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type AdminAuditLogCreateManyTargetUserInput = {
+    id?: string
+    adminId: string
+    action: $Enums.AdminAuditAction
+    targetType: string
+    targetId?: string | null
+    previousValue?: string | null
+    newValue?: string | null
+    reason?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type UserReportCreateManyReporterInput = {
+    id?: string
+    category: $Enums.ReportCategory
+    targetType: $Enums.ReportTargetType
+    targetId?: string | null
+    description: string
+    status?: $Enums.ReportStatus
+    resolution?: string | null
+    resolvedById?: string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type UserReportCreateManyResolvedByInput = {
+    id?: string
+    reporterId: string
+    category: $Enums.ReportCategory
+    targetType: $Enums.ReportTargetType
+    targetId?: string | null
+    description: string
+    status?: $Enums.ReportStatus
+    resolution?: string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ModerationActionCreateManyAdminInput = {
+    id?: string
+    userId: string
+    type: $Enums.ModerationActionType
+    reason: string
+    startsAt?: Date | string
+    endsAt?: Date | string | null
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type ModerationActionCreateManyUserInput = {
+    id?: string
+    adminId: string
+    type: $Enums.ModerationActionType
+    reason: string
+    startsAt?: Date | string
+    endsAt?: Date | string | null
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationCreateManyUserInput = {
+    id?: string
+    type: $Enums.NotificationType
+    title: string
+    body: string
+    link?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type MatchCorrectionCreateManyAdminInput = {
+    id?: string
+    matchId: string
+    reason: string
+    previousResult: string
+    newResult: string
+    createdAt?: Date | string
+  }
+
+  export type ReportNoteCreateManyAdminInput = {
+    id?: string
+    reportId: string
+    body: string
+    createdAt?: Date | string
   }
 
   export type SessionUpdateWithoutUserInput = {
@@ -35111,6 +51615,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -35130,6 +51636,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutCreatedByInput = {
@@ -35143,6 +51650,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -35160,6 +51669,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUncheckedUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateManyWithoutCreatedByInput = {
@@ -35173,6 +51683,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -35197,6 +51709,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -35216,6 +51730,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutPlayer1Input = {
@@ -35229,6 +51744,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -35246,6 +51763,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUncheckedUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateManyWithoutPlayer1Input = {
@@ -35259,6 +51777,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -35283,6 +51803,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -35302,6 +51824,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutPlayer2Input = {
@@ -35315,6 +51838,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -35332,6 +51857,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUncheckedUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateManyWithoutPlayer2Input = {
@@ -35345,6 +51871,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -35369,6 +51897,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -35388,6 +51918,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutWinnerInput = {
@@ -35402,6 +51933,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -35418,6 +51951,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUncheckedUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateManyWithoutWinnerInput = {
@@ -35432,6 +51966,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -35455,6 +51991,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -35474,6 +52012,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutLoserInput = {
@@ -35488,6 +52027,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -35504,6 +52045,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUncheckedUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateManyWithoutLoserInput = {
@@ -35518,6 +52060,8 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -35847,6 +52391,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFieldUpdateOperationsInput | Date | string
     format?: EnumTournamentFormatFieldUpdateOperationsInput | $Enums.TournamentFormat
     status?: EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     maxParticipants?: IntFieldUpdateOperationsInput | number
     minParticipants?: IntFieldUpdateOperationsInput | number
     bestOf?: IntFieldUpdateOperationsInput | number
@@ -35875,6 +52421,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFieldUpdateOperationsInput | Date | string
     format?: EnumTournamentFormatFieldUpdateOperationsInput | $Enums.TournamentFormat
     status?: EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     maxParticipants?: IntFieldUpdateOperationsInput | number
     minParticipants?: IntFieldUpdateOperationsInput | number
     bestOf?: IntFieldUpdateOperationsInput | number
@@ -35903,6 +52451,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFieldUpdateOperationsInput | Date | string
     format?: EnumTournamentFormatFieldUpdateOperationsInput | $Enums.TournamentFormat
     status?: EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     maxParticipants?: IntFieldUpdateOperationsInput | number
     minParticipants?: IntFieldUpdateOperationsInput | number
     bestOf?: IntFieldUpdateOperationsInput | number
@@ -35928,6 +52478,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFieldUpdateOperationsInput | Date | string
     format?: EnumTournamentFormatFieldUpdateOperationsInput | $Enums.TournamentFormat
     status?: EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     maxParticipants?: IntFieldUpdateOperationsInput | number
     minParticipants?: IntFieldUpdateOperationsInput | number
     bestOf?: IntFieldUpdateOperationsInput | number
@@ -35957,6 +52509,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFieldUpdateOperationsInput | Date | string
     format?: EnumTournamentFormatFieldUpdateOperationsInput | $Enums.TournamentFormat
     status?: EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     maxParticipants?: IntFieldUpdateOperationsInput | number
     minParticipants?: IntFieldUpdateOperationsInput | number
     bestOf?: IntFieldUpdateOperationsInput | number
@@ -35985,6 +52539,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFieldUpdateOperationsInput | Date | string
     format?: EnumTournamentFormatFieldUpdateOperationsInput | $Enums.TournamentFormat
     status?: EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     maxParticipants?: IntFieldUpdateOperationsInput | number
     minParticipants?: IntFieldUpdateOperationsInput | number
     bestOf?: IntFieldUpdateOperationsInput | number
@@ -36009,6 +52565,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFieldUpdateOperationsInput | Date | string
     format?: EnumTournamentFormatFieldUpdateOperationsInput | $Enums.TournamentFormat
     status?: EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     maxParticipants?: IntFieldUpdateOperationsInput | number
     minParticipants?: IntFieldUpdateOperationsInput | number
     bestOf?: IntFieldUpdateOperationsInput | number
@@ -36038,6 +52596,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFieldUpdateOperationsInput | Date | string
     format?: EnumTournamentFormatFieldUpdateOperationsInput | $Enums.TournamentFormat
     status?: EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     maxParticipants?: IntFieldUpdateOperationsInput | number
     minParticipants?: IntFieldUpdateOperationsInput | number
     bestOf?: IntFieldUpdateOperationsInput | number
@@ -36066,6 +52626,8 @@ export namespace Prisma {
     registrationDeadline?: DateTimeFieldUpdateOperationsInput | Date | string
     format?: EnumTournamentFormatFieldUpdateOperationsInput | $Enums.TournamentFormat
     status?: EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
     maxParticipants?: IntFieldUpdateOperationsInput | number
     minParticipants?: IntFieldUpdateOperationsInput | number
     bestOf?: IntFieldUpdateOperationsInput | number
@@ -36340,6 +52902,320 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AdminAuditLogUpdateWithoutAdminInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: EnumAdminAuditActionFieldUpdateOperationsInput | $Enums.AdminAuditAction
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    previousValue?: NullableStringFieldUpdateOperationsInput | string | null
+    newValue?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    targetUser?: UserUpdateOneWithoutAuditLogsAsTargetNestedInput
+  }
+
+  export type AdminAuditLogUncheckedUpdateWithoutAdminInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: EnumAdminAuditActionFieldUpdateOperationsInput | $Enums.AdminAuditAction
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    targetUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    previousValue?: NullableStringFieldUpdateOperationsInput | string | null
+    newValue?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AdminAuditLogUncheckedUpdateManyWithoutAdminInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: EnumAdminAuditActionFieldUpdateOperationsInput | $Enums.AdminAuditAction
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    targetUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    previousValue?: NullableStringFieldUpdateOperationsInput | string | null
+    newValue?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AdminAuditLogUpdateWithoutTargetUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: EnumAdminAuditActionFieldUpdateOperationsInput | $Enums.AdminAuditAction
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    previousValue?: NullableStringFieldUpdateOperationsInput | string | null
+    newValue?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin?: UserUpdateOneRequiredWithoutAuditLogsNestedInput
+  }
+
+  export type AdminAuditLogUncheckedUpdateWithoutTargetUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminId?: StringFieldUpdateOperationsInput | string
+    action?: EnumAdminAuditActionFieldUpdateOperationsInput | $Enums.AdminAuditAction
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    previousValue?: NullableStringFieldUpdateOperationsInput | string | null
+    newValue?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AdminAuditLogUncheckedUpdateManyWithoutTargetUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminId?: StringFieldUpdateOperationsInput | string
+    action?: EnumAdminAuditActionFieldUpdateOperationsInput | $Enums.AdminAuditAction
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    previousValue?: NullableStringFieldUpdateOperationsInput | string | null
+    newValue?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserReportUpdateWithoutReporterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumReportCategoryFieldUpdateOperationsInput | $Enums.ReportCategory
+    targetType?: EnumReportTargetTypeFieldUpdateOperationsInput | $Enums.ReportTargetType
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedBy?: UserUpdateOneWithoutReportsResolvedNestedInput
+    notes?: ReportNoteUpdateManyWithoutReportNestedInput
+    statusHistory?: ReportStatusChangeUpdateManyWithoutReportNestedInput
+  }
+
+  export type UserReportUncheckedUpdateWithoutReporterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumReportCategoryFieldUpdateOperationsInput | $Enums.ReportCategory
+    targetType?: EnumReportTargetTypeFieldUpdateOperationsInput | $Enums.ReportTargetType
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedById?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    notes?: ReportNoteUncheckedUpdateManyWithoutReportNestedInput
+    statusHistory?: ReportStatusChangeUncheckedUpdateManyWithoutReportNestedInput
+  }
+
+  export type UserReportUncheckedUpdateManyWithoutReporterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumReportCategoryFieldUpdateOperationsInput | $Enums.ReportCategory
+    targetType?: EnumReportTargetTypeFieldUpdateOperationsInput | $Enums.ReportTargetType
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedById?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserReportUpdateWithoutResolvedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumReportCategoryFieldUpdateOperationsInput | $Enums.ReportCategory
+    targetType?: EnumReportTargetTypeFieldUpdateOperationsInput | $Enums.ReportTargetType
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reporter?: UserUpdateOneRequiredWithoutReportsNestedInput
+    notes?: ReportNoteUpdateManyWithoutReportNestedInput
+    statusHistory?: ReportStatusChangeUpdateManyWithoutReportNestedInput
+  }
+
+  export type UserReportUncheckedUpdateWithoutResolvedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reporterId?: StringFieldUpdateOperationsInput | string
+    category?: EnumReportCategoryFieldUpdateOperationsInput | $Enums.ReportCategory
+    targetType?: EnumReportTargetTypeFieldUpdateOperationsInput | $Enums.ReportTargetType
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    notes?: ReportNoteUncheckedUpdateManyWithoutReportNestedInput
+    statusHistory?: ReportStatusChangeUncheckedUpdateManyWithoutReportNestedInput
+  }
+
+  export type UserReportUncheckedUpdateManyWithoutResolvedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reporterId?: StringFieldUpdateOperationsInput | string
+    category?: EnumReportCategoryFieldUpdateOperationsInput | $Enums.ReportCategory
+    targetType?: EnumReportTargetTypeFieldUpdateOperationsInput | $Enums.ReportTargetType
+    targetId?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ModerationActionUpdateWithoutAdminInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumModerationActionTypeFieldUpdateOperationsInput | $Enums.ModerationActionType
+    reason?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutModerationActionsReceivedNestedInput
+  }
+
+  export type ModerationActionUncheckedUpdateWithoutAdminInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    type?: EnumModerationActionTypeFieldUpdateOperationsInput | $Enums.ModerationActionType
+    reason?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ModerationActionUncheckedUpdateManyWithoutAdminInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    type?: EnumModerationActionTypeFieldUpdateOperationsInput | $Enums.ModerationActionType
+    reason?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ModerationActionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumModerationActionTypeFieldUpdateOperationsInput | $Enums.ModerationActionType
+    reason?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin?: UserUpdateOneRequiredWithoutModerationActionsNestedInput
+  }
+
+  export type ModerationActionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminId?: StringFieldUpdateOperationsInput | string
+    type?: EnumModerationActionTypeFieldUpdateOperationsInput | $Enums.ModerationActionType
+    reason?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ModerationActionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminId?: StringFieldUpdateOperationsInput | string
+    type?: EnumModerationActionTypeFieldUpdateOperationsInput | $Enums.ModerationActionType
+    reason?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatchCorrectionUpdateWithoutAdminInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    previousResult?: StringFieldUpdateOperationsInput | string
+    newResult?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    match?: MatchUpdateOneRequiredWithoutCorrectionsNestedInput
+  }
+
+  export type MatchCorrectionUncheckedUpdateWithoutAdminInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matchId?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    previousResult?: StringFieldUpdateOperationsInput | string
+    newResult?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatchCorrectionUncheckedUpdateManyWithoutAdminInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matchId?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    previousResult?: StringFieldUpdateOperationsInput | string
+    newResult?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReportNoteUpdateWithoutAdminInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    report?: UserReportUpdateOneRequiredWithoutNotesNestedInput
+  }
+
+  export type ReportNoteUncheckedUpdateWithoutAdminInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportId?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReportNoteUncheckedUpdateManyWithoutAdminInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportId?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type MatchGameCreateManyMatchInput = {
     id?: string
     number: number
@@ -36374,6 +53250,15 @@ export namespace Prisma {
     requestId: string
     action: $Enums.MatchCommandAction
     actorId: string
+    createdAt?: Date | string
+  }
+
+  export type MatchCorrectionCreateManyMatchInput = {
+    id?: string
+    adminId: string
+    reason: string
+    previousResult: string
+    newResult: string
     createdAt?: Date | string
   }
 
@@ -36487,6 +53372,33 @@ export namespace Prisma {
     requestId?: StringFieldUpdateOperationsInput | string
     action?: EnumMatchCommandActionFieldUpdateOperationsInput | $Enums.MatchCommandAction
     actorId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatchCorrectionUpdateWithoutMatchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    previousResult?: StringFieldUpdateOperationsInput | string
+    newResult?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin?: UserUpdateOneRequiredWithoutMatchCorrectionsNestedInput
+  }
+
+  export type MatchCorrectionUncheckedUpdateWithoutMatchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminId?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    previousResult?: StringFieldUpdateOperationsInput | string
+    newResult?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatchCorrectionUncheckedUpdateManyWithoutMatchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminId?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    previousResult?: StringFieldUpdateOperationsInput | string
+    newResult?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -36786,6 +53698,70 @@ export namespace Prisma {
     resultProcessedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReportNoteCreateManyReportInput = {
+    id?: string
+    adminId: string
+    body: string
+    createdAt?: Date | string
+  }
+
+  export type ReportStatusChangeCreateManyReportInput = {
+    id?: string
+    fromStatus: $Enums.ReportStatus
+    toStatus: $Enums.ReportStatus
+    adminId: string
+    reason?: string | null
+    createdAt?: Date | string
+  }
+
+  export type ReportNoteUpdateWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin?: UserUpdateOneRequiredWithoutReportNotesNestedInput
+  }
+
+  export type ReportNoteUncheckedUpdateWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminId?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReportNoteUncheckedUpdateManyWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminId?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReportStatusChangeUpdateWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromStatus?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    toStatus?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    adminId?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReportStatusChangeUncheckedUpdateWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromStatus?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    toStatus?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    adminId?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReportStatusChangeUncheckedUpdateManyWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromStatus?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    toStatus?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    adminId?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

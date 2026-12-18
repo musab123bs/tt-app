@@ -7,6 +7,7 @@ import { useState, type RefObject } from "react";
 import { useRouter } from "next/navigation";
 
 import { authClient } from "@/lib/auth-client";
+import { AdminConsoleLink } from "@/components/admin/admin-console-link";
 
 type TopbarProps = {
   playerName: string;
@@ -103,6 +104,7 @@ export function Topbar({
               >
                 My profile
               </Link>
+              <AdminConsoleLink />
               <button
                 type="button"
                 onClick={handleLogout}

@@ -12,6 +12,18 @@ if (!prisma) {
   );
 }
 
+/**
+ * Emails that are allowed to hold the Super Admin role. The list is read from
+ * the environment on the server so a client can never assign itself the role.
+ */
+const superAdminEmails = new Set(
+  (process.env.SUPER_ADMIN_EMAILS ?? "")
+    .split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean),
+);
+
+
 export const auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
   baseURL: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
@@ -44,6 +56,11 @@ export const auth = betterAuth({
             create: { userId: user.id, fullName: user.name, level: "BEGINNER" },
             update: {},
           });
+
+          // Super Admin access is granted from server-side configuration only.
+          if (superAdminEmails.has(user.email.toLowerCase())) {
+            await prisma.user.update({ where: { id: user.id }, data: { role: "SUPER_ADMIN" } });
+          }
         },
       },
     },

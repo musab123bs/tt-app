@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 
 import { auth } from "@/lib/auth";
+import { assertNotRestricted } from "@/lib/admin/moderation";
 import { getPrismaClient } from "@/lib/prisma";
 import { playerProfileSchema } from "@/lib/validators";
 
@@ -44,6 +45,12 @@ async function saveProfile(request: Request) {
   } catch {
     return NextResponse.json({ error: "Request body must be valid JSON." }, { status: 400 });
   }
+
+  const restriction = await assertNotRestricted(session.user.id, "Updating your profile");
+  if (!restriction.allowed) {
+    return NextResponse.json({ error: restriction.reason }, { status: 403 });
+  }
+
   const parsed = playerProfileSchema.safeParse(payload);
 
   if (!parsed.success) {

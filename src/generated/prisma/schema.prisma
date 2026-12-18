@@ -13,6 +13,14 @@ enum PlayerRole {
   ADMIN
   COACH
   SCORER
+  SUPER_ADMIN
+}
+
+enum UserAccountStatus {
+  ACTIVE
+  SUSPENDED
+  RESTRICTED
+  DELETED
 }
 
 enum PlayerLevel {
@@ -101,6 +109,71 @@ enum TournamentFixtureStatus {
   CANCELLED
 }
 
+enum AdminAuditAction {
+  USER_ROLE_CHANGED
+  USER_SUSPENDED
+  USER_REACTIVATED
+  USER_RESTRICTED
+  USER_DELETED
+  PLAYER_PROFILE_CORRECTED
+  MATCH_FLAGGED
+  MATCH_CANCELLED
+  MATCH_RESULT_CORRECTED
+  TOURNAMENT_FLAGGED
+  TOURNAMENT_CANCELLED
+  TOURNAMENT_CORRECTED
+  REPORT_STATUS_CHANGED
+  REPORT_NOTED
+  PLATFORM_SETTINGS_UPDATED
+  ADMIN_NOTIFICATION_SENT
+}
+
+enum ReportCategory {
+  INCORRECT_MATCH_RESULT
+  SUSPICIOUS_MATCH_ACTIVITY
+  INAPPROPRIATE_PROFILE
+  TOURNAMENT_DISPUTE
+  OTHER
+}
+
+enum ReportStatus {
+  PENDING
+  UNDER_REVIEW
+  RESOLVED
+  REJECTED
+}
+
+enum ReportTargetType {
+  MATCH
+  PLAYER
+  TOURNAMENT
+  PLATFORM
+}
+
+enum ModerationActionType {
+  SUSPENSION
+  RESTRICTION
+  REACTIVATION
+  DELETION
+}
+
+enum NotificationType {
+  NEW_REGISTRATION
+  NEW_REPORT
+  MATCH_DISPUTE
+  TOURNAMENT_REPORT
+  SUSPICIOUS_ACTIVITY
+  MODERATION_EVENT
+  SYSTEM_EVENT
+  ADMIN_NOTE
+}
+
+enum MatchReviewState {
+  NONE
+  UNDER_REVIEW
+  RESOLVED
+}
+
 model SystemSetting {
   id        String   @id @default(cuid())
   key       String   @unique
@@ -116,6 +189,11 @@ model User {
   emailVerified               Boolean                 @default(false)
   image                       String?
   role                        PlayerRole              @default(PLAYER)
+  status                      UserAccountStatus       @default(ACTIVE)
+  suspendedUntil              DateTime?
+  suspensionReason            String?
+  deletedAt                   DateTime?
+  lastActiveAt                DateTime?
   createdAt                   DateTime                @default(now())
   updatedAt                   DateTime                @updatedAt
   sessions                    Session[]
@@ -142,6 +220,15 @@ model User {
   tournamentFixturesAsPlayer2 TournamentFixture[]     @relation("TournamentFixturePlayer2")
   tournamentFixturesWon       TournamentFixture[]     @relation("TournamentFixtureWinner")
   tournamentFixturesLost      TournamentFixture[]     @relation("TournamentFixtureLoser")
+  auditLogs                   AdminAuditLog[]         @relation("AuditLogAdmin")
+  auditLogsAsTarget           AdminAuditLog[]         @relation("AuditLogTargetUser")
+  reports                     UserReport[]            @relation("ReportReporter")
+  reportsResolved             UserReport[]            @relation("ReportResolver")
+  moderationActions           ModerationAction[]      @relation("ModerationAdmin")
+  moderationActionsReceived   ModerationAction[]      @relation("ModerationTargetUser")
+  notifications               Notification[]
+  matchCorrections            MatchCorrection[]       @relation("MatchCorrectionAdmin")
+  reportNotes                 ReportNote[]            @relation("ReportNoteAdmin")
 }
 
 model Session {
@@ -223,6 +310,8 @@ model Match {
   location           String?
   notes              String?
   status             MatchStatus        @default(SCHEDULED)
+  reviewState        MatchReviewState   @default(NONE)
+  adminNote          String?
   startedAt          DateTime?
   completedAt        DateTime?
   abandonedAt        DateTime?
@@ -242,10 +331,28 @@ model Match {
   pointHistory       MatchPoint[]
   commands           MatchCommand[]
   tournamentFixture  TournamentFixture?
+  corrections        MatchCorrection[]
 
   @@index([player1Id, status, scheduledAt])
   @@index([player2Id, status, scheduledAt])
   @@index([winnerId, completedAt])
+  @@index([status, scheduledAt])
+  @@index([reviewState])
+}
+
+model MatchCorrection {
+  id             String   @id @default(cuid())
+  matchId        String
+  match          Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  adminId        String
+  admin          User     @relation("MatchCorrectionAdmin", fields: [adminId], references: [id], onDelete: Restrict)
+  reason         String
+  previousResult String
+  newResult      String
+  createdAt      DateTime @default(now())
+
+  @@index([matchId, createdAt])
+  @@index([adminId, createdAt])
 }
 
 model MatchGame {
@@ -324,6 +431,8 @@ model Tournament {
   registrationDeadline         DateTime
   format                       TournamentFormat
   status                       TournamentStatus        @default(DRAFT)
+  reviewState                  MatchReviewState        @default(NONE)
+  adminNote                    String?
   maxParticipants              Int
   minParticipants              Int                     @default(2)
   bestOf                       Int                     @default(5)
@@ -410,4 +519,105 @@ model TournamentFixture {
   @@index([tournamentId, status, scheduledAt])
   @@index([player1Id, status])
   @@index([player2Id, status])
+}
+
+model AdminAuditLog {
+  id            String           @id @default(cuid())
+  adminId       String
+  admin         User             @relation("AuditLogAdmin", fields: [adminId], references: [id], onDelete: Restrict)
+  action        AdminAuditAction
+  targetType    String
+  targetId      String?
+  targetUserId  String?
+  targetUser    User?            @relation("AuditLogTargetUser", fields: [targetUserId], references: [id], onDelete: SetNull)
+  previousValue String?
+  newValue      String?
+  reason        String?
+  metadata      Json?
+  createdAt     DateTime         @default(now())
+
+  @@index([adminId, createdAt])
+  @@index([action, createdAt])
+  @@index([targetType, targetId])
+  @@index([targetUserId, createdAt])
+}
+
+model UserReport {
+  id            String               @id @default(cuid())
+  reporterId    String
+  reporter      User                 @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: Restrict)
+  category      ReportCategory
+  targetType    ReportTargetType
+  targetId      String?
+  description   String
+  status        ReportStatus         @default(PENDING)
+  resolution    String?
+  resolvedById  String?
+  resolvedBy    User?                @relation("ReportResolver", fields: [resolvedById], references: [id], onDelete: SetNull)
+  resolvedAt    DateTime?
+  notes         ReportNote[]
+  statusHistory ReportStatusChange[]
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  @@index([status, createdAt])
+  @@index([targetType, targetId])
+  @@index([reporterId, createdAt])
+}
+
+model ReportNote {
+  id        String     @id @default(cuid())
+  reportId  String
+  report    UserReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  adminId   String
+  admin     User       @relation("ReportNoteAdmin", fields: [adminId], references: [id], onDelete: Restrict)
+  body      String
+  createdAt DateTime   @default(now())
+
+  @@index([reportId, createdAt])
+}
+
+model ReportStatusChange {
+  id         String       @id @default(cuid())
+  reportId   String
+  report     UserReport   @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  fromStatus ReportStatus
+  toStatus   ReportStatus
+  adminId    String
+  reason     String?
+  createdAt  DateTime     @default(now())
+
+  @@index([reportId, createdAt])
+}
+
+model ModerationAction {
+  id        String               @id @default(cuid())
+  adminId   String
+  admin     User                 @relation("ModerationAdmin", fields: [adminId], references: [id], onDelete: Restrict)
+  userId    String
+  user      User                 @relation("ModerationTargetUser", fields: [userId], references: [id], onDelete: Cascade)
+  type      ModerationActionType
+  reason    String
+  startsAt  DateTime             @default(now())
+  endsAt    DateTime?
+  revokedAt DateTime?
+  createdAt DateTime             @default(now())
+
+  @@index([userId, createdAt])
+  @@index([adminId, createdAt])
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String?
+  user      User?            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      NotificationType
+  title     String
+  body      String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  @@index([userId, createdAt])
+  @@index([type, createdAt])
 }
