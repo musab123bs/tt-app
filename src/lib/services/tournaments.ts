@@ -8,6 +8,7 @@ import {
   type TieBreakRule,
 } from "@/lib/tournaments/formats";
 import { getPrismaClient } from "@/lib/prisma";
+import { deleteLocalTournamentBannerByReference } from "@/lib/tournament-banner-storage";
 import { createTournamentFixtureMatch, forfeitTournamentParticipant } from "@/lib/services/tournament-match-sync";
 import type { z } from "zod";
 import { tournamentCreateSchema } from "@/lib/tournaments/validation";
@@ -289,6 +290,9 @@ export async function updateTournament(userId: string, tournamentId: string, inp
       ...(Array.isArray(input.tieBreakOrder) ? { tieBreakOrder: (input.tieBreakOrder as string[]).join(",") } : {}),
     },
   });
+  if (updated.bannerImage !== tournament.bannerImage) {
+    await deleteLocalTournamentBannerByReference(tournament.bannerImage);
+  }
   return updated;
 }
 

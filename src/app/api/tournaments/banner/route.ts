@@ -16,7 +16,28 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const formData = await request.formData();
+  // Reject oversized uploads before the body is buffered so a large file can
+  // never exhaust the request handler.
+  const declaredLength = Number(request.headers.get("content-length") ?? "0");
+
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_TOURNAMENT_BANNER_BYTES * 2) {
+    return NextResponse.json(
+      { error: "Banner size must be 5MB or less." },
+      { status: 400 },
+    );
+  }
+
+  let formData: FormData;
+
+  try {
+    formData = await request.formData();
+  } catch {
+    return NextResponse.json(
+      { error: "Send the banner as multipart form data." },
+      { status: 400 },
+    );
+  }
+
   const file = formData.get("file");
 
   if (!(file instanceof File)) {

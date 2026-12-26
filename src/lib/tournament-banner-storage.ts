@@ -48,6 +48,23 @@ export async function deleteLocalTournamentBanner(publicId: string) {
   }
 }
 
+export function localBannerFileNameFromReference(value: string | null | undefined) {
+  if (!value?.startsWith("/api/tournaments/banners/")) return null;
+  const fileName = value.slice("/api/tournaments/banners/".length);
+  return /^[0-9a-f-]{36}\.(png|jpg|webp)$/i.test(fileName) ? fileName : null;
+}
+
+export async function deleteLocalTournamentBannerByReference(value: string | null | undefined) {
+  const fileName = localBannerFileNameFromReference(value);
+  if (!fileName) return;
+
+  try {
+    await unlink(path.join(bannerDirectory, fileName));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+  }
+}
+
 export async function readLocalTournamentBanner(fileName: string) {
   if (!/^[0-9a-f-]{36}\.(png|jpg|webp)$/i.test(fileName)) return null;
 
