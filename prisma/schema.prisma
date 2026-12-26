@@ -126,6 +126,7 @@ enum AdminAuditAction {
   REPORT_NOTED
   PLATFORM_SETTINGS_UPDATED
   ADMIN_NOTIFICATION_SENT
+  ANNOUNCEMENT_PUBLISHED
 }
 
 enum ReportCategory {
@@ -166,6 +167,31 @@ enum NotificationType {
   MODERATION_EVENT
   SYSTEM_EVENT
   ADMIN_NOTE
+  MATCH_RESULT
+  MATCH_SCHEDULED
+  TOURNAMENT_UPDATE
+  REPORT_UPDATE
+  CHALLENGE_RECEIVED
+  CHALLENGE_UPDATED
+  NEW_FOLLOWER
+  ACHIEVEMENT_UNLOCKED
+  ANNOUNCEMENT
+}
+
+enum MatchChallengeStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  CANCELLED
+}
+
+enum AchievementCategory {
+  MATCHES
+  WINS
+  STREAK
+  POINTS
+  TOURNAMENT
+  SOCIAL
 }
 
 enum MatchReviewState {
@@ -227,6 +253,15 @@ model User {
   moderationActions           ModerationAction[]      @relation("ModerationAdmin")
   moderationActionsReceived   ModerationAction[]      @relation("ModerationTargetUser")
   notifications               Notification[]
+  notificationsActed          Notification[]          @relation("NotificationActor")
+  notificationPreference      NotificationPreference?
+  follows                     Follow[]                @relation("FollowFollower")
+  followers                   Follow[]                @relation("FollowFollowing")
+  challengesSent              MatchChallenge[]        @relation("ChallengeInviter")
+  challengesReceived          MatchChallenge[]        @relation("ChallengeInvitee")
+  achievements                UserAchievement[]
+  announcementsCreated        Announcement[]
+  matchChallenges             MatchChallenge[]
   matchCorrections            MatchCorrection[]       @relation("MatchCorrectionAdmin")
   reportNotes                 ReportNote[]            @relation("ReportNoteAdmin")
 }
@@ -332,6 +367,7 @@ model Match {
   commands           MatchCommand[]
   tournamentFixture  TournamentFixture?
   corrections        MatchCorrection[]
+  matchChallenges    MatchChallenge[]
 
   @@index([player1Id, status, scheduledAt])
   @@index([player2Id, status, scheduledAt])
@@ -611,13 +647,96 @@ model Notification {
   id        String           @id @default(cuid())
   userId    String?
   user      User?            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  actorId   String?
+  actor     User?            @relation("NotificationActor", fields: [actorId], references: [id], onDelete: SetNull)
   type      NotificationType
+  category  String           @default("SYSTEM")
   title     String
   body      String
   link      String?
+  metadata  Json?
   readAt    DateTime?
   createdAt DateTime         @default(now())
 
   @@index([userId, createdAt])
+  @@index([userId, category, createdAt])
   @@index([type, createdAt])
+}
+
+model Follow {
+  id          String   @id @default(cuid())
+  followerId  String
+  follower    User     @relation("FollowFollower", fields: [followerId], references: [id], onDelete: Cascade)
+  followingId String
+  following   User     @relation("FollowFollowing", fields: [followingId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+
+  @@unique([followerId, followingId])
+  @@index([followingId, createdAt])
+}
+
+model MatchChallenge {
+  id          String               @id @default(cuid())
+  inviterId   String
+  inviter     User                 @relation("ChallengeInviter", fields: [inviterId], references: [id], onDelete: Cascade)
+  inviteeId   String
+  invitee     User                 @relation("ChallengeInvitee", fields: [inviteeId], references: [id], onDelete: Cascade)
+  status      MatchChallengeStatus @default(PENDING)
+  message     String?
+  matchId     String?
+  match       Match?               @relation(fields: [matchId], references: [id], onDelete: SetNull)
+  respondedAt DateTime?
+  createdAt   DateTime             @default(now())
+  user        User?                @relation(fields: [userId], references: [id])
+  userId      String?
+
+  @@index([inviteeId, status, createdAt])
+  @@index([inviterId, status, createdAt])
+}
+
+model Achievement {
+  id          String              @id @default(cuid())
+  code        String              @unique
+  name        String
+  description String
+  category    AchievementCategory
+  targetValue Int                 @default(1)
+  sortOrder   Int                 @default(0)
+  createdAt   DateTime            @default(now())
+  unlocked    UserAchievement[]
+}
+
+model UserAchievement {
+  id            String      @id @default(cuid())
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievementId String
+  achievement   Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+  progress      Int         @default(0)
+  unlockedAt    DateTime?
+  createdAt     DateTime    @default(now())
+
+  @@unique([userId, achievementId])
+  @@index([userId, unlockedAt])
+}
+
+model NotificationPreference {
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  categories Json
+  updatedAt  DateTime @updatedAt
+}
+
+model Announcement {
+  id          String    @id @default(cuid())
+  title       String
+  body        String
+  createdById String
+  createdBy   User      @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  publishedAt DateTime  @default(now())
+  expiresAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([publishedAt])
 }

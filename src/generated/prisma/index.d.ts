@@ -118,6 +118,36 @@ export type ModerationAction = $Result.DefaultSelection<Prisma.$ModerationAction
  * 
  */
 export type Notification = $Result.DefaultSelection<Prisma.$NotificationPayload>
+/**
+ * Model Follow
+ * 
+ */
+export type Follow = $Result.DefaultSelection<Prisma.$FollowPayload>
+/**
+ * Model MatchChallenge
+ * 
+ */
+export type MatchChallenge = $Result.DefaultSelection<Prisma.$MatchChallengePayload>
+/**
+ * Model Achievement
+ * 
+ */
+export type Achievement = $Result.DefaultSelection<Prisma.$AchievementPayload>
+/**
+ * Model UserAchievement
+ * 
+ */
+export type UserAchievement = $Result.DefaultSelection<Prisma.$UserAchievementPayload>
+/**
+ * Model NotificationPreference
+ * 
+ */
+export type NotificationPreference = $Result.DefaultSelection<Prisma.$NotificationPreferencePayload>
+/**
+ * Model Announcement
+ * 
+ */
+export type Announcement = $Result.DefaultSelection<Prisma.$AnnouncementPayload>
 
 /**
  * Enums
@@ -285,7 +315,8 @@ export const AdminAuditAction: {
   REPORT_STATUS_CHANGED: 'REPORT_STATUS_CHANGED',
   REPORT_NOTED: 'REPORT_NOTED',
   PLATFORM_SETTINGS_UPDATED: 'PLATFORM_SETTINGS_UPDATED',
-  ADMIN_NOTIFICATION_SENT: 'ADMIN_NOTIFICATION_SENT'
+  ADMIN_NOTIFICATION_SENT: 'ADMIN_NOTIFICATION_SENT',
+  ANNOUNCEMENT_PUBLISHED: 'ANNOUNCEMENT_PUBLISHED'
 };
 
 export type AdminAuditAction = (typeof AdminAuditAction)[keyof typeof AdminAuditAction]
@@ -340,10 +371,41 @@ export const NotificationType: {
   SUSPICIOUS_ACTIVITY: 'SUSPICIOUS_ACTIVITY',
   MODERATION_EVENT: 'MODERATION_EVENT',
   SYSTEM_EVENT: 'SYSTEM_EVENT',
-  ADMIN_NOTE: 'ADMIN_NOTE'
+  ADMIN_NOTE: 'ADMIN_NOTE',
+  MATCH_RESULT: 'MATCH_RESULT',
+  MATCH_SCHEDULED: 'MATCH_SCHEDULED',
+  TOURNAMENT_UPDATE: 'TOURNAMENT_UPDATE',
+  REPORT_UPDATE: 'REPORT_UPDATE',
+  CHALLENGE_RECEIVED: 'CHALLENGE_RECEIVED',
+  CHALLENGE_UPDATED: 'CHALLENGE_UPDATED',
+  NEW_FOLLOWER: 'NEW_FOLLOWER',
+  ACHIEVEMENT_UNLOCKED: 'ACHIEVEMENT_UNLOCKED',
+  ANNOUNCEMENT: 'ANNOUNCEMENT'
 };
 
 export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]
+
+
+export const MatchChallengeStatus: {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  DECLINED: 'DECLINED',
+  CANCELLED: 'CANCELLED'
+};
+
+export type MatchChallengeStatus = (typeof MatchChallengeStatus)[keyof typeof MatchChallengeStatus]
+
+
+export const AchievementCategory: {
+  MATCHES: 'MATCHES',
+  WINS: 'WINS',
+  STREAK: 'STREAK',
+  POINTS: 'POINTS',
+  TOURNAMENT: 'TOURNAMENT',
+  SOCIAL: 'SOCIAL'
+};
+
+export type AchievementCategory = (typeof AchievementCategory)[keyof typeof AchievementCategory]
 
 
 export const MatchReviewState: {
@@ -439,6 +501,14 @@ export const ModerationActionType: typeof $Enums.ModerationActionType
 export type NotificationType = $Enums.NotificationType
 
 export const NotificationType: typeof $Enums.NotificationType
+
+export type MatchChallengeStatus = $Enums.MatchChallengeStatus
+
+export const MatchChallengeStatus: typeof $Enums.MatchChallengeStatus
+
+export type AchievementCategory = $Enums.AchievementCategory
+
+export const AchievementCategory: typeof $Enums.AchievementCategory
 
 export type MatchReviewState = $Enums.MatchReviewState
 
@@ -771,6 +841,66 @@ export class PrismaClient<
     * ```
     */
   get notification(): Prisma.NotificationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.follow`: Exposes CRUD operations for the **Follow** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Follows
+    * const follows = await prisma.follow.findMany()
+    * ```
+    */
+  get follow(): Prisma.FollowDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.matchChallenge`: Exposes CRUD operations for the **MatchChallenge** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MatchChallenges
+    * const matchChallenges = await prisma.matchChallenge.findMany()
+    * ```
+    */
+  get matchChallenge(): Prisma.MatchChallengeDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.achievement`: Exposes CRUD operations for the **Achievement** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Achievements
+    * const achievements = await prisma.achievement.findMany()
+    * ```
+    */
+  get achievement(): Prisma.AchievementDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.userAchievement`: Exposes CRUD operations for the **UserAchievement** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more UserAchievements
+    * const userAchievements = await prisma.userAchievement.findMany()
+    * ```
+    */
+  get userAchievement(): Prisma.UserAchievementDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.notificationPreference`: Exposes CRUD operations for the **NotificationPreference** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more NotificationPreferences
+    * const notificationPreferences = await prisma.notificationPreference.findMany()
+    * ```
+    */
+  get notificationPreference(): Prisma.NotificationPreferenceDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.announcement`: Exposes CRUD operations for the **Announcement** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Announcements
+    * const announcements = await prisma.announcement.findMany()
+    * ```
+    */
+  get announcement(): Prisma.AnnouncementDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1232,7 +1362,13 @@ export namespace Prisma {
     ReportNote: 'ReportNote',
     ReportStatusChange: 'ReportStatusChange',
     ModerationAction: 'ModerationAction',
-    Notification: 'Notification'
+    Notification: 'Notification',
+    Follow: 'Follow',
+    MatchChallenge: 'MatchChallenge',
+    Achievement: 'Achievement',
+    UserAchievement: 'UserAchievement',
+    NotificationPreference: 'NotificationPreference',
+    Announcement: 'Announcement'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1251,7 +1387,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "systemSetting" | "user" | "session" | "account" | "verification" | "playerProfile" | "match" | "matchCorrection" | "matchGame" | "matchPoint" | "matchCommand" | "tournament" | "tournamentParticipant" | "tournamentRound" | "tournamentFixture" | "adminAuditLog" | "userReport" | "reportNote" | "reportStatusChange" | "moderationAction" | "notification"
+      modelProps: "systemSetting" | "user" | "session" | "account" | "verification" | "playerProfile" | "match" | "matchCorrection" | "matchGame" | "matchPoint" | "matchCommand" | "tournament" | "tournamentParticipant" | "tournamentRound" | "tournamentFixture" | "adminAuditLog" | "userReport" | "reportNote" | "reportStatusChange" | "moderationAction" | "notification" | "follow" | "matchChallenge" | "achievement" | "userAchievement" | "notificationPreference" | "announcement"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2809,6 +2945,450 @@ export namespace Prisma {
           }
         }
       }
+      Follow: {
+        payload: Prisma.$FollowPayload<ExtArgs>
+        fields: Prisma.FollowFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.FollowFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FollowPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.FollowFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FollowPayload>
+          }
+          findFirst: {
+            args: Prisma.FollowFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FollowPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.FollowFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FollowPayload>
+          }
+          findMany: {
+            args: Prisma.FollowFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FollowPayload>[]
+          }
+          create: {
+            args: Prisma.FollowCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FollowPayload>
+          }
+          createMany: {
+            args: Prisma.FollowCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.FollowCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FollowPayload>[]
+          }
+          delete: {
+            args: Prisma.FollowDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FollowPayload>
+          }
+          update: {
+            args: Prisma.FollowUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FollowPayload>
+          }
+          deleteMany: {
+            args: Prisma.FollowDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.FollowUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.FollowUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FollowPayload>[]
+          }
+          upsert: {
+            args: Prisma.FollowUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FollowPayload>
+          }
+          aggregate: {
+            args: Prisma.FollowAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateFollow>
+          }
+          groupBy: {
+            args: Prisma.FollowGroupByArgs<ExtArgs>
+            result: $Utils.Optional<FollowGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.FollowCountArgs<ExtArgs>
+            result: $Utils.Optional<FollowCountAggregateOutputType> | number
+          }
+        }
+      }
+      MatchChallenge: {
+        payload: Prisma.$MatchChallengePayload<ExtArgs>
+        fields: Prisma.MatchChallengeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MatchChallengeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchChallengePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MatchChallengeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchChallengePayload>
+          }
+          findFirst: {
+            args: Prisma.MatchChallengeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchChallengePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MatchChallengeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchChallengePayload>
+          }
+          findMany: {
+            args: Prisma.MatchChallengeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchChallengePayload>[]
+          }
+          create: {
+            args: Prisma.MatchChallengeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchChallengePayload>
+          }
+          createMany: {
+            args: Prisma.MatchChallengeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MatchChallengeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchChallengePayload>[]
+          }
+          delete: {
+            args: Prisma.MatchChallengeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchChallengePayload>
+          }
+          update: {
+            args: Prisma.MatchChallengeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchChallengePayload>
+          }
+          deleteMany: {
+            args: Prisma.MatchChallengeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MatchChallengeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MatchChallengeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchChallengePayload>[]
+          }
+          upsert: {
+            args: Prisma.MatchChallengeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatchChallengePayload>
+          }
+          aggregate: {
+            args: Prisma.MatchChallengeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMatchChallenge>
+          }
+          groupBy: {
+            args: Prisma.MatchChallengeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MatchChallengeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MatchChallengeCountArgs<ExtArgs>
+            result: $Utils.Optional<MatchChallengeCountAggregateOutputType> | number
+          }
+        }
+      }
+      Achievement: {
+        payload: Prisma.$AchievementPayload<ExtArgs>
+        fields: Prisma.AchievementFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AchievementFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AchievementPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AchievementFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AchievementPayload>
+          }
+          findFirst: {
+            args: Prisma.AchievementFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AchievementPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AchievementFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AchievementPayload>
+          }
+          findMany: {
+            args: Prisma.AchievementFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AchievementPayload>[]
+          }
+          create: {
+            args: Prisma.AchievementCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AchievementPayload>
+          }
+          createMany: {
+            args: Prisma.AchievementCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AchievementCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AchievementPayload>[]
+          }
+          delete: {
+            args: Prisma.AchievementDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AchievementPayload>
+          }
+          update: {
+            args: Prisma.AchievementUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AchievementPayload>
+          }
+          deleteMany: {
+            args: Prisma.AchievementDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AchievementUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AchievementUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AchievementPayload>[]
+          }
+          upsert: {
+            args: Prisma.AchievementUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AchievementPayload>
+          }
+          aggregate: {
+            args: Prisma.AchievementAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAchievement>
+          }
+          groupBy: {
+            args: Prisma.AchievementGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AchievementGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AchievementCountArgs<ExtArgs>
+            result: $Utils.Optional<AchievementCountAggregateOutputType> | number
+          }
+        }
+      }
+      UserAchievement: {
+        payload: Prisma.$UserAchievementPayload<ExtArgs>
+        fields: Prisma.UserAchievementFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.UserAchievementFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserAchievementPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.UserAchievementFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserAchievementPayload>
+          }
+          findFirst: {
+            args: Prisma.UserAchievementFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserAchievementPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.UserAchievementFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserAchievementPayload>
+          }
+          findMany: {
+            args: Prisma.UserAchievementFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserAchievementPayload>[]
+          }
+          create: {
+            args: Prisma.UserAchievementCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserAchievementPayload>
+          }
+          createMany: {
+            args: Prisma.UserAchievementCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.UserAchievementCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserAchievementPayload>[]
+          }
+          delete: {
+            args: Prisma.UserAchievementDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserAchievementPayload>
+          }
+          update: {
+            args: Prisma.UserAchievementUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserAchievementPayload>
+          }
+          deleteMany: {
+            args: Prisma.UserAchievementDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.UserAchievementUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.UserAchievementUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserAchievementPayload>[]
+          }
+          upsert: {
+            args: Prisma.UserAchievementUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserAchievementPayload>
+          }
+          aggregate: {
+            args: Prisma.UserAchievementAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateUserAchievement>
+          }
+          groupBy: {
+            args: Prisma.UserAchievementGroupByArgs<ExtArgs>
+            result: $Utils.Optional<UserAchievementGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.UserAchievementCountArgs<ExtArgs>
+            result: $Utils.Optional<UserAchievementCountAggregateOutputType> | number
+          }
+        }
+      }
+      NotificationPreference: {
+        payload: Prisma.$NotificationPreferencePayload<ExtArgs>
+        fields: Prisma.NotificationPreferenceFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.NotificationPreferenceFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPreferencePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.NotificationPreferenceFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPreferencePayload>
+          }
+          findFirst: {
+            args: Prisma.NotificationPreferenceFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPreferencePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.NotificationPreferenceFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPreferencePayload>
+          }
+          findMany: {
+            args: Prisma.NotificationPreferenceFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPreferencePayload>[]
+          }
+          create: {
+            args: Prisma.NotificationPreferenceCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPreferencePayload>
+          }
+          createMany: {
+            args: Prisma.NotificationPreferenceCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.NotificationPreferenceCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPreferencePayload>[]
+          }
+          delete: {
+            args: Prisma.NotificationPreferenceDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPreferencePayload>
+          }
+          update: {
+            args: Prisma.NotificationPreferenceUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPreferencePayload>
+          }
+          deleteMany: {
+            args: Prisma.NotificationPreferenceDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.NotificationPreferenceUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.NotificationPreferenceUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPreferencePayload>[]
+          }
+          upsert: {
+            args: Prisma.NotificationPreferenceUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPreferencePayload>
+          }
+          aggregate: {
+            args: Prisma.NotificationPreferenceAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateNotificationPreference>
+          }
+          groupBy: {
+            args: Prisma.NotificationPreferenceGroupByArgs<ExtArgs>
+            result: $Utils.Optional<NotificationPreferenceGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.NotificationPreferenceCountArgs<ExtArgs>
+            result: $Utils.Optional<NotificationPreferenceCountAggregateOutputType> | number
+          }
+        }
+      }
+      Announcement: {
+        payload: Prisma.$AnnouncementPayload<ExtArgs>
+        fields: Prisma.AnnouncementFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AnnouncementFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnnouncementPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AnnouncementFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnnouncementPayload>
+          }
+          findFirst: {
+            args: Prisma.AnnouncementFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnnouncementPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AnnouncementFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnnouncementPayload>
+          }
+          findMany: {
+            args: Prisma.AnnouncementFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnnouncementPayload>[]
+          }
+          create: {
+            args: Prisma.AnnouncementCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnnouncementPayload>
+          }
+          createMany: {
+            args: Prisma.AnnouncementCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AnnouncementCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnnouncementPayload>[]
+          }
+          delete: {
+            args: Prisma.AnnouncementDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnnouncementPayload>
+          }
+          update: {
+            args: Prisma.AnnouncementUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnnouncementPayload>
+          }
+          deleteMany: {
+            args: Prisma.AnnouncementDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AnnouncementUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AnnouncementUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnnouncementPayload>[]
+          }
+          upsert: {
+            args: Prisma.AnnouncementUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AnnouncementPayload>
+          }
+          aggregate: {
+            args: Prisma.AnnouncementAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAnnouncement>
+          }
+          groupBy: {
+            args: Prisma.AnnouncementGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AnnouncementGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AnnouncementCountArgs<ExtArgs>
+            result: $Utils.Optional<AnnouncementCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -2926,6 +3506,12 @@ export namespace Prisma {
     reportStatusChange?: ReportStatusChangeOmit
     moderationAction?: ModerationActionOmit
     notification?: NotificationOmit
+    follow?: FollowOmit
+    matchChallenge?: MatchChallengeOmit
+    achievement?: AchievementOmit
+    userAchievement?: UserAchievementOmit
+    notificationPreference?: NotificationPreferenceOmit
+    announcement?: AnnouncementOmit
   }
 
   /* Types for Logging */
@@ -3036,6 +3622,14 @@ export namespace Prisma {
     moderationActions: number
     moderationActionsReceived: number
     notifications: number
+    notificationsActed: number
+    follows: number
+    followers: number
+    challengesSent: number
+    challengesReceived: number
+    achievements: number
+    announcementsCreated: number
+    matchChallenges: number
     matchCorrections: number
     reportNotes: number
   }
@@ -3071,6 +3665,14 @@ export namespace Prisma {
     moderationActions?: boolean | UserCountOutputTypeCountModerationActionsArgs
     moderationActionsReceived?: boolean | UserCountOutputTypeCountModerationActionsReceivedArgs
     notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
+    notificationsActed?: boolean | UserCountOutputTypeCountNotificationsActedArgs
+    follows?: boolean | UserCountOutputTypeCountFollowsArgs
+    followers?: boolean | UserCountOutputTypeCountFollowersArgs
+    challengesSent?: boolean | UserCountOutputTypeCountChallengesSentArgs
+    challengesReceived?: boolean | UserCountOutputTypeCountChallengesReceivedArgs
+    achievements?: boolean | UserCountOutputTypeCountAchievementsArgs
+    announcementsCreated?: boolean | UserCountOutputTypeCountAnnouncementsCreatedArgs
+    matchChallenges?: boolean | UserCountOutputTypeCountMatchChallengesArgs
     matchCorrections?: boolean | UserCountOutputTypeCountMatchCorrectionsArgs
     reportNotes?: boolean | UserCountOutputTypeCountReportNotesArgs
   }
@@ -3299,6 +3901,62 @@ export namespace Prisma {
   /**
    * UserCountOutputType without action
    */
+  export type UserCountOutputTypeCountNotificationsActedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NotificationWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountFollowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FollowWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountFollowersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FollowWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountChallengesSentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MatchChallengeWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountChallengesReceivedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MatchChallengeWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAchievementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserAchievementWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAnnouncementsCreatedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AnnouncementWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountMatchChallengesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MatchChallengeWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
   export type UserCountOutputTypeCountMatchCorrectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: MatchCorrectionWhereInput
   }
@@ -3320,6 +3978,7 @@ export namespace Prisma {
     pointHistory: number
     commands: number
     corrections: number
+    matchChallenges: number
   }
 
   export type MatchCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3327,6 +3986,7 @@ export namespace Prisma {
     pointHistory?: boolean | MatchCountOutputTypeCountPointHistoryArgs
     commands?: boolean | MatchCountOutputTypeCountCommandsArgs
     corrections?: boolean | MatchCountOutputTypeCountCorrectionsArgs
+    matchChallenges?: boolean | MatchCountOutputTypeCountMatchChallengesArgs
   }
 
   // Custom InputTypes
@@ -3366,6 +4026,13 @@ export namespace Prisma {
    */
   export type MatchCountOutputTypeCountCorrectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: MatchCorrectionWhereInput
+  }
+
+  /**
+   * MatchCountOutputType without action
+   */
+  export type MatchCountOutputTypeCountMatchChallengesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MatchChallengeWhereInput
   }
 
 
@@ -3517,6 +4184,37 @@ export namespace Prisma {
    */
   export type UserReportCountOutputTypeCountStatusHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ReportStatusChangeWhereInput
+  }
+
+
+  /**
+   * Count Type AchievementCountOutputType
+   */
+
+  export type AchievementCountOutputType = {
+    unlocked: number
+  }
+
+  export type AchievementCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    unlocked?: boolean | AchievementCountOutputTypeCountUnlockedArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * AchievementCountOutputType without action
+   */
+  export type AchievementCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AchievementCountOutputType
+     */
+    select?: AchievementCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * AchievementCountOutputType without action
+   */
+  export type AchievementCountOutputTypeCountUnlockedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserAchievementWhereInput
   }
 
 
@@ -4778,6 +5476,15 @@ export namespace Prisma {
     moderationActions?: boolean | User$moderationActionsArgs<ExtArgs>
     moderationActionsReceived?: boolean | User$moderationActionsReceivedArgs<ExtArgs>
     notifications?: boolean | User$notificationsArgs<ExtArgs>
+    notificationsActed?: boolean | User$notificationsActedArgs<ExtArgs>
+    notificationPreference?: boolean | User$notificationPreferenceArgs<ExtArgs>
+    follows?: boolean | User$followsArgs<ExtArgs>
+    followers?: boolean | User$followersArgs<ExtArgs>
+    challengesSent?: boolean | User$challengesSentArgs<ExtArgs>
+    challengesReceived?: boolean | User$challengesReceivedArgs<ExtArgs>
+    achievements?: boolean | User$achievementsArgs<ExtArgs>
+    announcementsCreated?: boolean | User$announcementsCreatedArgs<ExtArgs>
+    matchChallenges?: boolean | User$matchChallengesArgs<ExtArgs>
     matchCorrections?: boolean | User$matchCorrectionsArgs<ExtArgs>
     reportNotes?: boolean | User$reportNotesArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -4864,6 +5571,15 @@ export namespace Prisma {
     moderationActions?: boolean | User$moderationActionsArgs<ExtArgs>
     moderationActionsReceived?: boolean | User$moderationActionsReceivedArgs<ExtArgs>
     notifications?: boolean | User$notificationsArgs<ExtArgs>
+    notificationsActed?: boolean | User$notificationsActedArgs<ExtArgs>
+    notificationPreference?: boolean | User$notificationPreferenceArgs<ExtArgs>
+    follows?: boolean | User$followsArgs<ExtArgs>
+    followers?: boolean | User$followersArgs<ExtArgs>
+    challengesSent?: boolean | User$challengesSentArgs<ExtArgs>
+    challengesReceived?: boolean | User$challengesReceivedArgs<ExtArgs>
+    achievements?: boolean | User$achievementsArgs<ExtArgs>
+    announcementsCreated?: boolean | User$announcementsCreatedArgs<ExtArgs>
+    matchChallenges?: boolean | User$matchChallengesArgs<ExtArgs>
     matchCorrections?: boolean | User$matchCorrectionsArgs<ExtArgs>
     reportNotes?: boolean | User$reportNotesArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -4905,6 +5621,15 @@ export namespace Prisma {
       moderationActions: Prisma.$ModerationActionPayload<ExtArgs>[]
       moderationActionsReceived: Prisma.$ModerationActionPayload<ExtArgs>[]
       notifications: Prisma.$NotificationPayload<ExtArgs>[]
+      notificationsActed: Prisma.$NotificationPayload<ExtArgs>[]
+      notificationPreference: Prisma.$NotificationPreferencePayload<ExtArgs> | null
+      follows: Prisma.$FollowPayload<ExtArgs>[]
+      followers: Prisma.$FollowPayload<ExtArgs>[]
+      challengesSent: Prisma.$MatchChallengePayload<ExtArgs>[]
+      challengesReceived: Prisma.$MatchChallengePayload<ExtArgs>[]
+      achievements: Prisma.$UserAchievementPayload<ExtArgs>[]
+      announcementsCreated: Prisma.$AnnouncementPayload<ExtArgs>[]
+      matchChallenges: Prisma.$MatchChallengePayload<ExtArgs>[]
       matchCorrections: Prisma.$MatchCorrectionPayload<ExtArgs>[]
       reportNotes: Prisma.$ReportNotePayload<ExtArgs>[]
     }
@@ -5347,6 +6072,15 @@ export namespace Prisma {
     moderationActions<T extends User$moderationActionsArgs<ExtArgs> = {}>(args?: Subset<T, User$moderationActionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ModerationActionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     moderationActionsReceived<T extends User$moderationActionsReceivedArgs<ExtArgs> = {}>(args?: Subset<T, User$moderationActionsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ModerationActionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     notifications<T extends User$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    notificationsActed<T extends User$notificationsActedArgs<ExtArgs> = {}>(args?: Subset<T, User$notificationsActedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    notificationPreference<T extends User$notificationPreferenceArgs<ExtArgs> = {}>(args?: Subset<T, User$notificationPreferenceArgs<ExtArgs>>): Prisma__NotificationPreferenceClient<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    follows<T extends User$followsArgs<ExtArgs> = {}>(args?: Subset<T, User$followsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FollowPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    followers<T extends User$followersArgs<ExtArgs> = {}>(args?: Subset<T, User$followersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FollowPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    challengesSent<T extends User$challengesSentArgs<ExtArgs> = {}>(args?: Subset<T, User$challengesSentArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchChallengePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    challengesReceived<T extends User$challengesReceivedArgs<ExtArgs> = {}>(args?: Subset<T, User$challengesReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchChallengePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    achievements<T extends User$achievementsArgs<ExtArgs> = {}>(args?: Subset<T, User$achievementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserAchievementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    announcementsCreated<T extends User$announcementsCreatedArgs<ExtArgs> = {}>(args?: Subset<T, User$announcementsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AnnouncementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    matchChallenges<T extends User$matchChallengesArgs<ExtArgs> = {}>(args?: Subset<T, User$matchChallengesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchChallengePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     matchCorrections<T extends User$matchCorrectionsArgs<ExtArgs> = {}>(args?: Subset<T, User$matchCorrectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchCorrectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     reportNotes<T extends User$reportNotesArgs<ExtArgs> = {}>(args?: Subset<T, User$reportNotesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReportNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -6515,6 +7249,217 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * User.notificationsActed
+   */
+  export type User$notificationsActedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    where?: NotificationWhereInput
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    cursor?: NotificationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * User.notificationPreference
+   */
+  export type User$notificationPreferenceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+    where?: NotificationPreferenceWhereInput
+  }
+
+  /**
+   * User.follows
+   */
+  export type User$followsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Follow
+     */
+    select?: FollowSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Follow
+     */
+    omit?: FollowOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FollowInclude<ExtArgs> | null
+    where?: FollowWhereInput
+    orderBy?: FollowOrderByWithRelationInput | FollowOrderByWithRelationInput[]
+    cursor?: FollowWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FollowScalarFieldEnum | FollowScalarFieldEnum[]
+  }
+
+  /**
+   * User.followers
+   */
+  export type User$followersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Follow
+     */
+    select?: FollowSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Follow
+     */
+    omit?: FollowOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FollowInclude<ExtArgs> | null
+    where?: FollowWhereInput
+    orderBy?: FollowOrderByWithRelationInput | FollowOrderByWithRelationInput[]
+    cursor?: FollowWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FollowScalarFieldEnum | FollowScalarFieldEnum[]
+  }
+
+  /**
+   * User.challengesSent
+   */
+  export type User$challengesSentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchChallenge
+     */
+    select?: MatchChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchChallenge
+     */
+    omit?: MatchChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchChallengeInclude<ExtArgs> | null
+    where?: MatchChallengeWhereInput
+    orderBy?: MatchChallengeOrderByWithRelationInput | MatchChallengeOrderByWithRelationInput[]
+    cursor?: MatchChallengeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MatchChallengeScalarFieldEnum | MatchChallengeScalarFieldEnum[]
+  }
+
+  /**
+   * User.challengesReceived
+   */
+  export type User$challengesReceivedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchChallenge
+     */
+    select?: MatchChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchChallenge
+     */
+    omit?: MatchChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchChallengeInclude<ExtArgs> | null
+    where?: MatchChallengeWhereInput
+    orderBy?: MatchChallengeOrderByWithRelationInput | MatchChallengeOrderByWithRelationInput[]
+    cursor?: MatchChallengeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MatchChallengeScalarFieldEnum | MatchChallengeScalarFieldEnum[]
+  }
+
+  /**
+   * User.achievements
+   */
+  export type User$achievementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserAchievement
+     */
+    select?: UserAchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserAchievement
+     */
+    omit?: UserAchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserAchievementInclude<ExtArgs> | null
+    where?: UserAchievementWhereInput
+    orderBy?: UserAchievementOrderByWithRelationInput | UserAchievementOrderByWithRelationInput[]
+    cursor?: UserAchievementWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UserAchievementScalarFieldEnum | UserAchievementScalarFieldEnum[]
+  }
+
+  /**
+   * User.announcementsCreated
+   */
+  export type User$announcementsCreatedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Announcement
+     */
+    select?: AnnouncementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Announcement
+     */
+    omit?: AnnouncementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnnouncementInclude<ExtArgs> | null
+    where?: AnnouncementWhereInput
+    orderBy?: AnnouncementOrderByWithRelationInput | AnnouncementOrderByWithRelationInput[]
+    cursor?: AnnouncementWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AnnouncementScalarFieldEnum | AnnouncementScalarFieldEnum[]
+  }
+
+  /**
+   * User.matchChallenges
+   */
+  export type User$matchChallengesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchChallenge
+     */
+    select?: MatchChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchChallenge
+     */
+    omit?: MatchChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchChallengeInclude<ExtArgs> | null
+    where?: MatchChallengeWhereInput
+    orderBy?: MatchChallengeOrderByWithRelationInput | MatchChallengeOrderByWithRelationInput[]
+    cursor?: MatchChallengeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MatchChallengeScalarFieldEnum | MatchChallengeScalarFieldEnum[]
   }
 
   /**
@@ -11547,6 +12492,7 @@ export namespace Prisma {
     commands?: boolean | Match$commandsArgs<ExtArgs>
     tournamentFixture?: boolean | Match$tournamentFixtureArgs<ExtArgs>
     corrections?: boolean | Match$correctionsArgs<ExtArgs>
+    matchChallenges?: boolean | Match$matchChallengesArgs<ExtArgs>
     _count?: boolean | MatchCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["match"]>
 
@@ -11659,6 +12605,7 @@ export namespace Prisma {
     commands?: boolean | Match$commandsArgs<ExtArgs>
     tournamentFixture?: boolean | Match$tournamentFixtureArgs<ExtArgs>
     corrections?: boolean | Match$correctionsArgs<ExtArgs>
+    matchChallenges?: boolean | Match$matchChallengesArgs<ExtArgs>
     _count?: boolean | MatchCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type MatchIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -11689,6 +12636,7 @@ export namespace Prisma {
       commands: Prisma.$MatchCommandPayload<ExtArgs>[]
       tournamentFixture: Prisma.$TournamentFixturePayload<ExtArgs> | null
       corrections: Prisma.$MatchCorrectionPayload<ExtArgs>[]
+      matchChallenges: Prisma.$MatchChallengePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -12121,6 +13069,7 @@ export namespace Prisma {
     commands<T extends Match$commandsArgs<ExtArgs> = {}>(args?: Subset<T, Match$commandsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchCommandPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tournamentFixture<T extends Match$tournamentFixtureArgs<ExtArgs> = {}>(args?: Subset<T, Match$tournamentFixtureArgs<ExtArgs>>): Prisma__TournamentFixtureClient<$Result.GetResult<Prisma.$TournamentFixturePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     corrections<T extends Match$correctionsArgs<ExtArgs> = {}>(args?: Subset<T, Match$correctionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchCorrectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    matchChallenges<T extends Match$matchChallengesArgs<ExtArgs> = {}>(args?: Subset<T, Match$matchChallengesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchChallengePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -12722,6 +13671,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: MatchCorrectionScalarFieldEnum | MatchCorrectionScalarFieldEnum[]
+  }
+
+  /**
+   * Match.matchChallenges
+   */
+  export type Match$matchChallengesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchChallenge
+     */
+    select?: MatchChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchChallenge
+     */
+    omit?: MatchChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchChallengeInclude<ExtArgs> | null
+    where?: MatchChallengeWhereInput
+    orderBy?: MatchChallengeOrderByWithRelationInput | MatchChallengeOrderByWithRelationInput[]
+    cursor?: MatchChallengeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MatchChallengeScalarFieldEnum | MatchChallengeScalarFieldEnum[]
   }
 
   /**
@@ -28327,7 +29300,9 @@ export namespace Prisma {
   export type NotificationMinAggregateOutputType = {
     id: string | null
     userId: string | null
+    actorId: string | null
     type: $Enums.NotificationType | null
+    category: string | null
     title: string | null
     body: string | null
     link: string | null
@@ -28338,7 +29313,9 @@ export namespace Prisma {
   export type NotificationMaxAggregateOutputType = {
     id: string | null
     userId: string | null
+    actorId: string | null
     type: $Enums.NotificationType | null
+    category: string | null
     title: string | null
     body: string | null
     link: string | null
@@ -28349,10 +29326,13 @@ export namespace Prisma {
   export type NotificationCountAggregateOutputType = {
     id: number
     userId: number
+    actorId: number
     type: number
+    category: number
     title: number
     body: number
     link: number
+    metadata: number
     readAt: number
     createdAt: number
     _all: number
@@ -28362,7 +29342,9 @@ export namespace Prisma {
   export type NotificationMinAggregateInputType = {
     id?: true
     userId?: true
+    actorId?: true
     type?: true
+    category?: true
     title?: true
     body?: true
     link?: true
@@ -28373,7 +29355,9 @@ export namespace Prisma {
   export type NotificationMaxAggregateInputType = {
     id?: true
     userId?: true
+    actorId?: true
     type?: true
+    category?: true
     title?: true
     body?: true
     link?: true
@@ -28384,10 +29368,13 @@ export namespace Prisma {
   export type NotificationCountAggregateInputType = {
     id?: true
     userId?: true
+    actorId?: true
     type?: true
+    category?: true
     title?: true
     body?: true
     link?: true
+    metadata?: true
     readAt?: true
     createdAt?: true
     _all?: true
@@ -28468,10 +29455,13 @@ export namespace Prisma {
   export type NotificationGroupByOutputType = {
     id: string
     userId: string | null
+    actorId: string | null
     type: $Enums.NotificationType
+    category: string
     title: string
     body: string
     link: string | null
+    metadata: JsonValue | null
     readAt: Date | null
     createdAt: Date
     _count: NotificationCountAggregateOutputType | null
@@ -28496,73 +29486,95 @@ export namespace Prisma {
   export type NotificationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     userId?: boolean
+    actorId?: boolean
     type?: boolean
+    category?: boolean
     title?: boolean
     body?: boolean
     link?: boolean
+    metadata?: boolean
     readAt?: boolean
     createdAt?: boolean
     user?: boolean | Notification$userArgs<ExtArgs>
+    actor?: boolean | Notification$actorArgs<ExtArgs>
   }, ExtArgs["result"]["notification"]>
 
   export type NotificationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     userId?: boolean
+    actorId?: boolean
     type?: boolean
+    category?: boolean
     title?: boolean
     body?: boolean
     link?: boolean
+    metadata?: boolean
     readAt?: boolean
     createdAt?: boolean
     user?: boolean | Notification$userArgs<ExtArgs>
+    actor?: boolean | Notification$actorArgs<ExtArgs>
   }, ExtArgs["result"]["notification"]>
 
   export type NotificationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     userId?: boolean
+    actorId?: boolean
     type?: boolean
+    category?: boolean
     title?: boolean
     body?: boolean
     link?: boolean
+    metadata?: boolean
     readAt?: boolean
     createdAt?: boolean
     user?: boolean | Notification$userArgs<ExtArgs>
+    actor?: boolean | Notification$actorArgs<ExtArgs>
   }, ExtArgs["result"]["notification"]>
 
   export type NotificationSelectScalar = {
     id?: boolean
     userId?: boolean
+    actorId?: boolean
     type?: boolean
+    category?: boolean
     title?: boolean
     body?: boolean
     link?: boolean
+    metadata?: boolean
     readAt?: boolean
     createdAt?: boolean
   }
 
-  export type NotificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "type" | "title" | "body" | "link" | "readAt" | "createdAt", ExtArgs["result"]["notification"]>
+  export type NotificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "actorId" | "type" | "category" | "title" | "body" | "link" | "metadata" | "readAt" | "createdAt", ExtArgs["result"]["notification"]>
   export type NotificationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | Notification$userArgs<ExtArgs>
+    actor?: boolean | Notification$actorArgs<ExtArgs>
   }
   export type NotificationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | Notification$userArgs<ExtArgs>
+    actor?: boolean | Notification$actorArgs<ExtArgs>
   }
   export type NotificationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | Notification$userArgs<ExtArgs>
+    actor?: boolean | Notification$actorArgs<ExtArgs>
   }
 
   export type $NotificationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Notification"
     objects: {
       user: Prisma.$UserPayload<ExtArgs> | null
+      actor: Prisma.$UserPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       userId: string | null
+      actorId: string | null
       type: $Enums.NotificationType
+      category: string
       title: string
       body: string
       link: string | null
+      metadata: Prisma.JsonValue | null
       readAt: Date | null
       createdAt: Date
     }, ExtArgs["result"]["notification"]>
@@ -28960,6 +29972,7 @@ export namespace Prisma {
   export interface Prisma__NotificationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends Notification$userArgs<ExtArgs> = {}>(args?: Subset<T, Notification$userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    actor<T extends Notification$actorArgs<ExtArgs> = {}>(args?: Subset<T, Notification$actorArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -28991,10 +30004,13 @@ export namespace Prisma {
   interface NotificationFieldRefs {
     readonly id: FieldRef<"Notification", 'String'>
     readonly userId: FieldRef<"Notification", 'String'>
+    readonly actorId: FieldRef<"Notification", 'String'>
     readonly type: FieldRef<"Notification", 'NotificationType'>
+    readonly category: FieldRef<"Notification", 'String'>
     readonly title: FieldRef<"Notification", 'String'>
     readonly body: FieldRef<"Notification", 'String'>
     readonly link: FieldRef<"Notification", 'String'>
+    readonly metadata: FieldRef<"Notification", 'Json'>
     readonly readAt: FieldRef<"Notification", 'DateTime'>
     readonly createdAt: FieldRef<"Notification", 'DateTime'>
   }
@@ -29412,6 +30428,25 @@ export namespace Prisma {
   }
 
   /**
+   * Notification.actor
+   */
+  export type Notification$actorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
    * Notification without action
    */
   export type NotificationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -29427,6 +30462,6616 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: NotificationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Follow
+   */
+
+  export type AggregateFollow = {
+    _count: FollowCountAggregateOutputType | null
+    _min: FollowMinAggregateOutputType | null
+    _max: FollowMaxAggregateOutputType | null
+  }
+
+  export type FollowMinAggregateOutputType = {
+    id: string | null
+    followerId: string | null
+    followingId: string | null
+    createdAt: Date | null
+  }
+
+  export type FollowMaxAggregateOutputType = {
+    id: string | null
+    followerId: string | null
+    followingId: string | null
+    createdAt: Date | null
+  }
+
+  export type FollowCountAggregateOutputType = {
+    id: number
+    followerId: number
+    followingId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type FollowMinAggregateInputType = {
+    id?: true
+    followerId?: true
+    followingId?: true
+    createdAt?: true
+  }
+
+  export type FollowMaxAggregateInputType = {
+    id?: true
+    followerId?: true
+    followingId?: true
+    createdAt?: true
+  }
+
+  export type FollowCountAggregateInputType = {
+    id?: true
+    followerId?: true
+    followingId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type FollowAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Follow to aggregate.
+     */
+    where?: FollowWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Follows to fetch.
+     */
+    orderBy?: FollowOrderByWithRelationInput | FollowOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: FollowWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Follows from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Follows.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Follows
+    **/
+    _count?: true | FollowCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: FollowMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: FollowMaxAggregateInputType
+  }
+
+  export type GetFollowAggregateType<T extends FollowAggregateArgs> = {
+        [P in keyof T & keyof AggregateFollow]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateFollow[P]>
+      : GetScalarType<T[P], AggregateFollow[P]>
+  }
+
+
+
+
+  export type FollowGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FollowWhereInput
+    orderBy?: FollowOrderByWithAggregationInput | FollowOrderByWithAggregationInput[]
+    by: FollowScalarFieldEnum[] | FollowScalarFieldEnum
+    having?: FollowScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: FollowCountAggregateInputType | true
+    _min?: FollowMinAggregateInputType
+    _max?: FollowMaxAggregateInputType
+  }
+
+  export type FollowGroupByOutputType = {
+    id: string
+    followerId: string
+    followingId: string
+    createdAt: Date
+    _count: FollowCountAggregateOutputType | null
+    _min: FollowMinAggregateOutputType | null
+    _max: FollowMaxAggregateOutputType | null
+  }
+
+  type GetFollowGroupByPayload<T extends FollowGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<FollowGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof FollowGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], FollowGroupByOutputType[P]>
+            : GetScalarType<T[P], FollowGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type FollowSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    followerId?: boolean
+    followingId?: boolean
+    createdAt?: boolean
+    follower?: boolean | UserDefaultArgs<ExtArgs>
+    following?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["follow"]>
+
+  export type FollowSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    followerId?: boolean
+    followingId?: boolean
+    createdAt?: boolean
+    follower?: boolean | UserDefaultArgs<ExtArgs>
+    following?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["follow"]>
+
+  export type FollowSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    followerId?: boolean
+    followingId?: boolean
+    createdAt?: boolean
+    follower?: boolean | UserDefaultArgs<ExtArgs>
+    following?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["follow"]>
+
+  export type FollowSelectScalar = {
+    id?: boolean
+    followerId?: boolean
+    followingId?: boolean
+    createdAt?: boolean
+  }
+
+  export type FollowOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "followerId" | "followingId" | "createdAt", ExtArgs["result"]["follow"]>
+  export type FollowInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    follower?: boolean | UserDefaultArgs<ExtArgs>
+    following?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type FollowIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    follower?: boolean | UserDefaultArgs<ExtArgs>
+    following?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type FollowIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    follower?: boolean | UserDefaultArgs<ExtArgs>
+    following?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $FollowPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Follow"
+    objects: {
+      follower: Prisma.$UserPayload<ExtArgs>
+      following: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      followerId: string
+      followingId: string
+      createdAt: Date
+    }, ExtArgs["result"]["follow"]>
+    composites: {}
+  }
+
+  type FollowGetPayload<S extends boolean | null | undefined | FollowDefaultArgs> = $Result.GetResult<Prisma.$FollowPayload, S>
+
+  type FollowCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<FollowFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: FollowCountAggregateInputType | true
+    }
+
+  export interface FollowDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Follow'], meta: { name: 'Follow' } }
+    /**
+     * Find zero or one Follow that matches the filter.
+     * @param {FollowFindUniqueArgs} args - Arguments to find a Follow
+     * @example
+     * // Get one Follow
+     * const follow = await prisma.follow.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends FollowFindUniqueArgs>(args: SelectSubset<T, FollowFindUniqueArgs<ExtArgs>>): Prisma__FollowClient<$Result.GetResult<Prisma.$FollowPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Follow that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {FollowFindUniqueOrThrowArgs} args - Arguments to find a Follow
+     * @example
+     * // Get one Follow
+     * const follow = await prisma.follow.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends FollowFindUniqueOrThrowArgs>(args: SelectSubset<T, FollowFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FollowClient<$Result.GetResult<Prisma.$FollowPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Follow that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FollowFindFirstArgs} args - Arguments to find a Follow
+     * @example
+     * // Get one Follow
+     * const follow = await prisma.follow.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends FollowFindFirstArgs>(args?: SelectSubset<T, FollowFindFirstArgs<ExtArgs>>): Prisma__FollowClient<$Result.GetResult<Prisma.$FollowPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Follow that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FollowFindFirstOrThrowArgs} args - Arguments to find a Follow
+     * @example
+     * // Get one Follow
+     * const follow = await prisma.follow.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends FollowFindFirstOrThrowArgs>(args?: SelectSubset<T, FollowFindFirstOrThrowArgs<ExtArgs>>): Prisma__FollowClient<$Result.GetResult<Prisma.$FollowPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Follows that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FollowFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Follows
+     * const follows = await prisma.follow.findMany()
+     * 
+     * // Get first 10 Follows
+     * const follows = await prisma.follow.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const followWithIdOnly = await prisma.follow.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends FollowFindManyArgs>(args?: SelectSubset<T, FollowFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FollowPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Follow.
+     * @param {FollowCreateArgs} args - Arguments to create a Follow.
+     * @example
+     * // Create one Follow
+     * const Follow = await prisma.follow.create({
+     *   data: {
+     *     // ... data to create a Follow
+     *   }
+     * })
+     * 
+     */
+    create<T extends FollowCreateArgs>(args: SelectSubset<T, FollowCreateArgs<ExtArgs>>): Prisma__FollowClient<$Result.GetResult<Prisma.$FollowPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Follows.
+     * @param {FollowCreateManyArgs} args - Arguments to create many Follows.
+     * @example
+     * // Create many Follows
+     * const follow = await prisma.follow.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends FollowCreateManyArgs>(args?: SelectSubset<T, FollowCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Follows and returns the data saved in the database.
+     * @param {FollowCreateManyAndReturnArgs} args - Arguments to create many Follows.
+     * @example
+     * // Create many Follows
+     * const follow = await prisma.follow.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Follows and only return the `id`
+     * const followWithIdOnly = await prisma.follow.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends FollowCreateManyAndReturnArgs>(args?: SelectSubset<T, FollowCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FollowPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Follow.
+     * @param {FollowDeleteArgs} args - Arguments to delete one Follow.
+     * @example
+     * // Delete one Follow
+     * const Follow = await prisma.follow.delete({
+     *   where: {
+     *     // ... filter to delete one Follow
+     *   }
+     * })
+     * 
+     */
+    delete<T extends FollowDeleteArgs>(args: SelectSubset<T, FollowDeleteArgs<ExtArgs>>): Prisma__FollowClient<$Result.GetResult<Prisma.$FollowPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Follow.
+     * @param {FollowUpdateArgs} args - Arguments to update one Follow.
+     * @example
+     * // Update one Follow
+     * const follow = await prisma.follow.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends FollowUpdateArgs>(args: SelectSubset<T, FollowUpdateArgs<ExtArgs>>): Prisma__FollowClient<$Result.GetResult<Prisma.$FollowPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Follows.
+     * @param {FollowDeleteManyArgs} args - Arguments to filter Follows to delete.
+     * @example
+     * // Delete a few Follows
+     * const { count } = await prisma.follow.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends FollowDeleteManyArgs>(args?: SelectSubset<T, FollowDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Follows.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FollowUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Follows
+     * const follow = await prisma.follow.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends FollowUpdateManyArgs>(args: SelectSubset<T, FollowUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Follows and returns the data updated in the database.
+     * @param {FollowUpdateManyAndReturnArgs} args - Arguments to update many Follows.
+     * @example
+     * // Update many Follows
+     * const follow = await prisma.follow.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Follows and only return the `id`
+     * const followWithIdOnly = await prisma.follow.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends FollowUpdateManyAndReturnArgs>(args: SelectSubset<T, FollowUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FollowPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Follow.
+     * @param {FollowUpsertArgs} args - Arguments to update or create a Follow.
+     * @example
+     * // Update or create a Follow
+     * const follow = await prisma.follow.upsert({
+     *   create: {
+     *     // ... data to create a Follow
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Follow we want to update
+     *   }
+     * })
+     */
+    upsert<T extends FollowUpsertArgs>(args: SelectSubset<T, FollowUpsertArgs<ExtArgs>>): Prisma__FollowClient<$Result.GetResult<Prisma.$FollowPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Follows.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FollowCountArgs} args - Arguments to filter Follows to count.
+     * @example
+     * // Count the number of Follows
+     * const count = await prisma.follow.count({
+     *   where: {
+     *     // ... the filter for the Follows we want to count
+     *   }
+     * })
+    **/
+    count<T extends FollowCountArgs>(
+      args?: Subset<T, FollowCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], FollowCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Follow.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FollowAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends FollowAggregateArgs>(args: Subset<T, FollowAggregateArgs>): Prisma.PrismaPromise<GetFollowAggregateType<T>>
+
+    /**
+     * Group by Follow.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FollowGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends FollowGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: FollowGroupByArgs['orderBy'] }
+        : { orderBy?: FollowGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, FollowGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetFollowGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Follow model
+   */
+  readonly fields: FollowFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Follow.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__FollowClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    follower<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    following<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Follow model
+   */
+  interface FollowFieldRefs {
+    readonly id: FieldRef<"Follow", 'String'>
+    readonly followerId: FieldRef<"Follow", 'String'>
+    readonly followingId: FieldRef<"Follow", 'String'>
+    readonly createdAt: FieldRef<"Follow", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Follow findUnique
+   */
+  export type FollowFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Follow
+     */
+    select?: FollowSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Follow
+     */
+    omit?: FollowOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FollowInclude<ExtArgs> | null
+    /**
+     * Filter, which Follow to fetch.
+     */
+    where: FollowWhereUniqueInput
+  }
+
+  /**
+   * Follow findUniqueOrThrow
+   */
+  export type FollowFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Follow
+     */
+    select?: FollowSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Follow
+     */
+    omit?: FollowOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FollowInclude<ExtArgs> | null
+    /**
+     * Filter, which Follow to fetch.
+     */
+    where: FollowWhereUniqueInput
+  }
+
+  /**
+   * Follow findFirst
+   */
+  export type FollowFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Follow
+     */
+    select?: FollowSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Follow
+     */
+    omit?: FollowOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FollowInclude<ExtArgs> | null
+    /**
+     * Filter, which Follow to fetch.
+     */
+    where?: FollowWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Follows to fetch.
+     */
+    orderBy?: FollowOrderByWithRelationInput | FollowOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Follows.
+     */
+    cursor?: FollowWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Follows from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Follows.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Follows.
+     */
+    distinct?: FollowScalarFieldEnum | FollowScalarFieldEnum[]
+  }
+
+  /**
+   * Follow findFirstOrThrow
+   */
+  export type FollowFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Follow
+     */
+    select?: FollowSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Follow
+     */
+    omit?: FollowOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FollowInclude<ExtArgs> | null
+    /**
+     * Filter, which Follow to fetch.
+     */
+    where?: FollowWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Follows to fetch.
+     */
+    orderBy?: FollowOrderByWithRelationInput | FollowOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Follows.
+     */
+    cursor?: FollowWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Follows from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Follows.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Follows.
+     */
+    distinct?: FollowScalarFieldEnum | FollowScalarFieldEnum[]
+  }
+
+  /**
+   * Follow findMany
+   */
+  export type FollowFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Follow
+     */
+    select?: FollowSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Follow
+     */
+    omit?: FollowOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FollowInclude<ExtArgs> | null
+    /**
+     * Filter, which Follows to fetch.
+     */
+    where?: FollowWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Follows to fetch.
+     */
+    orderBy?: FollowOrderByWithRelationInput | FollowOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Follows.
+     */
+    cursor?: FollowWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Follows from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Follows.
+     */
+    skip?: number
+    distinct?: FollowScalarFieldEnum | FollowScalarFieldEnum[]
+  }
+
+  /**
+   * Follow create
+   */
+  export type FollowCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Follow
+     */
+    select?: FollowSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Follow
+     */
+    omit?: FollowOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FollowInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Follow.
+     */
+    data: XOR<FollowCreateInput, FollowUncheckedCreateInput>
+  }
+
+  /**
+   * Follow createMany
+   */
+  export type FollowCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Follows.
+     */
+    data: FollowCreateManyInput | FollowCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Follow createManyAndReturn
+   */
+  export type FollowCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Follow
+     */
+    select?: FollowSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Follow
+     */
+    omit?: FollowOmit<ExtArgs> | null
+    /**
+     * The data used to create many Follows.
+     */
+    data: FollowCreateManyInput | FollowCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FollowIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Follow update
+   */
+  export type FollowUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Follow
+     */
+    select?: FollowSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Follow
+     */
+    omit?: FollowOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FollowInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Follow.
+     */
+    data: XOR<FollowUpdateInput, FollowUncheckedUpdateInput>
+    /**
+     * Choose, which Follow to update.
+     */
+    where: FollowWhereUniqueInput
+  }
+
+  /**
+   * Follow updateMany
+   */
+  export type FollowUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Follows.
+     */
+    data: XOR<FollowUpdateManyMutationInput, FollowUncheckedUpdateManyInput>
+    /**
+     * Filter which Follows to update
+     */
+    where?: FollowWhereInput
+    /**
+     * Limit how many Follows to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Follow updateManyAndReturn
+   */
+  export type FollowUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Follow
+     */
+    select?: FollowSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Follow
+     */
+    omit?: FollowOmit<ExtArgs> | null
+    /**
+     * The data used to update Follows.
+     */
+    data: XOR<FollowUpdateManyMutationInput, FollowUncheckedUpdateManyInput>
+    /**
+     * Filter which Follows to update
+     */
+    where?: FollowWhereInput
+    /**
+     * Limit how many Follows to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FollowIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Follow upsert
+   */
+  export type FollowUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Follow
+     */
+    select?: FollowSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Follow
+     */
+    omit?: FollowOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FollowInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Follow to update in case it exists.
+     */
+    where: FollowWhereUniqueInput
+    /**
+     * In case the Follow found by the `where` argument doesn't exist, create a new Follow with this data.
+     */
+    create: XOR<FollowCreateInput, FollowUncheckedCreateInput>
+    /**
+     * In case the Follow was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<FollowUpdateInput, FollowUncheckedUpdateInput>
+  }
+
+  /**
+   * Follow delete
+   */
+  export type FollowDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Follow
+     */
+    select?: FollowSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Follow
+     */
+    omit?: FollowOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FollowInclude<ExtArgs> | null
+    /**
+     * Filter which Follow to delete.
+     */
+    where: FollowWhereUniqueInput
+  }
+
+  /**
+   * Follow deleteMany
+   */
+  export type FollowDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Follows to delete
+     */
+    where?: FollowWhereInput
+    /**
+     * Limit how many Follows to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Follow without action
+   */
+  export type FollowDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Follow
+     */
+    select?: FollowSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Follow
+     */
+    omit?: FollowOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FollowInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model MatchChallenge
+   */
+
+  export type AggregateMatchChallenge = {
+    _count: MatchChallengeCountAggregateOutputType | null
+    _min: MatchChallengeMinAggregateOutputType | null
+    _max: MatchChallengeMaxAggregateOutputType | null
+  }
+
+  export type MatchChallengeMinAggregateOutputType = {
+    id: string | null
+    inviterId: string | null
+    inviteeId: string | null
+    status: $Enums.MatchChallengeStatus | null
+    message: string | null
+    matchId: string | null
+    respondedAt: Date | null
+    createdAt: Date | null
+    userId: string | null
+  }
+
+  export type MatchChallengeMaxAggregateOutputType = {
+    id: string | null
+    inviterId: string | null
+    inviteeId: string | null
+    status: $Enums.MatchChallengeStatus | null
+    message: string | null
+    matchId: string | null
+    respondedAt: Date | null
+    createdAt: Date | null
+    userId: string | null
+  }
+
+  export type MatchChallengeCountAggregateOutputType = {
+    id: number
+    inviterId: number
+    inviteeId: number
+    status: number
+    message: number
+    matchId: number
+    respondedAt: number
+    createdAt: number
+    userId: number
+    _all: number
+  }
+
+
+  export type MatchChallengeMinAggregateInputType = {
+    id?: true
+    inviterId?: true
+    inviteeId?: true
+    status?: true
+    message?: true
+    matchId?: true
+    respondedAt?: true
+    createdAt?: true
+    userId?: true
+  }
+
+  export type MatchChallengeMaxAggregateInputType = {
+    id?: true
+    inviterId?: true
+    inviteeId?: true
+    status?: true
+    message?: true
+    matchId?: true
+    respondedAt?: true
+    createdAt?: true
+    userId?: true
+  }
+
+  export type MatchChallengeCountAggregateInputType = {
+    id?: true
+    inviterId?: true
+    inviteeId?: true
+    status?: true
+    message?: true
+    matchId?: true
+    respondedAt?: true
+    createdAt?: true
+    userId?: true
+    _all?: true
+  }
+
+  export type MatchChallengeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MatchChallenge to aggregate.
+     */
+    where?: MatchChallengeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatchChallenges to fetch.
+     */
+    orderBy?: MatchChallengeOrderByWithRelationInput | MatchChallengeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MatchChallengeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatchChallenges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatchChallenges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MatchChallenges
+    **/
+    _count?: true | MatchChallengeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MatchChallengeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MatchChallengeMaxAggregateInputType
+  }
+
+  export type GetMatchChallengeAggregateType<T extends MatchChallengeAggregateArgs> = {
+        [P in keyof T & keyof AggregateMatchChallenge]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMatchChallenge[P]>
+      : GetScalarType<T[P], AggregateMatchChallenge[P]>
+  }
+
+
+
+
+  export type MatchChallengeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MatchChallengeWhereInput
+    orderBy?: MatchChallengeOrderByWithAggregationInput | MatchChallengeOrderByWithAggregationInput[]
+    by: MatchChallengeScalarFieldEnum[] | MatchChallengeScalarFieldEnum
+    having?: MatchChallengeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MatchChallengeCountAggregateInputType | true
+    _min?: MatchChallengeMinAggregateInputType
+    _max?: MatchChallengeMaxAggregateInputType
+  }
+
+  export type MatchChallengeGroupByOutputType = {
+    id: string
+    inviterId: string
+    inviteeId: string
+    status: $Enums.MatchChallengeStatus
+    message: string | null
+    matchId: string | null
+    respondedAt: Date | null
+    createdAt: Date
+    userId: string | null
+    _count: MatchChallengeCountAggregateOutputType | null
+    _min: MatchChallengeMinAggregateOutputType | null
+    _max: MatchChallengeMaxAggregateOutputType | null
+  }
+
+  type GetMatchChallengeGroupByPayload<T extends MatchChallengeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MatchChallengeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MatchChallengeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MatchChallengeGroupByOutputType[P]>
+            : GetScalarType<T[P], MatchChallengeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MatchChallengeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    inviterId?: boolean
+    inviteeId?: boolean
+    status?: boolean
+    message?: boolean
+    matchId?: boolean
+    respondedAt?: boolean
+    createdAt?: boolean
+    userId?: boolean
+    inviter?: boolean | UserDefaultArgs<ExtArgs>
+    invitee?: boolean | UserDefaultArgs<ExtArgs>
+    match?: boolean | MatchChallenge$matchArgs<ExtArgs>
+    user?: boolean | MatchChallenge$userArgs<ExtArgs>
+  }, ExtArgs["result"]["matchChallenge"]>
+
+  export type MatchChallengeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    inviterId?: boolean
+    inviteeId?: boolean
+    status?: boolean
+    message?: boolean
+    matchId?: boolean
+    respondedAt?: boolean
+    createdAt?: boolean
+    userId?: boolean
+    inviter?: boolean | UserDefaultArgs<ExtArgs>
+    invitee?: boolean | UserDefaultArgs<ExtArgs>
+    match?: boolean | MatchChallenge$matchArgs<ExtArgs>
+    user?: boolean | MatchChallenge$userArgs<ExtArgs>
+  }, ExtArgs["result"]["matchChallenge"]>
+
+  export type MatchChallengeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    inviterId?: boolean
+    inviteeId?: boolean
+    status?: boolean
+    message?: boolean
+    matchId?: boolean
+    respondedAt?: boolean
+    createdAt?: boolean
+    userId?: boolean
+    inviter?: boolean | UserDefaultArgs<ExtArgs>
+    invitee?: boolean | UserDefaultArgs<ExtArgs>
+    match?: boolean | MatchChallenge$matchArgs<ExtArgs>
+    user?: boolean | MatchChallenge$userArgs<ExtArgs>
+  }, ExtArgs["result"]["matchChallenge"]>
+
+  export type MatchChallengeSelectScalar = {
+    id?: boolean
+    inviterId?: boolean
+    inviteeId?: boolean
+    status?: boolean
+    message?: boolean
+    matchId?: boolean
+    respondedAt?: boolean
+    createdAt?: boolean
+    userId?: boolean
+  }
+
+  export type MatchChallengeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "inviterId" | "inviteeId" | "status" | "message" | "matchId" | "respondedAt" | "createdAt" | "userId", ExtArgs["result"]["matchChallenge"]>
+  export type MatchChallengeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    inviter?: boolean | UserDefaultArgs<ExtArgs>
+    invitee?: boolean | UserDefaultArgs<ExtArgs>
+    match?: boolean | MatchChallenge$matchArgs<ExtArgs>
+    user?: boolean | MatchChallenge$userArgs<ExtArgs>
+  }
+  export type MatchChallengeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    inviter?: boolean | UserDefaultArgs<ExtArgs>
+    invitee?: boolean | UserDefaultArgs<ExtArgs>
+    match?: boolean | MatchChallenge$matchArgs<ExtArgs>
+    user?: boolean | MatchChallenge$userArgs<ExtArgs>
+  }
+  export type MatchChallengeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    inviter?: boolean | UserDefaultArgs<ExtArgs>
+    invitee?: boolean | UserDefaultArgs<ExtArgs>
+    match?: boolean | MatchChallenge$matchArgs<ExtArgs>
+    user?: boolean | MatchChallenge$userArgs<ExtArgs>
+  }
+
+  export type $MatchChallengePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MatchChallenge"
+    objects: {
+      inviter: Prisma.$UserPayload<ExtArgs>
+      invitee: Prisma.$UserPayload<ExtArgs>
+      match: Prisma.$MatchPayload<ExtArgs> | null
+      user: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      inviterId: string
+      inviteeId: string
+      status: $Enums.MatchChallengeStatus
+      message: string | null
+      matchId: string | null
+      respondedAt: Date | null
+      createdAt: Date
+      userId: string | null
+    }, ExtArgs["result"]["matchChallenge"]>
+    composites: {}
+  }
+
+  type MatchChallengeGetPayload<S extends boolean | null | undefined | MatchChallengeDefaultArgs> = $Result.GetResult<Prisma.$MatchChallengePayload, S>
+
+  type MatchChallengeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MatchChallengeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MatchChallengeCountAggregateInputType | true
+    }
+
+  export interface MatchChallengeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MatchChallenge'], meta: { name: 'MatchChallenge' } }
+    /**
+     * Find zero or one MatchChallenge that matches the filter.
+     * @param {MatchChallengeFindUniqueArgs} args - Arguments to find a MatchChallenge
+     * @example
+     * // Get one MatchChallenge
+     * const matchChallenge = await prisma.matchChallenge.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MatchChallengeFindUniqueArgs>(args: SelectSubset<T, MatchChallengeFindUniqueArgs<ExtArgs>>): Prisma__MatchChallengeClient<$Result.GetResult<Prisma.$MatchChallengePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MatchChallenge that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MatchChallengeFindUniqueOrThrowArgs} args - Arguments to find a MatchChallenge
+     * @example
+     * // Get one MatchChallenge
+     * const matchChallenge = await prisma.matchChallenge.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MatchChallengeFindUniqueOrThrowArgs>(args: SelectSubset<T, MatchChallengeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MatchChallengeClient<$Result.GetResult<Prisma.$MatchChallengePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MatchChallenge that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatchChallengeFindFirstArgs} args - Arguments to find a MatchChallenge
+     * @example
+     * // Get one MatchChallenge
+     * const matchChallenge = await prisma.matchChallenge.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MatchChallengeFindFirstArgs>(args?: SelectSubset<T, MatchChallengeFindFirstArgs<ExtArgs>>): Prisma__MatchChallengeClient<$Result.GetResult<Prisma.$MatchChallengePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MatchChallenge that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatchChallengeFindFirstOrThrowArgs} args - Arguments to find a MatchChallenge
+     * @example
+     * // Get one MatchChallenge
+     * const matchChallenge = await prisma.matchChallenge.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MatchChallengeFindFirstOrThrowArgs>(args?: SelectSubset<T, MatchChallengeFindFirstOrThrowArgs<ExtArgs>>): Prisma__MatchChallengeClient<$Result.GetResult<Prisma.$MatchChallengePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MatchChallenges that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatchChallengeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MatchChallenges
+     * const matchChallenges = await prisma.matchChallenge.findMany()
+     * 
+     * // Get first 10 MatchChallenges
+     * const matchChallenges = await prisma.matchChallenge.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const matchChallengeWithIdOnly = await prisma.matchChallenge.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MatchChallengeFindManyArgs>(args?: SelectSubset<T, MatchChallengeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchChallengePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MatchChallenge.
+     * @param {MatchChallengeCreateArgs} args - Arguments to create a MatchChallenge.
+     * @example
+     * // Create one MatchChallenge
+     * const MatchChallenge = await prisma.matchChallenge.create({
+     *   data: {
+     *     // ... data to create a MatchChallenge
+     *   }
+     * })
+     * 
+     */
+    create<T extends MatchChallengeCreateArgs>(args: SelectSubset<T, MatchChallengeCreateArgs<ExtArgs>>): Prisma__MatchChallengeClient<$Result.GetResult<Prisma.$MatchChallengePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MatchChallenges.
+     * @param {MatchChallengeCreateManyArgs} args - Arguments to create many MatchChallenges.
+     * @example
+     * // Create many MatchChallenges
+     * const matchChallenge = await prisma.matchChallenge.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MatchChallengeCreateManyArgs>(args?: SelectSubset<T, MatchChallengeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MatchChallenges and returns the data saved in the database.
+     * @param {MatchChallengeCreateManyAndReturnArgs} args - Arguments to create many MatchChallenges.
+     * @example
+     * // Create many MatchChallenges
+     * const matchChallenge = await prisma.matchChallenge.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MatchChallenges and only return the `id`
+     * const matchChallengeWithIdOnly = await prisma.matchChallenge.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MatchChallengeCreateManyAndReturnArgs>(args?: SelectSubset<T, MatchChallengeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchChallengePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a MatchChallenge.
+     * @param {MatchChallengeDeleteArgs} args - Arguments to delete one MatchChallenge.
+     * @example
+     * // Delete one MatchChallenge
+     * const MatchChallenge = await prisma.matchChallenge.delete({
+     *   where: {
+     *     // ... filter to delete one MatchChallenge
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MatchChallengeDeleteArgs>(args: SelectSubset<T, MatchChallengeDeleteArgs<ExtArgs>>): Prisma__MatchChallengeClient<$Result.GetResult<Prisma.$MatchChallengePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MatchChallenge.
+     * @param {MatchChallengeUpdateArgs} args - Arguments to update one MatchChallenge.
+     * @example
+     * // Update one MatchChallenge
+     * const matchChallenge = await prisma.matchChallenge.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MatchChallengeUpdateArgs>(args: SelectSubset<T, MatchChallengeUpdateArgs<ExtArgs>>): Prisma__MatchChallengeClient<$Result.GetResult<Prisma.$MatchChallengePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MatchChallenges.
+     * @param {MatchChallengeDeleteManyArgs} args - Arguments to filter MatchChallenges to delete.
+     * @example
+     * // Delete a few MatchChallenges
+     * const { count } = await prisma.matchChallenge.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MatchChallengeDeleteManyArgs>(args?: SelectSubset<T, MatchChallengeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MatchChallenges.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatchChallengeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MatchChallenges
+     * const matchChallenge = await prisma.matchChallenge.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MatchChallengeUpdateManyArgs>(args: SelectSubset<T, MatchChallengeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MatchChallenges and returns the data updated in the database.
+     * @param {MatchChallengeUpdateManyAndReturnArgs} args - Arguments to update many MatchChallenges.
+     * @example
+     * // Update many MatchChallenges
+     * const matchChallenge = await prisma.matchChallenge.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more MatchChallenges and only return the `id`
+     * const matchChallengeWithIdOnly = await prisma.matchChallenge.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MatchChallengeUpdateManyAndReturnArgs>(args: SelectSubset<T, MatchChallengeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchChallengePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one MatchChallenge.
+     * @param {MatchChallengeUpsertArgs} args - Arguments to update or create a MatchChallenge.
+     * @example
+     * // Update or create a MatchChallenge
+     * const matchChallenge = await prisma.matchChallenge.upsert({
+     *   create: {
+     *     // ... data to create a MatchChallenge
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MatchChallenge we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MatchChallengeUpsertArgs>(args: SelectSubset<T, MatchChallengeUpsertArgs<ExtArgs>>): Prisma__MatchChallengeClient<$Result.GetResult<Prisma.$MatchChallengePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MatchChallenges.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatchChallengeCountArgs} args - Arguments to filter MatchChallenges to count.
+     * @example
+     * // Count the number of MatchChallenges
+     * const count = await prisma.matchChallenge.count({
+     *   where: {
+     *     // ... the filter for the MatchChallenges we want to count
+     *   }
+     * })
+    **/
+    count<T extends MatchChallengeCountArgs>(
+      args?: Subset<T, MatchChallengeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MatchChallengeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MatchChallenge.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatchChallengeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MatchChallengeAggregateArgs>(args: Subset<T, MatchChallengeAggregateArgs>): Prisma.PrismaPromise<GetMatchChallengeAggregateType<T>>
+
+    /**
+     * Group by MatchChallenge.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatchChallengeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MatchChallengeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MatchChallengeGroupByArgs['orderBy'] }
+        : { orderBy?: MatchChallengeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MatchChallengeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMatchChallengeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MatchChallenge model
+   */
+  readonly fields: MatchChallengeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MatchChallenge.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MatchChallengeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    inviter<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    invitee<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    match<T extends MatchChallenge$matchArgs<ExtArgs> = {}>(args?: Subset<T, MatchChallenge$matchArgs<ExtArgs>>): Prisma__MatchClient<$Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    user<T extends MatchChallenge$userArgs<ExtArgs> = {}>(args?: Subset<T, MatchChallenge$userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MatchChallenge model
+   */
+  interface MatchChallengeFieldRefs {
+    readonly id: FieldRef<"MatchChallenge", 'String'>
+    readonly inviterId: FieldRef<"MatchChallenge", 'String'>
+    readonly inviteeId: FieldRef<"MatchChallenge", 'String'>
+    readonly status: FieldRef<"MatchChallenge", 'MatchChallengeStatus'>
+    readonly message: FieldRef<"MatchChallenge", 'String'>
+    readonly matchId: FieldRef<"MatchChallenge", 'String'>
+    readonly respondedAt: FieldRef<"MatchChallenge", 'DateTime'>
+    readonly createdAt: FieldRef<"MatchChallenge", 'DateTime'>
+    readonly userId: FieldRef<"MatchChallenge", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MatchChallenge findUnique
+   */
+  export type MatchChallengeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchChallenge
+     */
+    select?: MatchChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchChallenge
+     */
+    omit?: MatchChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchChallengeInclude<ExtArgs> | null
+    /**
+     * Filter, which MatchChallenge to fetch.
+     */
+    where: MatchChallengeWhereUniqueInput
+  }
+
+  /**
+   * MatchChallenge findUniqueOrThrow
+   */
+  export type MatchChallengeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchChallenge
+     */
+    select?: MatchChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchChallenge
+     */
+    omit?: MatchChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchChallengeInclude<ExtArgs> | null
+    /**
+     * Filter, which MatchChallenge to fetch.
+     */
+    where: MatchChallengeWhereUniqueInput
+  }
+
+  /**
+   * MatchChallenge findFirst
+   */
+  export type MatchChallengeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchChallenge
+     */
+    select?: MatchChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchChallenge
+     */
+    omit?: MatchChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchChallengeInclude<ExtArgs> | null
+    /**
+     * Filter, which MatchChallenge to fetch.
+     */
+    where?: MatchChallengeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatchChallenges to fetch.
+     */
+    orderBy?: MatchChallengeOrderByWithRelationInput | MatchChallengeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MatchChallenges.
+     */
+    cursor?: MatchChallengeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatchChallenges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatchChallenges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MatchChallenges.
+     */
+    distinct?: MatchChallengeScalarFieldEnum | MatchChallengeScalarFieldEnum[]
+  }
+
+  /**
+   * MatchChallenge findFirstOrThrow
+   */
+  export type MatchChallengeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchChallenge
+     */
+    select?: MatchChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchChallenge
+     */
+    omit?: MatchChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchChallengeInclude<ExtArgs> | null
+    /**
+     * Filter, which MatchChallenge to fetch.
+     */
+    where?: MatchChallengeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatchChallenges to fetch.
+     */
+    orderBy?: MatchChallengeOrderByWithRelationInput | MatchChallengeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MatchChallenges.
+     */
+    cursor?: MatchChallengeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatchChallenges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatchChallenges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MatchChallenges.
+     */
+    distinct?: MatchChallengeScalarFieldEnum | MatchChallengeScalarFieldEnum[]
+  }
+
+  /**
+   * MatchChallenge findMany
+   */
+  export type MatchChallengeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchChallenge
+     */
+    select?: MatchChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchChallenge
+     */
+    omit?: MatchChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchChallengeInclude<ExtArgs> | null
+    /**
+     * Filter, which MatchChallenges to fetch.
+     */
+    where?: MatchChallengeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatchChallenges to fetch.
+     */
+    orderBy?: MatchChallengeOrderByWithRelationInput | MatchChallengeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MatchChallenges.
+     */
+    cursor?: MatchChallengeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatchChallenges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatchChallenges.
+     */
+    skip?: number
+    distinct?: MatchChallengeScalarFieldEnum | MatchChallengeScalarFieldEnum[]
+  }
+
+  /**
+   * MatchChallenge create
+   */
+  export type MatchChallengeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchChallenge
+     */
+    select?: MatchChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchChallenge
+     */
+    omit?: MatchChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchChallengeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MatchChallenge.
+     */
+    data: XOR<MatchChallengeCreateInput, MatchChallengeUncheckedCreateInput>
+  }
+
+  /**
+   * MatchChallenge createMany
+   */
+  export type MatchChallengeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MatchChallenges.
+     */
+    data: MatchChallengeCreateManyInput | MatchChallengeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MatchChallenge createManyAndReturn
+   */
+  export type MatchChallengeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchChallenge
+     */
+    select?: MatchChallengeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchChallenge
+     */
+    omit?: MatchChallengeOmit<ExtArgs> | null
+    /**
+     * The data used to create many MatchChallenges.
+     */
+    data: MatchChallengeCreateManyInput | MatchChallengeCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchChallengeIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MatchChallenge update
+   */
+  export type MatchChallengeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchChallenge
+     */
+    select?: MatchChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchChallenge
+     */
+    omit?: MatchChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchChallengeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MatchChallenge.
+     */
+    data: XOR<MatchChallengeUpdateInput, MatchChallengeUncheckedUpdateInput>
+    /**
+     * Choose, which MatchChallenge to update.
+     */
+    where: MatchChallengeWhereUniqueInput
+  }
+
+  /**
+   * MatchChallenge updateMany
+   */
+  export type MatchChallengeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MatchChallenges.
+     */
+    data: XOR<MatchChallengeUpdateManyMutationInput, MatchChallengeUncheckedUpdateManyInput>
+    /**
+     * Filter which MatchChallenges to update
+     */
+    where?: MatchChallengeWhereInput
+    /**
+     * Limit how many MatchChallenges to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MatchChallenge updateManyAndReturn
+   */
+  export type MatchChallengeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchChallenge
+     */
+    select?: MatchChallengeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchChallenge
+     */
+    omit?: MatchChallengeOmit<ExtArgs> | null
+    /**
+     * The data used to update MatchChallenges.
+     */
+    data: XOR<MatchChallengeUpdateManyMutationInput, MatchChallengeUncheckedUpdateManyInput>
+    /**
+     * Filter which MatchChallenges to update
+     */
+    where?: MatchChallengeWhereInput
+    /**
+     * Limit how many MatchChallenges to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchChallengeIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MatchChallenge upsert
+   */
+  export type MatchChallengeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchChallenge
+     */
+    select?: MatchChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchChallenge
+     */
+    omit?: MatchChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchChallengeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MatchChallenge to update in case it exists.
+     */
+    where: MatchChallengeWhereUniqueInput
+    /**
+     * In case the MatchChallenge found by the `where` argument doesn't exist, create a new MatchChallenge with this data.
+     */
+    create: XOR<MatchChallengeCreateInput, MatchChallengeUncheckedCreateInput>
+    /**
+     * In case the MatchChallenge was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MatchChallengeUpdateInput, MatchChallengeUncheckedUpdateInput>
+  }
+
+  /**
+   * MatchChallenge delete
+   */
+  export type MatchChallengeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchChallenge
+     */
+    select?: MatchChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchChallenge
+     */
+    omit?: MatchChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchChallengeInclude<ExtArgs> | null
+    /**
+     * Filter which MatchChallenge to delete.
+     */
+    where: MatchChallengeWhereUniqueInput
+  }
+
+  /**
+   * MatchChallenge deleteMany
+   */
+  export type MatchChallengeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MatchChallenges to delete
+     */
+    where?: MatchChallengeWhereInput
+    /**
+     * Limit how many MatchChallenges to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MatchChallenge.match
+   */
+  export type MatchChallenge$matchArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Match
+     */
+    select?: MatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Match
+     */
+    omit?: MatchOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchInclude<ExtArgs> | null
+    where?: MatchWhereInput
+  }
+
+  /**
+   * MatchChallenge.user
+   */
+  export type MatchChallenge$userArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * MatchChallenge without action
+   */
+  export type MatchChallengeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchChallenge
+     */
+    select?: MatchChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatchChallenge
+     */
+    omit?: MatchChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchChallengeInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Achievement
+   */
+
+  export type AggregateAchievement = {
+    _count: AchievementCountAggregateOutputType | null
+    _avg: AchievementAvgAggregateOutputType | null
+    _sum: AchievementSumAggregateOutputType | null
+    _min: AchievementMinAggregateOutputType | null
+    _max: AchievementMaxAggregateOutputType | null
+  }
+
+  export type AchievementAvgAggregateOutputType = {
+    targetValue: number | null
+    sortOrder: number | null
+  }
+
+  export type AchievementSumAggregateOutputType = {
+    targetValue: number | null
+    sortOrder: number | null
+  }
+
+  export type AchievementMinAggregateOutputType = {
+    id: string | null
+    code: string | null
+    name: string | null
+    description: string | null
+    category: $Enums.AchievementCategory | null
+    targetValue: number | null
+    sortOrder: number | null
+    createdAt: Date | null
+  }
+
+  export type AchievementMaxAggregateOutputType = {
+    id: string | null
+    code: string | null
+    name: string | null
+    description: string | null
+    category: $Enums.AchievementCategory | null
+    targetValue: number | null
+    sortOrder: number | null
+    createdAt: Date | null
+  }
+
+  export type AchievementCountAggregateOutputType = {
+    id: number
+    code: number
+    name: number
+    description: number
+    category: number
+    targetValue: number
+    sortOrder: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type AchievementAvgAggregateInputType = {
+    targetValue?: true
+    sortOrder?: true
+  }
+
+  export type AchievementSumAggregateInputType = {
+    targetValue?: true
+    sortOrder?: true
+  }
+
+  export type AchievementMinAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    description?: true
+    category?: true
+    targetValue?: true
+    sortOrder?: true
+    createdAt?: true
+  }
+
+  export type AchievementMaxAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    description?: true
+    category?: true
+    targetValue?: true
+    sortOrder?: true
+    createdAt?: true
+  }
+
+  export type AchievementCountAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    description?: true
+    category?: true
+    targetValue?: true
+    sortOrder?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type AchievementAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Achievement to aggregate.
+     */
+    where?: AchievementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Achievements to fetch.
+     */
+    orderBy?: AchievementOrderByWithRelationInput | AchievementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AchievementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Achievements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Achievements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Achievements
+    **/
+    _count?: true | AchievementCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AchievementAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AchievementSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AchievementMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AchievementMaxAggregateInputType
+  }
+
+  export type GetAchievementAggregateType<T extends AchievementAggregateArgs> = {
+        [P in keyof T & keyof AggregateAchievement]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAchievement[P]>
+      : GetScalarType<T[P], AggregateAchievement[P]>
+  }
+
+
+
+
+  export type AchievementGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AchievementWhereInput
+    orderBy?: AchievementOrderByWithAggregationInput | AchievementOrderByWithAggregationInput[]
+    by: AchievementScalarFieldEnum[] | AchievementScalarFieldEnum
+    having?: AchievementScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AchievementCountAggregateInputType | true
+    _avg?: AchievementAvgAggregateInputType
+    _sum?: AchievementSumAggregateInputType
+    _min?: AchievementMinAggregateInputType
+    _max?: AchievementMaxAggregateInputType
+  }
+
+  export type AchievementGroupByOutputType = {
+    id: string
+    code: string
+    name: string
+    description: string
+    category: $Enums.AchievementCategory
+    targetValue: number
+    sortOrder: number
+    createdAt: Date
+    _count: AchievementCountAggregateOutputType | null
+    _avg: AchievementAvgAggregateOutputType | null
+    _sum: AchievementSumAggregateOutputType | null
+    _min: AchievementMinAggregateOutputType | null
+    _max: AchievementMaxAggregateOutputType | null
+  }
+
+  type GetAchievementGroupByPayload<T extends AchievementGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AchievementGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AchievementGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AchievementGroupByOutputType[P]>
+            : GetScalarType<T[P], AchievementGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AchievementSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    description?: boolean
+    category?: boolean
+    targetValue?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    unlocked?: boolean | Achievement$unlockedArgs<ExtArgs>
+    _count?: boolean | AchievementCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["achievement"]>
+
+  export type AchievementSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    description?: boolean
+    category?: boolean
+    targetValue?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["achievement"]>
+
+  export type AchievementSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    description?: boolean
+    category?: boolean
+    targetValue?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["achievement"]>
+
+  export type AchievementSelectScalar = {
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    description?: boolean
+    category?: boolean
+    targetValue?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+  }
+
+  export type AchievementOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "name" | "description" | "category" | "targetValue" | "sortOrder" | "createdAt", ExtArgs["result"]["achievement"]>
+  export type AchievementInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    unlocked?: boolean | Achievement$unlockedArgs<ExtArgs>
+    _count?: boolean | AchievementCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type AchievementIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type AchievementIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $AchievementPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Achievement"
+    objects: {
+      unlocked: Prisma.$UserAchievementPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      code: string
+      name: string
+      description: string
+      category: $Enums.AchievementCategory
+      targetValue: number
+      sortOrder: number
+      createdAt: Date
+    }, ExtArgs["result"]["achievement"]>
+    composites: {}
+  }
+
+  type AchievementGetPayload<S extends boolean | null | undefined | AchievementDefaultArgs> = $Result.GetResult<Prisma.$AchievementPayload, S>
+
+  type AchievementCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AchievementFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AchievementCountAggregateInputType | true
+    }
+
+  export interface AchievementDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Achievement'], meta: { name: 'Achievement' } }
+    /**
+     * Find zero or one Achievement that matches the filter.
+     * @param {AchievementFindUniqueArgs} args - Arguments to find a Achievement
+     * @example
+     * // Get one Achievement
+     * const achievement = await prisma.achievement.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AchievementFindUniqueArgs>(args: SelectSubset<T, AchievementFindUniqueArgs<ExtArgs>>): Prisma__AchievementClient<$Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Achievement that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AchievementFindUniqueOrThrowArgs} args - Arguments to find a Achievement
+     * @example
+     * // Get one Achievement
+     * const achievement = await prisma.achievement.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AchievementFindUniqueOrThrowArgs>(args: SelectSubset<T, AchievementFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AchievementClient<$Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Achievement that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AchievementFindFirstArgs} args - Arguments to find a Achievement
+     * @example
+     * // Get one Achievement
+     * const achievement = await prisma.achievement.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AchievementFindFirstArgs>(args?: SelectSubset<T, AchievementFindFirstArgs<ExtArgs>>): Prisma__AchievementClient<$Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Achievement that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AchievementFindFirstOrThrowArgs} args - Arguments to find a Achievement
+     * @example
+     * // Get one Achievement
+     * const achievement = await prisma.achievement.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AchievementFindFirstOrThrowArgs>(args?: SelectSubset<T, AchievementFindFirstOrThrowArgs<ExtArgs>>): Prisma__AchievementClient<$Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Achievements that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AchievementFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Achievements
+     * const achievements = await prisma.achievement.findMany()
+     * 
+     * // Get first 10 Achievements
+     * const achievements = await prisma.achievement.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const achievementWithIdOnly = await prisma.achievement.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AchievementFindManyArgs>(args?: SelectSubset<T, AchievementFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Achievement.
+     * @param {AchievementCreateArgs} args - Arguments to create a Achievement.
+     * @example
+     * // Create one Achievement
+     * const Achievement = await prisma.achievement.create({
+     *   data: {
+     *     // ... data to create a Achievement
+     *   }
+     * })
+     * 
+     */
+    create<T extends AchievementCreateArgs>(args: SelectSubset<T, AchievementCreateArgs<ExtArgs>>): Prisma__AchievementClient<$Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Achievements.
+     * @param {AchievementCreateManyArgs} args - Arguments to create many Achievements.
+     * @example
+     * // Create many Achievements
+     * const achievement = await prisma.achievement.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AchievementCreateManyArgs>(args?: SelectSubset<T, AchievementCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Achievements and returns the data saved in the database.
+     * @param {AchievementCreateManyAndReturnArgs} args - Arguments to create many Achievements.
+     * @example
+     * // Create many Achievements
+     * const achievement = await prisma.achievement.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Achievements and only return the `id`
+     * const achievementWithIdOnly = await prisma.achievement.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AchievementCreateManyAndReturnArgs>(args?: SelectSubset<T, AchievementCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Achievement.
+     * @param {AchievementDeleteArgs} args - Arguments to delete one Achievement.
+     * @example
+     * // Delete one Achievement
+     * const Achievement = await prisma.achievement.delete({
+     *   where: {
+     *     // ... filter to delete one Achievement
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AchievementDeleteArgs>(args: SelectSubset<T, AchievementDeleteArgs<ExtArgs>>): Prisma__AchievementClient<$Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Achievement.
+     * @param {AchievementUpdateArgs} args - Arguments to update one Achievement.
+     * @example
+     * // Update one Achievement
+     * const achievement = await prisma.achievement.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AchievementUpdateArgs>(args: SelectSubset<T, AchievementUpdateArgs<ExtArgs>>): Prisma__AchievementClient<$Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Achievements.
+     * @param {AchievementDeleteManyArgs} args - Arguments to filter Achievements to delete.
+     * @example
+     * // Delete a few Achievements
+     * const { count } = await prisma.achievement.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AchievementDeleteManyArgs>(args?: SelectSubset<T, AchievementDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Achievements.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AchievementUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Achievements
+     * const achievement = await prisma.achievement.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AchievementUpdateManyArgs>(args: SelectSubset<T, AchievementUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Achievements and returns the data updated in the database.
+     * @param {AchievementUpdateManyAndReturnArgs} args - Arguments to update many Achievements.
+     * @example
+     * // Update many Achievements
+     * const achievement = await prisma.achievement.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Achievements and only return the `id`
+     * const achievementWithIdOnly = await prisma.achievement.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AchievementUpdateManyAndReturnArgs>(args: SelectSubset<T, AchievementUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Achievement.
+     * @param {AchievementUpsertArgs} args - Arguments to update or create a Achievement.
+     * @example
+     * // Update or create a Achievement
+     * const achievement = await prisma.achievement.upsert({
+     *   create: {
+     *     // ... data to create a Achievement
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Achievement we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AchievementUpsertArgs>(args: SelectSubset<T, AchievementUpsertArgs<ExtArgs>>): Prisma__AchievementClient<$Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Achievements.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AchievementCountArgs} args - Arguments to filter Achievements to count.
+     * @example
+     * // Count the number of Achievements
+     * const count = await prisma.achievement.count({
+     *   where: {
+     *     // ... the filter for the Achievements we want to count
+     *   }
+     * })
+    **/
+    count<T extends AchievementCountArgs>(
+      args?: Subset<T, AchievementCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AchievementCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Achievement.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AchievementAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AchievementAggregateArgs>(args: Subset<T, AchievementAggregateArgs>): Prisma.PrismaPromise<GetAchievementAggregateType<T>>
+
+    /**
+     * Group by Achievement.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AchievementGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AchievementGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AchievementGroupByArgs['orderBy'] }
+        : { orderBy?: AchievementGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AchievementGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAchievementGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Achievement model
+   */
+  readonly fields: AchievementFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Achievement.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AchievementClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    unlocked<T extends Achievement$unlockedArgs<ExtArgs> = {}>(args?: Subset<T, Achievement$unlockedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserAchievementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Achievement model
+   */
+  interface AchievementFieldRefs {
+    readonly id: FieldRef<"Achievement", 'String'>
+    readonly code: FieldRef<"Achievement", 'String'>
+    readonly name: FieldRef<"Achievement", 'String'>
+    readonly description: FieldRef<"Achievement", 'String'>
+    readonly category: FieldRef<"Achievement", 'AchievementCategory'>
+    readonly targetValue: FieldRef<"Achievement", 'Int'>
+    readonly sortOrder: FieldRef<"Achievement", 'Int'>
+    readonly createdAt: FieldRef<"Achievement", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Achievement findUnique
+   */
+  export type AchievementFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Achievement
+     */
+    select?: AchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Achievement
+     */
+    omit?: AchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AchievementInclude<ExtArgs> | null
+    /**
+     * Filter, which Achievement to fetch.
+     */
+    where: AchievementWhereUniqueInput
+  }
+
+  /**
+   * Achievement findUniqueOrThrow
+   */
+  export type AchievementFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Achievement
+     */
+    select?: AchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Achievement
+     */
+    omit?: AchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AchievementInclude<ExtArgs> | null
+    /**
+     * Filter, which Achievement to fetch.
+     */
+    where: AchievementWhereUniqueInput
+  }
+
+  /**
+   * Achievement findFirst
+   */
+  export type AchievementFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Achievement
+     */
+    select?: AchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Achievement
+     */
+    omit?: AchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AchievementInclude<ExtArgs> | null
+    /**
+     * Filter, which Achievement to fetch.
+     */
+    where?: AchievementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Achievements to fetch.
+     */
+    orderBy?: AchievementOrderByWithRelationInput | AchievementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Achievements.
+     */
+    cursor?: AchievementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Achievements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Achievements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Achievements.
+     */
+    distinct?: AchievementScalarFieldEnum | AchievementScalarFieldEnum[]
+  }
+
+  /**
+   * Achievement findFirstOrThrow
+   */
+  export type AchievementFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Achievement
+     */
+    select?: AchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Achievement
+     */
+    omit?: AchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AchievementInclude<ExtArgs> | null
+    /**
+     * Filter, which Achievement to fetch.
+     */
+    where?: AchievementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Achievements to fetch.
+     */
+    orderBy?: AchievementOrderByWithRelationInput | AchievementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Achievements.
+     */
+    cursor?: AchievementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Achievements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Achievements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Achievements.
+     */
+    distinct?: AchievementScalarFieldEnum | AchievementScalarFieldEnum[]
+  }
+
+  /**
+   * Achievement findMany
+   */
+  export type AchievementFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Achievement
+     */
+    select?: AchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Achievement
+     */
+    omit?: AchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AchievementInclude<ExtArgs> | null
+    /**
+     * Filter, which Achievements to fetch.
+     */
+    where?: AchievementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Achievements to fetch.
+     */
+    orderBy?: AchievementOrderByWithRelationInput | AchievementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Achievements.
+     */
+    cursor?: AchievementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Achievements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Achievements.
+     */
+    skip?: number
+    distinct?: AchievementScalarFieldEnum | AchievementScalarFieldEnum[]
+  }
+
+  /**
+   * Achievement create
+   */
+  export type AchievementCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Achievement
+     */
+    select?: AchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Achievement
+     */
+    omit?: AchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AchievementInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Achievement.
+     */
+    data: XOR<AchievementCreateInput, AchievementUncheckedCreateInput>
+  }
+
+  /**
+   * Achievement createMany
+   */
+  export type AchievementCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Achievements.
+     */
+    data: AchievementCreateManyInput | AchievementCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Achievement createManyAndReturn
+   */
+  export type AchievementCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Achievement
+     */
+    select?: AchievementSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Achievement
+     */
+    omit?: AchievementOmit<ExtArgs> | null
+    /**
+     * The data used to create many Achievements.
+     */
+    data: AchievementCreateManyInput | AchievementCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Achievement update
+   */
+  export type AchievementUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Achievement
+     */
+    select?: AchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Achievement
+     */
+    omit?: AchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AchievementInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Achievement.
+     */
+    data: XOR<AchievementUpdateInput, AchievementUncheckedUpdateInput>
+    /**
+     * Choose, which Achievement to update.
+     */
+    where: AchievementWhereUniqueInput
+  }
+
+  /**
+   * Achievement updateMany
+   */
+  export type AchievementUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Achievements.
+     */
+    data: XOR<AchievementUpdateManyMutationInput, AchievementUncheckedUpdateManyInput>
+    /**
+     * Filter which Achievements to update
+     */
+    where?: AchievementWhereInput
+    /**
+     * Limit how many Achievements to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Achievement updateManyAndReturn
+   */
+  export type AchievementUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Achievement
+     */
+    select?: AchievementSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Achievement
+     */
+    omit?: AchievementOmit<ExtArgs> | null
+    /**
+     * The data used to update Achievements.
+     */
+    data: XOR<AchievementUpdateManyMutationInput, AchievementUncheckedUpdateManyInput>
+    /**
+     * Filter which Achievements to update
+     */
+    where?: AchievementWhereInput
+    /**
+     * Limit how many Achievements to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Achievement upsert
+   */
+  export type AchievementUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Achievement
+     */
+    select?: AchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Achievement
+     */
+    omit?: AchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AchievementInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Achievement to update in case it exists.
+     */
+    where: AchievementWhereUniqueInput
+    /**
+     * In case the Achievement found by the `where` argument doesn't exist, create a new Achievement with this data.
+     */
+    create: XOR<AchievementCreateInput, AchievementUncheckedCreateInput>
+    /**
+     * In case the Achievement was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AchievementUpdateInput, AchievementUncheckedUpdateInput>
+  }
+
+  /**
+   * Achievement delete
+   */
+  export type AchievementDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Achievement
+     */
+    select?: AchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Achievement
+     */
+    omit?: AchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AchievementInclude<ExtArgs> | null
+    /**
+     * Filter which Achievement to delete.
+     */
+    where: AchievementWhereUniqueInput
+  }
+
+  /**
+   * Achievement deleteMany
+   */
+  export type AchievementDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Achievements to delete
+     */
+    where?: AchievementWhereInput
+    /**
+     * Limit how many Achievements to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Achievement.unlocked
+   */
+  export type Achievement$unlockedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserAchievement
+     */
+    select?: UserAchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserAchievement
+     */
+    omit?: UserAchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserAchievementInclude<ExtArgs> | null
+    where?: UserAchievementWhereInput
+    orderBy?: UserAchievementOrderByWithRelationInput | UserAchievementOrderByWithRelationInput[]
+    cursor?: UserAchievementWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UserAchievementScalarFieldEnum | UserAchievementScalarFieldEnum[]
+  }
+
+  /**
+   * Achievement without action
+   */
+  export type AchievementDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Achievement
+     */
+    select?: AchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Achievement
+     */
+    omit?: AchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AchievementInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model UserAchievement
+   */
+
+  export type AggregateUserAchievement = {
+    _count: UserAchievementCountAggregateOutputType | null
+    _avg: UserAchievementAvgAggregateOutputType | null
+    _sum: UserAchievementSumAggregateOutputType | null
+    _min: UserAchievementMinAggregateOutputType | null
+    _max: UserAchievementMaxAggregateOutputType | null
+  }
+
+  export type UserAchievementAvgAggregateOutputType = {
+    progress: number | null
+  }
+
+  export type UserAchievementSumAggregateOutputType = {
+    progress: number | null
+  }
+
+  export type UserAchievementMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    achievementId: string | null
+    progress: number | null
+    unlockedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type UserAchievementMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    achievementId: string | null
+    progress: number | null
+    unlockedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type UserAchievementCountAggregateOutputType = {
+    id: number
+    userId: number
+    achievementId: number
+    progress: number
+    unlockedAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type UserAchievementAvgAggregateInputType = {
+    progress?: true
+  }
+
+  export type UserAchievementSumAggregateInputType = {
+    progress?: true
+  }
+
+  export type UserAchievementMinAggregateInputType = {
+    id?: true
+    userId?: true
+    achievementId?: true
+    progress?: true
+    unlockedAt?: true
+    createdAt?: true
+  }
+
+  export type UserAchievementMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    achievementId?: true
+    progress?: true
+    unlockedAt?: true
+    createdAt?: true
+  }
+
+  export type UserAchievementCountAggregateInputType = {
+    id?: true
+    userId?: true
+    achievementId?: true
+    progress?: true
+    unlockedAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type UserAchievementAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UserAchievement to aggregate.
+     */
+    where?: UserAchievementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserAchievements to fetch.
+     */
+    orderBy?: UserAchievementOrderByWithRelationInput | UserAchievementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: UserAchievementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserAchievements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserAchievements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned UserAchievements
+    **/
+    _count?: true | UserAchievementCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: UserAchievementAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: UserAchievementSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: UserAchievementMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: UserAchievementMaxAggregateInputType
+  }
+
+  export type GetUserAchievementAggregateType<T extends UserAchievementAggregateArgs> = {
+        [P in keyof T & keyof AggregateUserAchievement]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateUserAchievement[P]>
+      : GetScalarType<T[P], AggregateUserAchievement[P]>
+  }
+
+
+
+
+  export type UserAchievementGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserAchievementWhereInput
+    orderBy?: UserAchievementOrderByWithAggregationInput | UserAchievementOrderByWithAggregationInput[]
+    by: UserAchievementScalarFieldEnum[] | UserAchievementScalarFieldEnum
+    having?: UserAchievementScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: UserAchievementCountAggregateInputType | true
+    _avg?: UserAchievementAvgAggregateInputType
+    _sum?: UserAchievementSumAggregateInputType
+    _min?: UserAchievementMinAggregateInputType
+    _max?: UserAchievementMaxAggregateInputType
+  }
+
+  export type UserAchievementGroupByOutputType = {
+    id: string
+    userId: string
+    achievementId: string
+    progress: number
+    unlockedAt: Date | null
+    createdAt: Date
+    _count: UserAchievementCountAggregateOutputType | null
+    _avg: UserAchievementAvgAggregateOutputType | null
+    _sum: UserAchievementSumAggregateOutputType | null
+    _min: UserAchievementMinAggregateOutputType | null
+    _max: UserAchievementMaxAggregateOutputType | null
+  }
+
+  type GetUserAchievementGroupByPayload<T extends UserAchievementGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<UserAchievementGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof UserAchievementGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], UserAchievementGroupByOutputType[P]>
+            : GetScalarType<T[P], UserAchievementGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type UserAchievementSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    achievementId?: boolean
+    progress?: boolean
+    unlockedAt?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    achievement?: boolean | AchievementDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userAchievement"]>
+
+  export type UserAchievementSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    achievementId?: boolean
+    progress?: boolean
+    unlockedAt?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    achievement?: boolean | AchievementDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userAchievement"]>
+
+  export type UserAchievementSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    achievementId?: boolean
+    progress?: boolean
+    unlockedAt?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    achievement?: boolean | AchievementDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userAchievement"]>
+
+  export type UserAchievementSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    achievementId?: boolean
+    progress?: boolean
+    unlockedAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type UserAchievementOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "achievementId" | "progress" | "unlockedAt" | "createdAt", ExtArgs["result"]["userAchievement"]>
+  export type UserAchievementInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    achievement?: boolean | AchievementDefaultArgs<ExtArgs>
+  }
+  export type UserAchievementIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    achievement?: boolean | AchievementDefaultArgs<ExtArgs>
+  }
+  export type UserAchievementIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    achievement?: boolean | AchievementDefaultArgs<ExtArgs>
+  }
+
+  export type $UserAchievementPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "UserAchievement"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      achievement: Prisma.$AchievementPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      achievementId: string
+      progress: number
+      unlockedAt: Date | null
+      createdAt: Date
+    }, ExtArgs["result"]["userAchievement"]>
+    composites: {}
+  }
+
+  type UserAchievementGetPayload<S extends boolean | null | undefined | UserAchievementDefaultArgs> = $Result.GetResult<Prisma.$UserAchievementPayload, S>
+
+  type UserAchievementCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<UserAchievementFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: UserAchievementCountAggregateInputType | true
+    }
+
+  export interface UserAchievementDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['UserAchievement'], meta: { name: 'UserAchievement' } }
+    /**
+     * Find zero or one UserAchievement that matches the filter.
+     * @param {UserAchievementFindUniqueArgs} args - Arguments to find a UserAchievement
+     * @example
+     * // Get one UserAchievement
+     * const userAchievement = await prisma.userAchievement.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends UserAchievementFindUniqueArgs>(args: SelectSubset<T, UserAchievementFindUniqueArgs<ExtArgs>>): Prisma__UserAchievementClient<$Result.GetResult<Prisma.$UserAchievementPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one UserAchievement that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {UserAchievementFindUniqueOrThrowArgs} args - Arguments to find a UserAchievement
+     * @example
+     * // Get one UserAchievement
+     * const userAchievement = await prisma.userAchievement.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends UserAchievementFindUniqueOrThrowArgs>(args: SelectSubset<T, UserAchievementFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UserAchievementClient<$Result.GetResult<Prisma.$UserAchievementPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UserAchievement that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserAchievementFindFirstArgs} args - Arguments to find a UserAchievement
+     * @example
+     * // Get one UserAchievement
+     * const userAchievement = await prisma.userAchievement.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends UserAchievementFindFirstArgs>(args?: SelectSubset<T, UserAchievementFindFirstArgs<ExtArgs>>): Prisma__UserAchievementClient<$Result.GetResult<Prisma.$UserAchievementPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UserAchievement that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserAchievementFindFirstOrThrowArgs} args - Arguments to find a UserAchievement
+     * @example
+     * // Get one UserAchievement
+     * const userAchievement = await prisma.userAchievement.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends UserAchievementFindFirstOrThrowArgs>(args?: SelectSubset<T, UserAchievementFindFirstOrThrowArgs<ExtArgs>>): Prisma__UserAchievementClient<$Result.GetResult<Prisma.$UserAchievementPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more UserAchievements that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserAchievementFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all UserAchievements
+     * const userAchievements = await prisma.userAchievement.findMany()
+     * 
+     * // Get first 10 UserAchievements
+     * const userAchievements = await prisma.userAchievement.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const userAchievementWithIdOnly = await prisma.userAchievement.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends UserAchievementFindManyArgs>(args?: SelectSubset<T, UserAchievementFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserAchievementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a UserAchievement.
+     * @param {UserAchievementCreateArgs} args - Arguments to create a UserAchievement.
+     * @example
+     * // Create one UserAchievement
+     * const UserAchievement = await prisma.userAchievement.create({
+     *   data: {
+     *     // ... data to create a UserAchievement
+     *   }
+     * })
+     * 
+     */
+    create<T extends UserAchievementCreateArgs>(args: SelectSubset<T, UserAchievementCreateArgs<ExtArgs>>): Prisma__UserAchievementClient<$Result.GetResult<Prisma.$UserAchievementPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many UserAchievements.
+     * @param {UserAchievementCreateManyArgs} args - Arguments to create many UserAchievements.
+     * @example
+     * // Create many UserAchievements
+     * const userAchievement = await prisma.userAchievement.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends UserAchievementCreateManyArgs>(args?: SelectSubset<T, UserAchievementCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many UserAchievements and returns the data saved in the database.
+     * @param {UserAchievementCreateManyAndReturnArgs} args - Arguments to create many UserAchievements.
+     * @example
+     * // Create many UserAchievements
+     * const userAchievement = await prisma.userAchievement.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many UserAchievements and only return the `id`
+     * const userAchievementWithIdOnly = await prisma.userAchievement.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends UserAchievementCreateManyAndReturnArgs>(args?: SelectSubset<T, UserAchievementCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserAchievementPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a UserAchievement.
+     * @param {UserAchievementDeleteArgs} args - Arguments to delete one UserAchievement.
+     * @example
+     * // Delete one UserAchievement
+     * const UserAchievement = await prisma.userAchievement.delete({
+     *   where: {
+     *     // ... filter to delete one UserAchievement
+     *   }
+     * })
+     * 
+     */
+    delete<T extends UserAchievementDeleteArgs>(args: SelectSubset<T, UserAchievementDeleteArgs<ExtArgs>>): Prisma__UserAchievementClient<$Result.GetResult<Prisma.$UserAchievementPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one UserAchievement.
+     * @param {UserAchievementUpdateArgs} args - Arguments to update one UserAchievement.
+     * @example
+     * // Update one UserAchievement
+     * const userAchievement = await prisma.userAchievement.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends UserAchievementUpdateArgs>(args: SelectSubset<T, UserAchievementUpdateArgs<ExtArgs>>): Prisma__UserAchievementClient<$Result.GetResult<Prisma.$UserAchievementPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more UserAchievements.
+     * @param {UserAchievementDeleteManyArgs} args - Arguments to filter UserAchievements to delete.
+     * @example
+     * // Delete a few UserAchievements
+     * const { count } = await prisma.userAchievement.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends UserAchievementDeleteManyArgs>(args?: SelectSubset<T, UserAchievementDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UserAchievements.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserAchievementUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many UserAchievements
+     * const userAchievement = await prisma.userAchievement.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends UserAchievementUpdateManyArgs>(args: SelectSubset<T, UserAchievementUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UserAchievements and returns the data updated in the database.
+     * @param {UserAchievementUpdateManyAndReturnArgs} args - Arguments to update many UserAchievements.
+     * @example
+     * // Update many UserAchievements
+     * const userAchievement = await prisma.userAchievement.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more UserAchievements and only return the `id`
+     * const userAchievementWithIdOnly = await prisma.userAchievement.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends UserAchievementUpdateManyAndReturnArgs>(args: SelectSubset<T, UserAchievementUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserAchievementPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one UserAchievement.
+     * @param {UserAchievementUpsertArgs} args - Arguments to update or create a UserAchievement.
+     * @example
+     * // Update or create a UserAchievement
+     * const userAchievement = await prisma.userAchievement.upsert({
+     *   create: {
+     *     // ... data to create a UserAchievement
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the UserAchievement we want to update
+     *   }
+     * })
+     */
+    upsert<T extends UserAchievementUpsertArgs>(args: SelectSubset<T, UserAchievementUpsertArgs<ExtArgs>>): Prisma__UserAchievementClient<$Result.GetResult<Prisma.$UserAchievementPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of UserAchievements.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserAchievementCountArgs} args - Arguments to filter UserAchievements to count.
+     * @example
+     * // Count the number of UserAchievements
+     * const count = await prisma.userAchievement.count({
+     *   where: {
+     *     // ... the filter for the UserAchievements we want to count
+     *   }
+     * })
+    **/
+    count<T extends UserAchievementCountArgs>(
+      args?: Subset<T, UserAchievementCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], UserAchievementCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a UserAchievement.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserAchievementAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends UserAchievementAggregateArgs>(args: Subset<T, UserAchievementAggregateArgs>): Prisma.PrismaPromise<GetUserAchievementAggregateType<T>>
+
+    /**
+     * Group by UserAchievement.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserAchievementGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends UserAchievementGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: UserAchievementGroupByArgs['orderBy'] }
+        : { orderBy?: UserAchievementGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, UserAchievementGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUserAchievementGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the UserAchievement model
+   */
+  readonly fields: UserAchievementFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for UserAchievement.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__UserAchievementClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    achievement<T extends AchievementDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AchievementDefaultArgs<ExtArgs>>): Prisma__AchievementClient<$Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the UserAchievement model
+   */
+  interface UserAchievementFieldRefs {
+    readonly id: FieldRef<"UserAchievement", 'String'>
+    readonly userId: FieldRef<"UserAchievement", 'String'>
+    readonly achievementId: FieldRef<"UserAchievement", 'String'>
+    readonly progress: FieldRef<"UserAchievement", 'Int'>
+    readonly unlockedAt: FieldRef<"UserAchievement", 'DateTime'>
+    readonly createdAt: FieldRef<"UserAchievement", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * UserAchievement findUnique
+   */
+  export type UserAchievementFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserAchievement
+     */
+    select?: UserAchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserAchievement
+     */
+    omit?: UserAchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserAchievementInclude<ExtArgs> | null
+    /**
+     * Filter, which UserAchievement to fetch.
+     */
+    where: UserAchievementWhereUniqueInput
+  }
+
+  /**
+   * UserAchievement findUniqueOrThrow
+   */
+  export type UserAchievementFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserAchievement
+     */
+    select?: UserAchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserAchievement
+     */
+    omit?: UserAchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserAchievementInclude<ExtArgs> | null
+    /**
+     * Filter, which UserAchievement to fetch.
+     */
+    where: UserAchievementWhereUniqueInput
+  }
+
+  /**
+   * UserAchievement findFirst
+   */
+  export type UserAchievementFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserAchievement
+     */
+    select?: UserAchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserAchievement
+     */
+    omit?: UserAchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserAchievementInclude<ExtArgs> | null
+    /**
+     * Filter, which UserAchievement to fetch.
+     */
+    where?: UserAchievementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserAchievements to fetch.
+     */
+    orderBy?: UserAchievementOrderByWithRelationInput | UserAchievementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UserAchievements.
+     */
+    cursor?: UserAchievementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserAchievements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserAchievements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UserAchievements.
+     */
+    distinct?: UserAchievementScalarFieldEnum | UserAchievementScalarFieldEnum[]
+  }
+
+  /**
+   * UserAchievement findFirstOrThrow
+   */
+  export type UserAchievementFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserAchievement
+     */
+    select?: UserAchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserAchievement
+     */
+    omit?: UserAchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserAchievementInclude<ExtArgs> | null
+    /**
+     * Filter, which UserAchievement to fetch.
+     */
+    where?: UserAchievementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserAchievements to fetch.
+     */
+    orderBy?: UserAchievementOrderByWithRelationInput | UserAchievementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UserAchievements.
+     */
+    cursor?: UserAchievementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserAchievements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserAchievements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UserAchievements.
+     */
+    distinct?: UserAchievementScalarFieldEnum | UserAchievementScalarFieldEnum[]
+  }
+
+  /**
+   * UserAchievement findMany
+   */
+  export type UserAchievementFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserAchievement
+     */
+    select?: UserAchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserAchievement
+     */
+    omit?: UserAchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserAchievementInclude<ExtArgs> | null
+    /**
+     * Filter, which UserAchievements to fetch.
+     */
+    where?: UserAchievementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserAchievements to fetch.
+     */
+    orderBy?: UserAchievementOrderByWithRelationInput | UserAchievementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing UserAchievements.
+     */
+    cursor?: UserAchievementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserAchievements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserAchievements.
+     */
+    skip?: number
+    distinct?: UserAchievementScalarFieldEnum | UserAchievementScalarFieldEnum[]
+  }
+
+  /**
+   * UserAchievement create
+   */
+  export type UserAchievementCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserAchievement
+     */
+    select?: UserAchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserAchievement
+     */
+    omit?: UserAchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserAchievementInclude<ExtArgs> | null
+    /**
+     * The data needed to create a UserAchievement.
+     */
+    data: XOR<UserAchievementCreateInput, UserAchievementUncheckedCreateInput>
+  }
+
+  /**
+   * UserAchievement createMany
+   */
+  export type UserAchievementCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many UserAchievements.
+     */
+    data: UserAchievementCreateManyInput | UserAchievementCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * UserAchievement createManyAndReturn
+   */
+  export type UserAchievementCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserAchievement
+     */
+    select?: UserAchievementSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserAchievement
+     */
+    omit?: UserAchievementOmit<ExtArgs> | null
+    /**
+     * The data used to create many UserAchievements.
+     */
+    data: UserAchievementCreateManyInput | UserAchievementCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserAchievementIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * UserAchievement update
+   */
+  export type UserAchievementUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserAchievement
+     */
+    select?: UserAchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserAchievement
+     */
+    omit?: UserAchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserAchievementInclude<ExtArgs> | null
+    /**
+     * The data needed to update a UserAchievement.
+     */
+    data: XOR<UserAchievementUpdateInput, UserAchievementUncheckedUpdateInput>
+    /**
+     * Choose, which UserAchievement to update.
+     */
+    where: UserAchievementWhereUniqueInput
+  }
+
+  /**
+   * UserAchievement updateMany
+   */
+  export type UserAchievementUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update UserAchievements.
+     */
+    data: XOR<UserAchievementUpdateManyMutationInput, UserAchievementUncheckedUpdateManyInput>
+    /**
+     * Filter which UserAchievements to update
+     */
+    where?: UserAchievementWhereInput
+    /**
+     * Limit how many UserAchievements to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * UserAchievement updateManyAndReturn
+   */
+  export type UserAchievementUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserAchievement
+     */
+    select?: UserAchievementSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserAchievement
+     */
+    omit?: UserAchievementOmit<ExtArgs> | null
+    /**
+     * The data used to update UserAchievements.
+     */
+    data: XOR<UserAchievementUpdateManyMutationInput, UserAchievementUncheckedUpdateManyInput>
+    /**
+     * Filter which UserAchievements to update
+     */
+    where?: UserAchievementWhereInput
+    /**
+     * Limit how many UserAchievements to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserAchievementIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * UserAchievement upsert
+   */
+  export type UserAchievementUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserAchievement
+     */
+    select?: UserAchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserAchievement
+     */
+    omit?: UserAchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserAchievementInclude<ExtArgs> | null
+    /**
+     * The filter to search for the UserAchievement to update in case it exists.
+     */
+    where: UserAchievementWhereUniqueInput
+    /**
+     * In case the UserAchievement found by the `where` argument doesn't exist, create a new UserAchievement with this data.
+     */
+    create: XOR<UserAchievementCreateInput, UserAchievementUncheckedCreateInput>
+    /**
+     * In case the UserAchievement was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<UserAchievementUpdateInput, UserAchievementUncheckedUpdateInput>
+  }
+
+  /**
+   * UserAchievement delete
+   */
+  export type UserAchievementDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserAchievement
+     */
+    select?: UserAchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserAchievement
+     */
+    omit?: UserAchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserAchievementInclude<ExtArgs> | null
+    /**
+     * Filter which UserAchievement to delete.
+     */
+    where: UserAchievementWhereUniqueInput
+  }
+
+  /**
+   * UserAchievement deleteMany
+   */
+  export type UserAchievementDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UserAchievements to delete
+     */
+    where?: UserAchievementWhereInput
+    /**
+     * Limit how many UserAchievements to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * UserAchievement without action
+   */
+  export type UserAchievementDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserAchievement
+     */
+    select?: UserAchievementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserAchievement
+     */
+    omit?: UserAchievementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserAchievementInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model NotificationPreference
+   */
+
+  export type AggregateNotificationPreference = {
+    _count: NotificationPreferenceCountAggregateOutputType | null
+    _min: NotificationPreferenceMinAggregateOutputType | null
+    _max: NotificationPreferenceMaxAggregateOutputType | null
+  }
+
+  export type NotificationPreferenceMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    updatedAt: Date | null
+  }
+
+  export type NotificationPreferenceMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    updatedAt: Date | null
+  }
+
+  export type NotificationPreferenceCountAggregateOutputType = {
+    id: number
+    userId: number
+    categories: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type NotificationPreferenceMinAggregateInputType = {
+    id?: true
+    userId?: true
+    updatedAt?: true
+  }
+
+  export type NotificationPreferenceMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    updatedAt?: true
+  }
+
+  export type NotificationPreferenceCountAggregateInputType = {
+    id?: true
+    userId?: true
+    categories?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type NotificationPreferenceAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which NotificationPreference to aggregate.
+     */
+    where?: NotificationPreferenceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NotificationPreferences to fetch.
+     */
+    orderBy?: NotificationPreferenceOrderByWithRelationInput | NotificationPreferenceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: NotificationPreferenceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NotificationPreferences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NotificationPreferences.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned NotificationPreferences
+    **/
+    _count?: true | NotificationPreferenceCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: NotificationPreferenceMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: NotificationPreferenceMaxAggregateInputType
+  }
+
+  export type GetNotificationPreferenceAggregateType<T extends NotificationPreferenceAggregateArgs> = {
+        [P in keyof T & keyof AggregateNotificationPreference]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateNotificationPreference[P]>
+      : GetScalarType<T[P], AggregateNotificationPreference[P]>
+  }
+
+
+
+
+  export type NotificationPreferenceGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NotificationPreferenceWhereInput
+    orderBy?: NotificationPreferenceOrderByWithAggregationInput | NotificationPreferenceOrderByWithAggregationInput[]
+    by: NotificationPreferenceScalarFieldEnum[] | NotificationPreferenceScalarFieldEnum
+    having?: NotificationPreferenceScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: NotificationPreferenceCountAggregateInputType | true
+    _min?: NotificationPreferenceMinAggregateInputType
+    _max?: NotificationPreferenceMaxAggregateInputType
+  }
+
+  export type NotificationPreferenceGroupByOutputType = {
+    id: string
+    userId: string
+    categories: JsonValue
+    updatedAt: Date
+    _count: NotificationPreferenceCountAggregateOutputType | null
+    _min: NotificationPreferenceMinAggregateOutputType | null
+    _max: NotificationPreferenceMaxAggregateOutputType | null
+  }
+
+  type GetNotificationPreferenceGroupByPayload<T extends NotificationPreferenceGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<NotificationPreferenceGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof NotificationPreferenceGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], NotificationPreferenceGroupByOutputType[P]>
+            : GetScalarType<T[P], NotificationPreferenceGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type NotificationPreferenceSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    categories?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["notificationPreference"]>
+
+  export type NotificationPreferenceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    categories?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["notificationPreference"]>
+
+  export type NotificationPreferenceSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    categories?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["notificationPreference"]>
+
+  export type NotificationPreferenceSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    categories?: boolean
+    updatedAt?: boolean
+  }
+
+  export type NotificationPreferenceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "categories" | "updatedAt", ExtArgs["result"]["notificationPreference"]>
+  export type NotificationPreferenceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type NotificationPreferenceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type NotificationPreferenceIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $NotificationPreferencePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "NotificationPreference"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      categories: Prisma.JsonValue
+      updatedAt: Date
+    }, ExtArgs["result"]["notificationPreference"]>
+    composites: {}
+  }
+
+  type NotificationPreferenceGetPayload<S extends boolean | null | undefined | NotificationPreferenceDefaultArgs> = $Result.GetResult<Prisma.$NotificationPreferencePayload, S>
+
+  type NotificationPreferenceCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<NotificationPreferenceFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: NotificationPreferenceCountAggregateInputType | true
+    }
+
+  export interface NotificationPreferenceDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['NotificationPreference'], meta: { name: 'NotificationPreference' } }
+    /**
+     * Find zero or one NotificationPreference that matches the filter.
+     * @param {NotificationPreferenceFindUniqueArgs} args - Arguments to find a NotificationPreference
+     * @example
+     * // Get one NotificationPreference
+     * const notificationPreference = await prisma.notificationPreference.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends NotificationPreferenceFindUniqueArgs>(args: SelectSubset<T, NotificationPreferenceFindUniqueArgs<ExtArgs>>): Prisma__NotificationPreferenceClient<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one NotificationPreference that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {NotificationPreferenceFindUniqueOrThrowArgs} args - Arguments to find a NotificationPreference
+     * @example
+     * // Get one NotificationPreference
+     * const notificationPreference = await prisma.notificationPreference.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends NotificationPreferenceFindUniqueOrThrowArgs>(args: SelectSubset<T, NotificationPreferenceFindUniqueOrThrowArgs<ExtArgs>>): Prisma__NotificationPreferenceClient<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first NotificationPreference that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationPreferenceFindFirstArgs} args - Arguments to find a NotificationPreference
+     * @example
+     * // Get one NotificationPreference
+     * const notificationPreference = await prisma.notificationPreference.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends NotificationPreferenceFindFirstArgs>(args?: SelectSubset<T, NotificationPreferenceFindFirstArgs<ExtArgs>>): Prisma__NotificationPreferenceClient<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first NotificationPreference that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationPreferenceFindFirstOrThrowArgs} args - Arguments to find a NotificationPreference
+     * @example
+     * // Get one NotificationPreference
+     * const notificationPreference = await prisma.notificationPreference.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends NotificationPreferenceFindFirstOrThrowArgs>(args?: SelectSubset<T, NotificationPreferenceFindFirstOrThrowArgs<ExtArgs>>): Prisma__NotificationPreferenceClient<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more NotificationPreferences that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationPreferenceFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all NotificationPreferences
+     * const notificationPreferences = await prisma.notificationPreference.findMany()
+     * 
+     * // Get first 10 NotificationPreferences
+     * const notificationPreferences = await prisma.notificationPreference.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const notificationPreferenceWithIdOnly = await prisma.notificationPreference.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends NotificationPreferenceFindManyArgs>(args?: SelectSubset<T, NotificationPreferenceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a NotificationPreference.
+     * @param {NotificationPreferenceCreateArgs} args - Arguments to create a NotificationPreference.
+     * @example
+     * // Create one NotificationPreference
+     * const NotificationPreference = await prisma.notificationPreference.create({
+     *   data: {
+     *     // ... data to create a NotificationPreference
+     *   }
+     * })
+     * 
+     */
+    create<T extends NotificationPreferenceCreateArgs>(args: SelectSubset<T, NotificationPreferenceCreateArgs<ExtArgs>>): Prisma__NotificationPreferenceClient<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many NotificationPreferences.
+     * @param {NotificationPreferenceCreateManyArgs} args - Arguments to create many NotificationPreferences.
+     * @example
+     * // Create many NotificationPreferences
+     * const notificationPreference = await prisma.notificationPreference.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends NotificationPreferenceCreateManyArgs>(args?: SelectSubset<T, NotificationPreferenceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many NotificationPreferences and returns the data saved in the database.
+     * @param {NotificationPreferenceCreateManyAndReturnArgs} args - Arguments to create many NotificationPreferences.
+     * @example
+     * // Create many NotificationPreferences
+     * const notificationPreference = await prisma.notificationPreference.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many NotificationPreferences and only return the `id`
+     * const notificationPreferenceWithIdOnly = await prisma.notificationPreference.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends NotificationPreferenceCreateManyAndReturnArgs>(args?: SelectSubset<T, NotificationPreferenceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a NotificationPreference.
+     * @param {NotificationPreferenceDeleteArgs} args - Arguments to delete one NotificationPreference.
+     * @example
+     * // Delete one NotificationPreference
+     * const NotificationPreference = await prisma.notificationPreference.delete({
+     *   where: {
+     *     // ... filter to delete one NotificationPreference
+     *   }
+     * })
+     * 
+     */
+    delete<T extends NotificationPreferenceDeleteArgs>(args: SelectSubset<T, NotificationPreferenceDeleteArgs<ExtArgs>>): Prisma__NotificationPreferenceClient<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one NotificationPreference.
+     * @param {NotificationPreferenceUpdateArgs} args - Arguments to update one NotificationPreference.
+     * @example
+     * // Update one NotificationPreference
+     * const notificationPreference = await prisma.notificationPreference.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends NotificationPreferenceUpdateArgs>(args: SelectSubset<T, NotificationPreferenceUpdateArgs<ExtArgs>>): Prisma__NotificationPreferenceClient<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more NotificationPreferences.
+     * @param {NotificationPreferenceDeleteManyArgs} args - Arguments to filter NotificationPreferences to delete.
+     * @example
+     * // Delete a few NotificationPreferences
+     * const { count } = await prisma.notificationPreference.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends NotificationPreferenceDeleteManyArgs>(args?: SelectSubset<T, NotificationPreferenceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more NotificationPreferences.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationPreferenceUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many NotificationPreferences
+     * const notificationPreference = await prisma.notificationPreference.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends NotificationPreferenceUpdateManyArgs>(args: SelectSubset<T, NotificationPreferenceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more NotificationPreferences and returns the data updated in the database.
+     * @param {NotificationPreferenceUpdateManyAndReturnArgs} args - Arguments to update many NotificationPreferences.
+     * @example
+     * // Update many NotificationPreferences
+     * const notificationPreference = await prisma.notificationPreference.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more NotificationPreferences and only return the `id`
+     * const notificationPreferenceWithIdOnly = await prisma.notificationPreference.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends NotificationPreferenceUpdateManyAndReturnArgs>(args: SelectSubset<T, NotificationPreferenceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one NotificationPreference.
+     * @param {NotificationPreferenceUpsertArgs} args - Arguments to update or create a NotificationPreference.
+     * @example
+     * // Update or create a NotificationPreference
+     * const notificationPreference = await prisma.notificationPreference.upsert({
+     *   create: {
+     *     // ... data to create a NotificationPreference
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the NotificationPreference we want to update
+     *   }
+     * })
+     */
+    upsert<T extends NotificationPreferenceUpsertArgs>(args: SelectSubset<T, NotificationPreferenceUpsertArgs<ExtArgs>>): Prisma__NotificationPreferenceClient<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of NotificationPreferences.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationPreferenceCountArgs} args - Arguments to filter NotificationPreferences to count.
+     * @example
+     * // Count the number of NotificationPreferences
+     * const count = await prisma.notificationPreference.count({
+     *   where: {
+     *     // ... the filter for the NotificationPreferences we want to count
+     *   }
+     * })
+    **/
+    count<T extends NotificationPreferenceCountArgs>(
+      args?: Subset<T, NotificationPreferenceCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], NotificationPreferenceCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a NotificationPreference.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationPreferenceAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends NotificationPreferenceAggregateArgs>(args: Subset<T, NotificationPreferenceAggregateArgs>): Prisma.PrismaPromise<GetNotificationPreferenceAggregateType<T>>
+
+    /**
+     * Group by NotificationPreference.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationPreferenceGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends NotificationPreferenceGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: NotificationPreferenceGroupByArgs['orderBy'] }
+        : { orderBy?: NotificationPreferenceGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, NotificationPreferenceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetNotificationPreferenceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the NotificationPreference model
+   */
+  readonly fields: NotificationPreferenceFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for NotificationPreference.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__NotificationPreferenceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the NotificationPreference model
+   */
+  interface NotificationPreferenceFieldRefs {
+    readonly id: FieldRef<"NotificationPreference", 'String'>
+    readonly userId: FieldRef<"NotificationPreference", 'String'>
+    readonly categories: FieldRef<"NotificationPreference", 'Json'>
+    readonly updatedAt: FieldRef<"NotificationPreference", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * NotificationPreference findUnique
+   */
+  export type NotificationPreferenceFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+    /**
+     * Filter, which NotificationPreference to fetch.
+     */
+    where: NotificationPreferenceWhereUniqueInput
+  }
+
+  /**
+   * NotificationPreference findUniqueOrThrow
+   */
+  export type NotificationPreferenceFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+    /**
+     * Filter, which NotificationPreference to fetch.
+     */
+    where: NotificationPreferenceWhereUniqueInput
+  }
+
+  /**
+   * NotificationPreference findFirst
+   */
+  export type NotificationPreferenceFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+    /**
+     * Filter, which NotificationPreference to fetch.
+     */
+    where?: NotificationPreferenceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NotificationPreferences to fetch.
+     */
+    orderBy?: NotificationPreferenceOrderByWithRelationInput | NotificationPreferenceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for NotificationPreferences.
+     */
+    cursor?: NotificationPreferenceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NotificationPreferences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NotificationPreferences.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NotificationPreferences.
+     */
+    distinct?: NotificationPreferenceScalarFieldEnum | NotificationPreferenceScalarFieldEnum[]
+  }
+
+  /**
+   * NotificationPreference findFirstOrThrow
+   */
+  export type NotificationPreferenceFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+    /**
+     * Filter, which NotificationPreference to fetch.
+     */
+    where?: NotificationPreferenceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NotificationPreferences to fetch.
+     */
+    orderBy?: NotificationPreferenceOrderByWithRelationInput | NotificationPreferenceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for NotificationPreferences.
+     */
+    cursor?: NotificationPreferenceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NotificationPreferences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NotificationPreferences.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NotificationPreferences.
+     */
+    distinct?: NotificationPreferenceScalarFieldEnum | NotificationPreferenceScalarFieldEnum[]
+  }
+
+  /**
+   * NotificationPreference findMany
+   */
+  export type NotificationPreferenceFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+    /**
+     * Filter, which NotificationPreferences to fetch.
+     */
+    where?: NotificationPreferenceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NotificationPreferences to fetch.
+     */
+    orderBy?: NotificationPreferenceOrderByWithRelationInput | NotificationPreferenceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing NotificationPreferences.
+     */
+    cursor?: NotificationPreferenceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NotificationPreferences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NotificationPreferences.
+     */
+    skip?: number
+    distinct?: NotificationPreferenceScalarFieldEnum | NotificationPreferenceScalarFieldEnum[]
+  }
+
+  /**
+   * NotificationPreference create
+   */
+  export type NotificationPreferenceCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+    /**
+     * The data needed to create a NotificationPreference.
+     */
+    data: XOR<NotificationPreferenceCreateInput, NotificationPreferenceUncheckedCreateInput>
+  }
+
+  /**
+   * NotificationPreference createMany
+   */
+  export type NotificationPreferenceCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many NotificationPreferences.
+     */
+    data: NotificationPreferenceCreateManyInput | NotificationPreferenceCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * NotificationPreference createManyAndReturn
+   */
+  export type NotificationPreferenceCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * The data used to create many NotificationPreferences.
+     */
+    data: NotificationPreferenceCreateManyInput | NotificationPreferenceCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * NotificationPreference update
+   */
+  export type NotificationPreferenceUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+    /**
+     * The data needed to update a NotificationPreference.
+     */
+    data: XOR<NotificationPreferenceUpdateInput, NotificationPreferenceUncheckedUpdateInput>
+    /**
+     * Choose, which NotificationPreference to update.
+     */
+    where: NotificationPreferenceWhereUniqueInput
+  }
+
+  /**
+   * NotificationPreference updateMany
+   */
+  export type NotificationPreferenceUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update NotificationPreferences.
+     */
+    data: XOR<NotificationPreferenceUpdateManyMutationInput, NotificationPreferenceUncheckedUpdateManyInput>
+    /**
+     * Filter which NotificationPreferences to update
+     */
+    where?: NotificationPreferenceWhereInput
+    /**
+     * Limit how many NotificationPreferences to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * NotificationPreference updateManyAndReturn
+   */
+  export type NotificationPreferenceUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * The data used to update NotificationPreferences.
+     */
+    data: XOR<NotificationPreferenceUpdateManyMutationInput, NotificationPreferenceUncheckedUpdateManyInput>
+    /**
+     * Filter which NotificationPreferences to update
+     */
+    where?: NotificationPreferenceWhereInput
+    /**
+     * Limit how many NotificationPreferences to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * NotificationPreference upsert
+   */
+  export type NotificationPreferenceUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+    /**
+     * The filter to search for the NotificationPreference to update in case it exists.
+     */
+    where: NotificationPreferenceWhereUniqueInput
+    /**
+     * In case the NotificationPreference found by the `where` argument doesn't exist, create a new NotificationPreference with this data.
+     */
+    create: XOR<NotificationPreferenceCreateInput, NotificationPreferenceUncheckedCreateInput>
+    /**
+     * In case the NotificationPreference was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<NotificationPreferenceUpdateInput, NotificationPreferenceUncheckedUpdateInput>
+  }
+
+  /**
+   * NotificationPreference delete
+   */
+  export type NotificationPreferenceDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+    /**
+     * Filter which NotificationPreference to delete.
+     */
+    where: NotificationPreferenceWhereUniqueInput
+  }
+
+  /**
+   * NotificationPreference deleteMany
+   */
+  export type NotificationPreferenceDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which NotificationPreferences to delete
+     */
+    where?: NotificationPreferenceWhereInput
+    /**
+     * Limit how many NotificationPreferences to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * NotificationPreference without action
+   */
+  export type NotificationPreferenceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Announcement
+   */
+
+  export type AggregateAnnouncement = {
+    _count: AnnouncementCountAggregateOutputType | null
+    _min: AnnouncementMinAggregateOutputType | null
+    _max: AnnouncementMaxAggregateOutputType | null
+  }
+
+  export type AnnouncementMinAggregateOutputType = {
+    id: string | null
+    title: string | null
+    body: string | null
+    createdById: string | null
+    publishedAt: Date | null
+    expiresAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type AnnouncementMaxAggregateOutputType = {
+    id: string | null
+    title: string | null
+    body: string | null
+    createdById: string | null
+    publishedAt: Date | null
+    expiresAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type AnnouncementCountAggregateOutputType = {
+    id: number
+    title: number
+    body: number
+    createdById: number
+    publishedAt: number
+    expiresAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type AnnouncementMinAggregateInputType = {
+    id?: true
+    title?: true
+    body?: true
+    createdById?: true
+    publishedAt?: true
+    expiresAt?: true
+    createdAt?: true
+  }
+
+  export type AnnouncementMaxAggregateInputType = {
+    id?: true
+    title?: true
+    body?: true
+    createdById?: true
+    publishedAt?: true
+    expiresAt?: true
+    createdAt?: true
+  }
+
+  export type AnnouncementCountAggregateInputType = {
+    id?: true
+    title?: true
+    body?: true
+    createdById?: true
+    publishedAt?: true
+    expiresAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type AnnouncementAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Announcement to aggregate.
+     */
+    where?: AnnouncementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Announcements to fetch.
+     */
+    orderBy?: AnnouncementOrderByWithRelationInput | AnnouncementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AnnouncementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Announcements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Announcements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Announcements
+    **/
+    _count?: true | AnnouncementCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AnnouncementMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AnnouncementMaxAggregateInputType
+  }
+
+  export type GetAnnouncementAggregateType<T extends AnnouncementAggregateArgs> = {
+        [P in keyof T & keyof AggregateAnnouncement]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAnnouncement[P]>
+      : GetScalarType<T[P], AggregateAnnouncement[P]>
+  }
+
+
+
+
+  export type AnnouncementGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AnnouncementWhereInput
+    orderBy?: AnnouncementOrderByWithAggregationInput | AnnouncementOrderByWithAggregationInput[]
+    by: AnnouncementScalarFieldEnum[] | AnnouncementScalarFieldEnum
+    having?: AnnouncementScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AnnouncementCountAggregateInputType | true
+    _min?: AnnouncementMinAggregateInputType
+    _max?: AnnouncementMaxAggregateInputType
+  }
+
+  export type AnnouncementGroupByOutputType = {
+    id: string
+    title: string
+    body: string
+    createdById: string
+    publishedAt: Date
+    expiresAt: Date | null
+    createdAt: Date
+    _count: AnnouncementCountAggregateOutputType | null
+    _min: AnnouncementMinAggregateOutputType | null
+    _max: AnnouncementMaxAggregateOutputType | null
+  }
+
+  type GetAnnouncementGroupByPayload<T extends AnnouncementGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AnnouncementGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AnnouncementGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AnnouncementGroupByOutputType[P]>
+            : GetScalarType<T[P], AnnouncementGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AnnouncementSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    body?: boolean
+    createdById?: boolean
+    publishedAt?: boolean
+    expiresAt?: boolean
+    createdAt?: boolean
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["announcement"]>
+
+  export type AnnouncementSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    body?: boolean
+    createdById?: boolean
+    publishedAt?: boolean
+    expiresAt?: boolean
+    createdAt?: boolean
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["announcement"]>
+
+  export type AnnouncementSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    body?: boolean
+    createdById?: boolean
+    publishedAt?: boolean
+    expiresAt?: boolean
+    createdAt?: boolean
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["announcement"]>
+
+  export type AnnouncementSelectScalar = {
+    id?: boolean
+    title?: boolean
+    body?: boolean
+    createdById?: boolean
+    publishedAt?: boolean
+    expiresAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type AnnouncementOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "body" | "createdById" | "publishedAt" | "expiresAt" | "createdAt", ExtArgs["result"]["announcement"]>
+  export type AnnouncementInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AnnouncementIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AnnouncementIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $AnnouncementPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Announcement"
+    objects: {
+      createdBy: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      title: string
+      body: string
+      createdById: string
+      publishedAt: Date
+      expiresAt: Date | null
+      createdAt: Date
+    }, ExtArgs["result"]["announcement"]>
+    composites: {}
+  }
+
+  type AnnouncementGetPayload<S extends boolean | null | undefined | AnnouncementDefaultArgs> = $Result.GetResult<Prisma.$AnnouncementPayload, S>
+
+  type AnnouncementCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AnnouncementFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AnnouncementCountAggregateInputType | true
+    }
+
+  export interface AnnouncementDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Announcement'], meta: { name: 'Announcement' } }
+    /**
+     * Find zero or one Announcement that matches the filter.
+     * @param {AnnouncementFindUniqueArgs} args - Arguments to find a Announcement
+     * @example
+     * // Get one Announcement
+     * const announcement = await prisma.announcement.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AnnouncementFindUniqueArgs>(args: SelectSubset<T, AnnouncementFindUniqueArgs<ExtArgs>>): Prisma__AnnouncementClient<$Result.GetResult<Prisma.$AnnouncementPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Announcement that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AnnouncementFindUniqueOrThrowArgs} args - Arguments to find a Announcement
+     * @example
+     * // Get one Announcement
+     * const announcement = await prisma.announcement.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AnnouncementFindUniqueOrThrowArgs>(args: SelectSubset<T, AnnouncementFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AnnouncementClient<$Result.GetResult<Prisma.$AnnouncementPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Announcement that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AnnouncementFindFirstArgs} args - Arguments to find a Announcement
+     * @example
+     * // Get one Announcement
+     * const announcement = await prisma.announcement.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AnnouncementFindFirstArgs>(args?: SelectSubset<T, AnnouncementFindFirstArgs<ExtArgs>>): Prisma__AnnouncementClient<$Result.GetResult<Prisma.$AnnouncementPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Announcement that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AnnouncementFindFirstOrThrowArgs} args - Arguments to find a Announcement
+     * @example
+     * // Get one Announcement
+     * const announcement = await prisma.announcement.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AnnouncementFindFirstOrThrowArgs>(args?: SelectSubset<T, AnnouncementFindFirstOrThrowArgs<ExtArgs>>): Prisma__AnnouncementClient<$Result.GetResult<Prisma.$AnnouncementPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Announcements that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AnnouncementFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Announcements
+     * const announcements = await prisma.announcement.findMany()
+     * 
+     * // Get first 10 Announcements
+     * const announcements = await prisma.announcement.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const announcementWithIdOnly = await prisma.announcement.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AnnouncementFindManyArgs>(args?: SelectSubset<T, AnnouncementFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AnnouncementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Announcement.
+     * @param {AnnouncementCreateArgs} args - Arguments to create a Announcement.
+     * @example
+     * // Create one Announcement
+     * const Announcement = await prisma.announcement.create({
+     *   data: {
+     *     // ... data to create a Announcement
+     *   }
+     * })
+     * 
+     */
+    create<T extends AnnouncementCreateArgs>(args: SelectSubset<T, AnnouncementCreateArgs<ExtArgs>>): Prisma__AnnouncementClient<$Result.GetResult<Prisma.$AnnouncementPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Announcements.
+     * @param {AnnouncementCreateManyArgs} args - Arguments to create many Announcements.
+     * @example
+     * // Create many Announcements
+     * const announcement = await prisma.announcement.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AnnouncementCreateManyArgs>(args?: SelectSubset<T, AnnouncementCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Announcements and returns the data saved in the database.
+     * @param {AnnouncementCreateManyAndReturnArgs} args - Arguments to create many Announcements.
+     * @example
+     * // Create many Announcements
+     * const announcement = await prisma.announcement.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Announcements and only return the `id`
+     * const announcementWithIdOnly = await prisma.announcement.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AnnouncementCreateManyAndReturnArgs>(args?: SelectSubset<T, AnnouncementCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AnnouncementPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Announcement.
+     * @param {AnnouncementDeleteArgs} args - Arguments to delete one Announcement.
+     * @example
+     * // Delete one Announcement
+     * const Announcement = await prisma.announcement.delete({
+     *   where: {
+     *     // ... filter to delete one Announcement
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AnnouncementDeleteArgs>(args: SelectSubset<T, AnnouncementDeleteArgs<ExtArgs>>): Prisma__AnnouncementClient<$Result.GetResult<Prisma.$AnnouncementPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Announcement.
+     * @param {AnnouncementUpdateArgs} args - Arguments to update one Announcement.
+     * @example
+     * // Update one Announcement
+     * const announcement = await prisma.announcement.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AnnouncementUpdateArgs>(args: SelectSubset<T, AnnouncementUpdateArgs<ExtArgs>>): Prisma__AnnouncementClient<$Result.GetResult<Prisma.$AnnouncementPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Announcements.
+     * @param {AnnouncementDeleteManyArgs} args - Arguments to filter Announcements to delete.
+     * @example
+     * // Delete a few Announcements
+     * const { count } = await prisma.announcement.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AnnouncementDeleteManyArgs>(args?: SelectSubset<T, AnnouncementDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Announcements.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AnnouncementUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Announcements
+     * const announcement = await prisma.announcement.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AnnouncementUpdateManyArgs>(args: SelectSubset<T, AnnouncementUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Announcements and returns the data updated in the database.
+     * @param {AnnouncementUpdateManyAndReturnArgs} args - Arguments to update many Announcements.
+     * @example
+     * // Update many Announcements
+     * const announcement = await prisma.announcement.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Announcements and only return the `id`
+     * const announcementWithIdOnly = await prisma.announcement.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AnnouncementUpdateManyAndReturnArgs>(args: SelectSubset<T, AnnouncementUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AnnouncementPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Announcement.
+     * @param {AnnouncementUpsertArgs} args - Arguments to update or create a Announcement.
+     * @example
+     * // Update or create a Announcement
+     * const announcement = await prisma.announcement.upsert({
+     *   create: {
+     *     // ... data to create a Announcement
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Announcement we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AnnouncementUpsertArgs>(args: SelectSubset<T, AnnouncementUpsertArgs<ExtArgs>>): Prisma__AnnouncementClient<$Result.GetResult<Prisma.$AnnouncementPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Announcements.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AnnouncementCountArgs} args - Arguments to filter Announcements to count.
+     * @example
+     * // Count the number of Announcements
+     * const count = await prisma.announcement.count({
+     *   where: {
+     *     // ... the filter for the Announcements we want to count
+     *   }
+     * })
+    **/
+    count<T extends AnnouncementCountArgs>(
+      args?: Subset<T, AnnouncementCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AnnouncementCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Announcement.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AnnouncementAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AnnouncementAggregateArgs>(args: Subset<T, AnnouncementAggregateArgs>): Prisma.PrismaPromise<GetAnnouncementAggregateType<T>>
+
+    /**
+     * Group by Announcement.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AnnouncementGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AnnouncementGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AnnouncementGroupByArgs['orderBy'] }
+        : { orderBy?: AnnouncementGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AnnouncementGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAnnouncementGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Announcement model
+   */
+  readonly fields: AnnouncementFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Announcement.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AnnouncementClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    createdBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Announcement model
+   */
+  interface AnnouncementFieldRefs {
+    readonly id: FieldRef<"Announcement", 'String'>
+    readonly title: FieldRef<"Announcement", 'String'>
+    readonly body: FieldRef<"Announcement", 'String'>
+    readonly createdById: FieldRef<"Announcement", 'String'>
+    readonly publishedAt: FieldRef<"Announcement", 'DateTime'>
+    readonly expiresAt: FieldRef<"Announcement", 'DateTime'>
+    readonly createdAt: FieldRef<"Announcement", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Announcement findUnique
+   */
+  export type AnnouncementFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Announcement
+     */
+    select?: AnnouncementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Announcement
+     */
+    omit?: AnnouncementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnnouncementInclude<ExtArgs> | null
+    /**
+     * Filter, which Announcement to fetch.
+     */
+    where: AnnouncementWhereUniqueInput
+  }
+
+  /**
+   * Announcement findUniqueOrThrow
+   */
+  export type AnnouncementFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Announcement
+     */
+    select?: AnnouncementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Announcement
+     */
+    omit?: AnnouncementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnnouncementInclude<ExtArgs> | null
+    /**
+     * Filter, which Announcement to fetch.
+     */
+    where: AnnouncementWhereUniqueInput
+  }
+
+  /**
+   * Announcement findFirst
+   */
+  export type AnnouncementFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Announcement
+     */
+    select?: AnnouncementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Announcement
+     */
+    omit?: AnnouncementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnnouncementInclude<ExtArgs> | null
+    /**
+     * Filter, which Announcement to fetch.
+     */
+    where?: AnnouncementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Announcements to fetch.
+     */
+    orderBy?: AnnouncementOrderByWithRelationInput | AnnouncementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Announcements.
+     */
+    cursor?: AnnouncementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Announcements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Announcements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Announcements.
+     */
+    distinct?: AnnouncementScalarFieldEnum | AnnouncementScalarFieldEnum[]
+  }
+
+  /**
+   * Announcement findFirstOrThrow
+   */
+  export type AnnouncementFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Announcement
+     */
+    select?: AnnouncementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Announcement
+     */
+    omit?: AnnouncementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnnouncementInclude<ExtArgs> | null
+    /**
+     * Filter, which Announcement to fetch.
+     */
+    where?: AnnouncementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Announcements to fetch.
+     */
+    orderBy?: AnnouncementOrderByWithRelationInput | AnnouncementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Announcements.
+     */
+    cursor?: AnnouncementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Announcements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Announcements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Announcements.
+     */
+    distinct?: AnnouncementScalarFieldEnum | AnnouncementScalarFieldEnum[]
+  }
+
+  /**
+   * Announcement findMany
+   */
+  export type AnnouncementFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Announcement
+     */
+    select?: AnnouncementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Announcement
+     */
+    omit?: AnnouncementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnnouncementInclude<ExtArgs> | null
+    /**
+     * Filter, which Announcements to fetch.
+     */
+    where?: AnnouncementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Announcements to fetch.
+     */
+    orderBy?: AnnouncementOrderByWithRelationInput | AnnouncementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Announcements.
+     */
+    cursor?: AnnouncementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Announcements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Announcements.
+     */
+    skip?: number
+    distinct?: AnnouncementScalarFieldEnum | AnnouncementScalarFieldEnum[]
+  }
+
+  /**
+   * Announcement create
+   */
+  export type AnnouncementCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Announcement
+     */
+    select?: AnnouncementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Announcement
+     */
+    omit?: AnnouncementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnnouncementInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Announcement.
+     */
+    data: XOR<AnnouncementCreateInput, AnnouncementUncheckedCreateInput>
+  }
+
+  /**
+   * Announcement createMany
+   */
+  export type AnnouncementCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Announcements.
+     */
+    data: AnnouncementCreateManyInput | AnnouncementCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Announcement createManyAndReturn
+   */
+  export type AnnouncementCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Announcement
+     */
+    select?: AnnouncementSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Announcement
+     */
+    omit?: AnnouncementOmit<ExtArgs> | null
+    /**
+     * The data used to create many Announcements.
+     */
+    data: AnnouncementCreateManyInput | AnnouncementCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnnouncementIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Announcement update
+   */
+  export type AnnouncementUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Announcement
+     */
+    select?: AnnouncementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Announcement
+     */
+    omit?: AnnouncementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnnouncementInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Announcement.
+     */
+    data: XOR<AnnouncementUpdateInput, AnnouncementUncheckedUpdateInput>
+    /**
+     * Choose, which Announcement to update.
+     */
+    where: AnnouncementWhereUniqueInput
+  }
+
+  /**
+   * Announcement updateMany
+   */
+  export type AnnouncementUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Announcements.
+     */
+    data: XOR<AnnouncementUpdateManyMutationInput, AnnouncementUncheckedUpdateManyInput>
+    /**
+     * Filter which Announcements to update
+     */
+    where?: AnnouncementWhereInput
+    /**
+     * Limit how many Announcements to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Announcement updateManyAndReturn
+   */
+  export type AnnouncementUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Announcement
+     */
+    select?: AnnouncementSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Announcement
+     */
+    omit?: AnnouncementOmit<ExtArgs> | null
+    /**
+     * The data used to update Announcements.
+     */
+    data: XOR<AnnouncementUpdateManyMutationInput, AnnouncementUncheckedUpdateManyInput>
+    /**
+     * Filter which Announcements to update
+     */
+    where?: AnnouncementWhereInput
+    /**
+     * Limit how many Announcements to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnnouncementIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Announcement upsert
+   */
+  export type AnnouncementUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Announcement
+     */
+    select?: AnnouncementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Announcement
+     */
+    omit?: AnnouncementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnnouncementInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Announcement to update in case it exists.
+     */
+    where: AnnouncementWhereUniqueInput
+    /**
+     * In case the Announcement found by the `where` argument doesn't exist, create a new Announcement with this data.
+     */
+    create: XOR<AnnouncementCreateInput, AnnouncementUncheckedCreateInput>
+    /**
+     * In case the Announcement was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AnnouncementUpdateInput, AnnouncementUncheckedUpdateInput>
+  }
+
+  /**
+   * Announcement delete
+   */
+  export type AnnouncementDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Announcement
+     */
+    select?: AnnouncementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Announcement
+     */
+    omit?: AnnouncementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnnouncementInclude<ExtArgs> | null
+    /**
+     * Filter which Announcement to delete.
+     */
+    where: AnnouncementWhereUniqueInput
+  }
+
+  /**
+   * Announcement deleteMany
+   */
+  export type AnnouncementDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Announcements to delete
+     */
+    where?: AnnouncementWhereInput
+    /**
+     * Limit how many Announcements to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Announcement without action
+   */
+  export type AnnouncementDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Announcement
+     */
+    select?: AnnouncementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Announcement
+     */
+    omit?: AnnouncementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnnouncementInclude<ExtArgs> | null
   }
 
 
@@ -29794,15 +37439,92 @@ export namespace Prisma {
   export const NotificationScalarFieldEnum: {
     id: 'id',
     userId: 'userId',
+    actorId: 'actorId',
     type: 'type',
+    category: 'category',
     title: 'title',
     body: 'body',
     link: 'link',
+    metadata: 'metadata',
     readAt: 'readAt',
     createdAt: 'createdAt'
   };
 
   export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+  export const FollowScalarFieldEnum: {
+    id: 'id',
+    followerId: 'followerId',
+    followingId: 'followingId',
+    createdAt: 'createdAt'
+  };
+
+  export type FollowScalarFieldEnum = (typeof FollowScalarFieldEnum)[keyof typeof FollowScalarFieldEnum]
+
+
+  export const MatchChallengeScalarFieldEnum: {
+    id: 'id',
+    inviterId: 'inviterId',
+    inviteeId: 'inviteeId',
+    status: 'status',
+    message: 'message',
+    matchId: 'matchId',
+    respondedAt: 'respondedAt',
+    createdAt: 'createdAt',
+    userId: 'userId'
+  };
+
+  export type MatchChallengeScalarFieldEnum = (typeof MatchChallengeScalarFieldEnum)[keyof typeof MatchChallengeScalarFieldEnum]
+
+
+  export const AchievementScalarFieldEnum: {
+    id: 'id',
+    code: 'code',
+    name: 'name',
+    description: 'description',
+    category: 'category',
+    targetValue: 'targetValue',
+    sortOrder: 'sortOrder',
+    createdAt: 'createdAt'
+  };
+
+  export type AchievementScalarFieldEnum = (typeof AchievementScalarFieldEnum)[keyof typeof AchievementScalarFieldEnum]
+
+
+  export const UserAchievementScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    achievementId: 'achievementId',
+    progress: 'progress',
+    unlockedAt: 'unlockedAt',
+    createdAt: 'createdAt'
+  };
+
+  export type UserAchievementScalarFieldEnum = (typeof UserAchievementScalarFieldEnum)[keyof typeof UserAchievementScalarFieldEnum]
+
+
+  export const NotificationPreferenceScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    categories: 'categories',
+    updatedAt: 'updatedAt'
+  };
+
+  export type NotificationPreferenceScalarFieldEnum = (typeof NotificationPreferenceScalarFieldEnum)[keyof typeof NotificationPreferenceScalarFieldEnum]
+
+
+  export const AnnouncementScalarFieldEnum: {
+    id: 'id',
+    title: 'title',
+    body: 'body',
+    createdById: 'createdById',
+    publishedAt: 'publishedAt',
+    expiresAt: 'expiresAt',
+    createdAt: 'createdAt'
+  };
+
+  export type AnnouncementScalarFieldEnum = (typeof AnnouncementScalarFieldEnum)[keyof typeof AnnouncementScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -29819,6 +37541,13 @@ export namespace Prisma {
   };
 
   export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+  export const JsonNullValueInput: {
+    JsonNull: typeof JsonNull
+  };
+
+  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
   export const QueryMode: {
@@ -30223,6 +37952,34 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'MatchChallengeStatus'
+   */
+  export type EnumMatchChallengeStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatchChallengeStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'MatchChallengeStatus[]'
+   */
+  export type ListEnumMatchChallengeStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatchChallengeStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'AchievementCategory'
+   */
+  export type EnumAchievementCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AchievementCategory'>
+    
+
+
+  /**
+   * Reference to a field of type 'AchievementCategory[]'
+   */
+  export type ListEnumAchievementCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AchievementCategory[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -30339,6 +38096,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionListRelationFilter
     moderationActionsReceived?: ModerationActionListRelationFilter
     notifications?: NotificationListRelationFilter
+    notificationsActed?: NotificationListRelationFilter
+    notificationPreference?: XOR<NotificationPreferenceNullableScalarRelationFilter, NotificationPreferenceWhereInput> | null
+    follows?: FollowListRelationFilter
+    followers?: FollowListRelationFilter
+    challengesSent?: MatchChallengeListRelationFilter
+    challengesReceived?: MatchChallengeListRelationFilter
+    achievements?: UserAchievementListRelationFilter
+    announcementsCreated?: AnnouncementListRelationFilter
+    matchChallenges?: MatchChallengeListRelationFilter
     matchCorrections?: MatchCorrectionListRelationFilter
     reportNotes?: ReportNoteListRelationFilter
   }
@@ -30388,6 +38154,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionOrderByRelationAggregateInput
     moderationActionsReceived?: ModerationActionOrderByRelationAggregateInput
     notifications?: NotificationOrderByRelationAggregateInput
+    notificationsActed?: NotificationOrderByRelationAggregateInput
+    notificationPreference?: NotificationPreferenceOrderByWithRelationInput
+    follows?: FollowOrderByRelationAggregateInput
+    followers?: FollowOrderByRelationAggregateInput
+    challengesSent?: MatchChallengeOrderByRelationAggregateInput
+    challengesReceived?: MatchChallengeOrderByRelationAggregateInput
+    achievements?: UserAchievementOrderByRelationAggregateInput
+    announcementsCreated?: AnnouncementOrderByRelationAggregateInput
+    matchChallenges?: MatchChallengeOrderByRelationAggregateInput
     matchCorrections?: MatchCorrectionOrderByRelationAggregateInput
     reportNotes?: ReportNoteOrderByRelationAggregateInput
   }
@@ -30440,6 +38215,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionListRelationFilter
     moderationActionsReceived?: ModerationActionListRelationFilter
     notifications?: NotificationListRelationFilter
+    notificationsActed?: NotificationListRelationFilter
+    notificationPreference?: XOR<NotificationPreferenceNullableScalarRelationFilter, NotificationPreferenceWhereInput> | null
+    follows?: FollowListRelationFilter
+    followers?: FollowListRelationFilter
+    challengesSent?: MatchChallengeListRelationFilter
+    challengesReceived?: MatchChallengeListRelationFilter
+    achievements?: UserAchievementListRelationFilter
+    announcementsCreated?: AnnouncementListRelationFilter
+    matchChallenges?: MatchChallengeListRelationFilter
     matchCorrections?: MatchCorrectionListRelationFilter
     reportNotes?: ReportNoteListRelationFilter
   }, "id" | "email">
@@ -30864,6 +38648,7 @@ export namespace Prisma {
     commands?: MatchCommandListRelationFilter
     tournamentFixture?: XOR<TournamentFixtureNullableScalarRelationFilter, TournamentFixtureWhereInput> | null
     corrections?: MatchCorrectionListRelationFilter
+    matchChallenges?: MatchChallengeListRelationFilter
   }
 
   export type MatchOrderByWithRelationInput = {
@@ -30903,6 +38688,7 @@ export namespace Prisma {
     commands?: MatchCommandOrderByRelationAggregateInput
     tournamentFixture?: TournamentFixtureOrderByWithRelationInput
     corrections?: MatchCorrectionOrderByRelationAggregateInput
+    matchChallenges?: MatchChallengeOrderByRelationAggregateInput
   }
 
   export type MatchWhereUniqueInput = Prisma.AtLeast<{
@@ -30945,6 +38731,7 @@ export namespace Prisma {
     commands?: MatchCommandListRelationFilter
     tournamentFixture?: XOR<TournamentFixtureNullableScalarRelationFilter, TournamentFixtureWhereInput> | null
     corrections?: MatchCorrectionListRelationFilter
+    matchChallenges?: MatchChallengeListRelationFilter
   }, "id" | "requestId">
 
   export type MatchOrderByWithAggregationInput = {
@@ -32211,25 +39998,33 @@ export namespace Prisma {
     NOT?: NotificationWhereInput | NotificationWhereInput[]
     id?: StringFilter<"Notification"> | string
     userId?: StringNullableFilter<"Notification"> | string | null
+    actorId?: StringNullableFilter<"Notification"> | string | null
     type?: EnumNotificationTypeFilter<"Notification"> | $Enums.NotificationType
+    category?: StringFilter<"Notification"> | string
     title?: StringFilter<"Notification"> | string
     body?: StringFilter<"Notification"> | string
     link?: StringNullableFilter<"Notification"> | string | null
+    metadata?: JsonNullableFilter<"Notification">
     readAt?: DateTimeNullableFilter<"Notification"> | Date | string | null
     createdAt?: DateTimeFilter<"Notification"> | Date | string
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    actor?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
   }
 
   export type NotificationOrderByWithRelationInput = {
     id?: SortOrder
     userId?: SortOrderInput | SortOrder
+    actorId?: SortOrderInput | SortOrder
     type?: SortOrder
+    category?: SortOrder
     title?: SortOrder
     body?: SortOrder
     link?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
     readAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     user?: UserOrderByWithRelationInput
+    actor?: UserOrderByWithRelationInput
   }
 
   export type NotificationWhereUniqueInput = Prisma.AtLeast<{
@@ -32238,22 +40033,29 @@ export namespace Prisma {
     OR?: NotificationWhereInput[]
     NOT?: NotificationWhereInput | NotificationWhereInput[]
     userId?: StringNullableFilter<"Notification"> | string | null
+    actorId?: StringNullableFilter<"Notification"> | string | null
     type?: EnumNotificationTypeFilter<"Notification"> | $Enums.NotificationType
+    category?: StringFilter<"Notification"> | string
     title?: StringFilter<"Notification"> | string
     body?: StringFilter<"Notification"> | string
     link?: StringNullableFilter<"Notification"> | string | null
+    metadata?: JsonNullableFilter<"Notification">
     readAt?: DateTimeNullableFilter<"Notification"> | Date | string | null
     createdAt?: DateTimeFilter<"Notification"> | Date | string
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    actor?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
   }, "id">
 
   export type NotificationOrderByWithAggregationInput = {
     id?: SortOrder
     userId?: SortOrderInput | SortOrder
+    actorId?: SortOrderInput | SortOrder
     type?: SortOrder
+    category?: SortOrder
     title?: SortOrder
     body?: SortOrder
     link?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
     readAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: NotificationCountOrderByAggregateInput
@@ -32267,12 +40069,406 @@ export namespace Prisma {
     NOT?: NotificationScalarWhereWithAggregatesInput | NotificationScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Notification"> | string
     userId?: StringNullableWithAggregatesFilter<"Notification"> | string | null
+    actorId?: StringNullableWithAggregatesFilter<"Notification"> | string | null
     type?: EnumNotificationTypeWithAggregatesFilter<"Notification"> | $Enums.NotificationType
+    category?: StringWithAggregatesFilter<"Notification"> | string
     title?: StringWithAggregatesFilter<"Notification"> | string
     body?: StringWithAggregatesFilter<"Notification"> | string
     link?: StringNullableWithAggregatesFilter<"Notification"> | string | null
+    metadata?: JsonNullableWithAggregatesFilter<"Notification">
     readAt?: DateTimeNullableWithAggregatesFilter<"Notification"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Notification"> | Date | string
+  }
+
+  export type FollowWhereInput = {
+    AND?: FollowWhereInput | FollowWhereInput[]
+    OR?: FollowWhereInput[]
+    NOT?: FollowWhereInput | FollowWhereInput[]
+    id?: StringFilter<"Follow"> | string
+    followerId?: StringFilter<"Follow"> | string
+    followingId?: StringFilter<"Follow"> | string
+    createdAt?: DateTimeFilter<"Follow"> | Date | string
+    follower?: XOR<UserScalarRelationFilter, UserWhereInput>
+    following?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type FollowOrderByWithRelationInput = {
+    id?: SortOrder
+    followerId?: SortOrder
+    followingId?: SortOrder
+    createdAt?: SortOrder
+    follower?: UserOrderByWithRelationInput
+    following?: UserOrderByWithRelationInput
+  }
+
+  export type FollowWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    followerId_followingId?: FollowFollowerIdFollowingIdCompoundUniqueInput
+    AND?: FollowWhereInput | FollowWhereInput[]
+    OR?: FollowWhereInput[]
+    NOT?: FollowWhereInput | FollowWhereInput[]
+    followerId?: StringFilter<"Follow"> | string
+    followingId?: StringFilter<"Follow"> | string
+    createdAt?: DateTimeFilter<"Follow"> | Date | string
+    follower?: XOR<UserScalarRelationFilter, UserWhereInput>
+    following?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "followerId_followingId">
+
+  export type FollowOrderByWithAggregationInput = {
+    id?: SortOrder
+    followerId?: SortOrder
+    followingId?: SortOrder
+    createdAt?: SortOrder
+    _count?: FollowCountOrderByAggregateInput
+    _max?: FollowMaxOrderByAggregateInput
+    _min?: FollowMinOrderByAggregateInput
+  }
+
+  export type FollowScalarWhereWithAggregatesInput = {
+    AND?: FollowScalarWhereWithAggregatesInput | FollowScalarWhereWithAggregatesInput[]
+    OR?: FollowScalarWhereWithAggregatesInput[]
+    NOT?: FollowScalarWhereWithAggregatesInput | FollowScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Follow"> | string
+    followerId?: StringWithAggregatesFilter<"Follow"> | string
+    followingId?: StringWithAggregatesFilter<"Follow"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"Follow"> | Date | string
+  }
+
+  export type MatchChallengeWhereInput = {
+    AND?: MatchChallengeWhereInput | MatchChallengeWhereInput[]
+    OR?: MatchChallengeWhereInput[]
+    NOT?: MatchChallengeWhereInput | MatchChallengeWhereInput[]
+    id?: StringFilter<"MatchChallenge"> | string
+    inviterId?: StringFilter<"MatchChallenge"> | string
+    inviteeId?: StringFilter<"MatchChallenge"> | string
+    status?: EnumMatchChallengeStatusFilter<"MatchChallenge"> | $Enums.MatchChallengeStatus
+    message?: StringNullableFilter<"MatchChallenge"> | string | null
+    matchId?: StringNullableFilter<"MatchChallenge"> | string | null
+    respondedAt?: DateTimeNullableFilter<"MatchChallenge"> | Date | string | null
+    createdAt?: DateTimeFilter<"MatchChallenge"> | Date | string
+    userId?: StringNullableFilter<"MatchChallenge"> | string | null
+    inviter?: XOR<UserScalarRelationFilter, UserWhereInput>
+    invitee?: XOR<UserScalarRelationFilter, UserWhereInput>
+    match?: XOR<MatchNullableScalarRelationFilter, MatchWhereInput> | null
+    user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type MatchChallengeOrderByWithRelationInput = {
+    id?: SortOrder
+    inviterId?: SortOrder
+    inviteeId?: SortOrder
+    status?: SortOrder
+    message?: SortOrderInput | SortOrder
+    matchId?: SortOrderInput | SortOrder
+    respondedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    inviter?: UserOrderByWithRelationInput
+    invitee?: UserOrderByWithRelationInput
+    match?: MatchOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type MatchChallengeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: MatchChallengeWhereInput | MatchChallengeWhereInput[]
+    OR?: MatchChallengeWhereInput[]
+    NOT?: MatchChallengeWhereInput | MatchChallengeWhereInput[]
+    inviterId?: StringFilter<"MatchChallenge"> | string
+    inviteeId?: StringFilter<"MatchChallenge"> | string
+    status?: EnumMatchChallengeStatusFilter<"MatchChallenge"> | $Enums.MatchChallengeStatus
+    message?: StringNullableFilter<"MatchChallenge"> | string | null
+    matchId?: StringNullableFilter<"MatchChallenge"> | string | null
+    respondedAt?: DateTimeNullableFilter<"MatchChallenge"> | Date | string | null
+    createdAt?: DateTimeFilter<"MatchChallenge"> | Date | string
+    userId?: StringNullableFilter<"MatchChallenge"> | string | null
+    inviter?: XOR<UserScalarRelationFilter, UserWhereInput>
+    invitee?: XOR<UserScalarRelationFilter, UserWhereInput>
+    match?: XOR<MatchNullableScalarRelationFilter, MatchWhereInput> | null
+    user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id">
+
+  export type MatchChallengeOrderByWithAggregationInput = {
+    id?: SortOrder
+    inviterId?: SortOrder
+    inviteeId?: SortOrder
+    status?: SortOrder
+    message?: SortOrderInput | SortOrder
+    matchId?: SortOrderInput | SortOrder
+    respondedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    _count?: MatchChallengeCountOrderByAggregateInput
+    _max?: MatchChallengeMaxOrderByAggregateInput
+    _min?: MatchChallengeMinOrderByAggregateInput
+  }
+
+  export type MatchChallengeScalarWhereWithAggregatesInput = {
+    AND?: MatchChallengeScalarWhereWithAggregatesInput | MatchChallengeScalarWhereWithAggregatesInput[]
+    OR?: MatchChallengeScalarWhereWithAggregatesInput[]
+    NOT?: MatchChallengeScalarWhereWithAggregatesInput | MatchChallengeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MatchChallenge"> | string
+    inviterId?: StringWithAggregatesFilter<"MatchChallenge"> | string
+    inviteeId?: StringWithAggregatesFilter<"MatchChallenge"> | string
+    status?: EnumMatchChallengeStatusWithAggregatesFilter<"MatchChallenge"> | $Enums.MatchChallengeStatus
+    message?: StringNullableWithAggregatesFilter<"MatchChallenge"> | string | null
+    matchId?: StringNullableWithAggregatesFilter<"MatchChallenge"> | string | null
+    respondedAt?: DateTimeNullableWithAggregatesFilter<"MatchChallenge"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"MatchChallenge"> | Date | string
+    userId?: StringNullableWithAggregatesFilter<"MatchChallenge"> | string | null
+  }
+
+  export type AchievementWhereInput = {
+    AND?: AchievementWhereInput | AchievementWhereInput[]
+    OR?: AchievementWhereInput[]
+    NOT?: AchievementWhereInput | AchievementWhereInput[]
+    id?: StringFilter<"Achievement"> | string
+    code?: StringFilter<"Achievement"> | string
+    name?: StringFilter<"Achievement"> | string
+    description?: StringFilter<"Achievement"> | string
+    category?: EnumAchievementCategoryFilter<"Achievement"> | $Enums.AchievementCategory
+    targetValue?: IntFilter<"Achievement"> | number
+    sortOrder?: IntFilter<"Achievement"> | number
+    createdAt?: DateTimeFilter<"Achievement"> | Date | string
+    unlocked?: UserAchievementListRelationFilter
+  }
+
+  export type AchievementOrderByWithRelationInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    category?: SortOrder
+    targetValue?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    unlocked?: UserAchievementOrderByRelationAggregateInput
+  }
+
+  export type AchievementWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    code?: string
+    AND?: AchievementWhereInput | AchievementWhereInput[]
+    OR?: AchievementWhereInput[]
+    NOT?: AchievementWhereInput | AchievementWhereInput[]
+    name?: StringFilter<"Achievement"> | string
+    description?: StringFilter<"Achievement"> | string
+    category?: EnumAchievementCategoryFilter<"Achievement"> | $Enums.AchievementCategory
+    targetValue?: IntFilter<"Achievement"> | number
+    sortOrder?: IntFilter<"Achievement"> | number
+    createdAt?: DateTimeFilter<"Achievement"> | Date | string
+    unlocked?: UserAchievementListRelationFilter
+  }, "id" | "code">
+
+  export type AchievementOrderByWithAggregationInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    category?: SortOrder
+    targetValue?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    _count?: AchievementCountOrderByAggregateInput
+    _avg?: AchievementAvgOrderByAggregateInput
+    _max?: AchievementMaxOrderByAggregateInput
+    _min?: AchievementMinOrderByAggregateInput
+    _sum?: AchievementSumOrderByAggregateInput
+  }
+
+  export type AchievementScalarWhereWithAggregatesInput = {
+    AND?: AchievementScalarWhereWithAggregatesInput | AchievementScalarWhereWithAggregatesInput[]
+    OR?: AchievementScalarWhereWithAggregatesInput[]
+    NOT?: AchievementScalarWhereWithAggregatesInput | AchievementScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Achievement"> | string
+    code?: StringWithAggregatesFilter<"Achievement"> | string
+    name?: StringWithAggregatesFilter<"Achievement"> | string
+    description?: StringWithAggregatesFilter<"Achievement"> | string
+    category?: EnumAchievementCategoryWithAggregatesFilter<"Achievement"> | $Enums.AchievementCategory
+    targetValue?: IntWithAggregatesFilter<"Achievement"> | number
+    sortOrder?: IntWithAggregatesFilter<"Achievement"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"Achievement"> | Date | string
+  }
+
+  export type UserAchievementWhereInput = {
+    AND?: UserAchievementWhereInput | UserAchievementWhereInput[]
+    OR?: UserAchievementWhereInput[]
+    NOT?: UserAchievementWhereInput | UserAchievementWhereInput[]
+    id?: StringFilter<"UserAchievement"> | string
+    userId?: StringFilter<"UserAchievement"> | string
+    achievementId?: StringFilter<"UserAchievement"> | string
+    progress?: IntFilter<"UserAchievement"> | number
+    unlockedAt?: DateTimeNullableFilter<"UserAchievement"> | Date | string | null
+    createdAt?: DateTimeFilter<"UserAchievement"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    achievement?: XOR<AchievementScalarRelationFilter, AchievementWhereInput>
+  }
+
+  export type UserAchievementOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    achievementId?: SortOrder
+    progress?: SortOrder
+    unlockedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    achievement?: AchievementOrderByWithRelationInput
+  }
+
+  export type UserAchievementWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId_achievementId?: UserAchievementUserIdAchievementIdCompoundUniqueInput
+    AND?: UserAchievementWhereInput | UserAchievementWhereInput[]
+    OR?: UserAchievementWhereInput[]
+    NOT?: UserAchievementWhereInput | UserAchievementWhereInput[]
+    userId?: StringFilter<"UserAchievement"> | string
+    achievementId?: StringFilter<"UserAchievement"> | string
+    progress?: IntFilter<"UserAchievement"> | number
+    unlockedAt?: DateTimeNullableFilter<"UserAchievement"> | Date | string | null
+    createdAt?: DateTimeFilter<"UserAchievement"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    achievement?: XOR<AchievementScalarRelationFilter, AchievementWhereInput>
+  }, "id" | "userId_achievementId">
+
+  export type UserAchievementOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    achievementId?: SortOrder
+    progress?: SortOrder
+    unlockedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: UserAchievementCountOrderByAggregateInput
+    _avg?: UserAchievementAvgOrderByAggregateInput
+    _max?: UserAchievementMaxOrderByAggregateInput
+    _min?: UserAchievementMinOrderByAggregateInput
+    _sum?: UserAchievementSumOrderByAggregateInput
+  }
+
+  export type UserAchievementScalarWhereWithAggregatesInput = {
+    AND?: UserAchievementScalarWhereWithAggregatesInput | UserAchievementScalarWhereWithAggregatesInput[]
+    OR?: UserAchievementScalarWhereWithAggregatesInput[]
+    NOT?: UserAchievementScalarWhereWithAggregatesInput | UserAchievementScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"UserAchievement"> | string
+    userId?: StringWithAggregatesFilter<"UserAchievement"> | string
+    achievementId?: StringWithAggregatesFilter<"UserAchievement"> | string
+    progress?: IntWithAggregatesFilter<"UserAchievement"> | number
+    unlockedAt?: DateTimeNullableWithAggregatesFilter<"UserAchievement"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"UserAchievement"> | Date | string
+  }
+
+  export type NotificationPreferenceWhereInput = {
+    AND?: NotificationPreferenceWhereInput | NotificationPreferenceWhereInput[]
+    OR?: NotificationPreferenceWhereInput[]
+    NOT?: NotificationPreferenceWhereInput | NotificationPreferenceWhereInput[]
+    id?: StringFilter<"NotificationPreference"> | string
+    userId?: StringFilter<"NotificationPreference"> | string
+    categories?: JsonFilter<"NotificationPreference">
+    updatedAt?: DateTimeFilter<"NotificationPreference"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type NotificationPreferenceOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    categories?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type NotificationPreferenceWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId?: string
+    AND?: NotificationPreferenceWhereInput | NotificationPreferenceWhereInput[]
+    OR?: NotificationPreferenceWhereInput[]
+    NOT?: NotificationPreferenceWhereInput | NotificationPreferenceWhereInput[]
+    categories?: JsonFilter<"NotificationPreference">
+    updatedAt?: DateTimeFilter<"NotificationPreference"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "userId">
+
+  export type NotificationPreferenceOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    categories?: SortOrder
+    updatedAt?: SortOrder
+    _count?: NotificationPreferenceCountOrderByAggregateInput
+    _max?: NotificationPreferenceMaxOrderByAggregateInput
+    _min?: NotificationPreferenceMinOrderByAggregateInput
+  }
+
+  export type NotificationPreferenceScalarWhereWithAggregatesInput = {
+    AND?: NotificationPreferenceScalarWhereWithAggregatesInput | NotificationPreferenceScalarWhereWithAggregatesInput[]
+    OR?: NotificationPreferenceScalarWhereWithAggregatesInput[]
+    NOT?: NotificationPreferenceScalarWhereWithAggregatesInput | NotificationPreferenceScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"NotificationPreference"> | string
+    userId?: StringWithAggregatesFilter<"NotificationPreference"> | string
+    categories?: JsonWithAggregatesFilter<"NotificationPreference">
+    updatedAt?: DateTimeWithAggregatesFilter<"NotificationPreference"> | Date | string
+  }
+
+  export type AnnouncementWhereInput = {
+    AND?: AnnouncementWhereInput | AnnouncementWhereInput[]
+    OR?: AnnouncementWhereInput[]
+    NOT?: AnnouncementWhereInput | AnnouncementWhereInput[]
+    id?: StringFilter<"Announcement"> | string
+    title?: StringFilter<"Announcement"> | string
+    body?: StringFilter<"Announcement"> | string
+    createdById?: StringFilter<"Announcement"> | string
+    publishedAt?: DateTimeFilter<"Announcement"> | Date | string
+    expiresAt?: DateTimeNullableFilter<"Announcement"> | Date | string | null
+    createdAt?: DateTimeFilter<"Announcement"> | Date | string
+    createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type AnnouncementOrderByWithRelationInput = {
+    id?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    createdById?: SortOrder
+    publishedAt?: SortOrder
+    expiresAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    createdBy?: UserOrderByWithRelationInput
+  }
+
+  export type AnnouncementWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AnnouncementWhereInput | AnnouncementWhereInput[]
+    OR?: AnnouncementWhereInput[]
+    NOT?: AnnouncementWhereInput | AnnouncementWhereInput[]
+    title?: StringFilter<"Announcement"> | string
+    body?: StringFilter<"Announcement"> | string
+    createdById?: StringFilter<"Announcement"> | string
+    publishedAt?: DateTimeFilter<"Announcement"> | Date | string
+    expiresAt?: DateTimeNullableFilter<"Announcement"> | Date | string | null
+    createdAt?: DateTimeFilter<"Announcement"> | Date | string
+    createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type AnnouncementOrderByWithAggregationInput = {
+    id?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    createdById?: SortOrder
+    publishedAt?: SortOrder
+    expiresAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: AnnouncementCountOrderByAggregateInput
+    _max?: AnnouncementMaxOrderByAggregateInput
+    _min?: AnnouncementMinOrderByAggregateInput
+  }
+
+  export type AnnouncementScalarWhereWithAggregatesInput = {
+    AND?: AnnouncementScalarWhereWithAggregatesInput | AnnouncementScalarWhereWithAggregatesInput[]
+    OR?: AnnouncementScalarWhereWithAggregatesInput[]
+    NOT?: AnnouncementScalarWhereWithAggregatesInput | AnnouncementScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Announcement"> | string
+    title?: StringWithAggregatesFilter<"Announcement"> | string
+    body?: StringWithAggregatesFilter<"Announcement"> | string
+    createdById?: StringWithAggregatesFilter<"Announcement"> | string
+    publishedAt?: DateTimeWithAggregatesFilter<"Announcement"> | Date | string
+    expiresAt?: DateTimeNullableWithAggregatesFilter<"Announcement"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Announcement"> | Date | string
   }
 
   export type SystemSettingCreateInput = {
@@ -32376,6 +40572,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -32425,6 +40630,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -32474,6 +40688,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -32523,6 +40746,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -32995,6 +41227,7 @@ export namespace Prisma {
     commands?: MatchCommandCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
     corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateInput = {
@@ -33029,6 +41262,7 @@ export namespace Prisma {
     commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
     corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUpdateInput = {
@@ -33063,6 +41297,7 @@ export namespace Prisma {
     commands?: MatchCommandUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
     corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateInput = {
@@ -33097,6 +41332,7 @@ export namespace Prisma {
     commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
     corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchCreateManyInput = {
@@ -34423,21 +42659,27 @@ export namespace Prisma {
   export type NotificationCreateInput = {
     id?: string
     type: $Enums.NotificationType
+    category?: string
     title: string
     body: string
     link?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     readAt?: Date | string | null
     createdAt?: Date | string
     user?: UserCreateNestedOneWithoutNotificationsInput
+    actor?: UserCreateNestedOneWithoutNotificationsActedInput
   }
 
   export type NotificationUncheckedCreateInput = {
     id?: string
     userId?: string | null
+    actorId?: string | null
     type: $Enums.NotificationType
+    category?: string
     title: string
     body: string
     link?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     readAt?: Date | string | null
     createdAt?: Date | string
   }
@@ -34445,21 +42687,27 @@ export namespace Prisma {
   export type NotificationUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    category?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     body?: StringFieldUpdateOperationsInput | string
     link?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutNotificationsNestedInput
+    actor?: UserUpdateOneWithoutNotificationsActedNestedInput
   }
 
   export type NotificationUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: NullableStringFieldUpdateOperationsInput | string | null
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    category?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     body?: StringFieldUpdateOperationsInput | string
     link?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -34467,10 +42715,13 @@ export namespace Prisma {
   export type NotificationCreateManyInput = {
     id?: string
     userId?: string | null
+    actorId?: string | null
     type: $Enums.NotificationType
+    category?: string
     title: string
     body: string
     link?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     readAt?: Date | string | null
     createdAt?: Date | string
   }
@@ -34478,9 +42729,11 @@ export namespace Prisma {
   export type NotificationUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    category?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     body?: StringFieldUpdateOperationsInput | string
     link?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -34488,11 +42741,400 @@ export namespace Prisma {
   export type NotificationUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: NullableStringFieldUpdateOperationsInput | string | null
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    category?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     body?: StringFieldUpdateOperationsInput | string
     link?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FollowCreateInput = {
+    id?: string
+    createdAt?: Date | string
+    follower: UserCreateNestedOneWithoutFollowsInput
+    following: UserCreateNestedOneWithoutFollowersInput
+  }
+
+  export type FollowUncheckedCreateInput = {
+    id?: string
+    followerId: string
+    followingId: string
+    createdAt?: Date | string
+  }
+
+  export type FollowUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    follower?: UserUpdateOneRequiredWithoutFollowsNestedInput
+    following?: UserUpdateOneRequiredWithoutFollowersNestedInput
+  }
+
+  export type FollowUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    followerId?: StringFieldUpdateOperationsInput | string
+    followingId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FollowCreateManyInput = {
+    id?: string
+    followerId: string
+    followingId: string
+    createdAt?: Date | string
+  }
+
+  export type FollowUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FollowUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    followerId?: StringFieldUpdateOperationsInput | string
+    followingId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatchChallengeCreateInput = {
+    id?: string
+    status?: $Enums.MatchChallengeStatus
+    message?: string | null
+    respondedAt?: Date | string | null
+    createdAt?: Date | string
+    inviter: UserCreateNestedOneWithoutChallengesSentInput
+    invitee: UserCreateNestedOneWithoutChallengesReceivedInput
+    match?: MatchCreateNestedOneWithoutMatchChallengesInput
+    user?: UserCreateNestedOneWithoutMatchChallengesInput
+  }
+
+  export type MatchChallengeUncheckedCreateInput = {
+    id?: string
+    inviterId: string
+    inviteeId: string
+    status?: $Enums.MatchChallengeStatus
+    message?: string | null
+    matchId?: string | null
+    respondedAt?: Date | string | null
+    createdAt?: Date | string
+    userId?: string | null
+  }
+
+  export type MatchChallengeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumMatchChallengeStatusFieldUpdateOperationsInput | $Enums.MatchChallengeStatus
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    inviter?: UserUpdateOneRequiredWithoutChallengesSentNestedInput
+    invitee?: UserUpdateOneRequiredWithoutChallengesReceivedNestedInput
+    match?: MatchUpdateOneWithoutMatchChallengesNestedInput
+    user?: UserUpdateOneWithoutMatchChallengesNestedInput
+  }
+
+  export type MatchChallengeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    inviterId?: StringFieldUpdateOperationsInput | string
+    inviteeId?: StringFieldUpdateOperationsInput | string
+    status?: EnumMatchChallengeStatusFieldUpdateOperationsInput | $Enums.MatchChallengeStatus
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    matchId?: NullableStringFieldUpdateOperationsInput | string | null
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type MatchChallengeCreateManyInput = {
+    id?: string
+    inviterId: string
+    inviteeId: string
+    status?: $Enums.MatchChallengeStatus
+    message?: string | null
+    matchId?: string | null
+    respondedAt?: Date | string | null
+    createdAt?: Date | string
+    userId?: string | null
+  }
+
+  export type MatchChallengeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumMatchChallengeStatusFieldUpdateOperationsInput | $Enums.MatchChallengeStatus
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatchChallengeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    inviterId?: StringFieldUpdateOperationsInput | string
+    inviteeId?: StringFieldUpdateOperationsInput | string
+    status?: EnumMatchChallengeStatusFieldUpdateOperationsInput | $Enums.MatchChallengeStatus
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    matchId?: NullableStringFieldUpdateOperationsInput | string | null
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type AchievementCreateInput = {
+    id?: string
+    code: string
+    name: string
+    description: string
+    category: $Enums.AchievementCategory
+    targetValue?: number
+    sortOrder?: number
+    createdAt?: Date | string
+    unlocked?: UserAchievementCreateNestedManyWithoutAchievementInput
+  }
+
+  export type AchievementUncheckedCreateInput = {
+    id?: string
+    code: string
+    name: string
+    description: string
+    category: $Enums.AchievementCategory
+    targetValue?: number
+    sortOrder?: number
+    createdAt?: Date | string
+    unlocked?: UserAchievementUncheckedCreateNestedManyWithoutAchievementInput
+  }
+
+  export type AchievementUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    category?: EnumAchievementCategoryFieldUpdateOperationsInput | $Enums.AchievementCategory
+    targetValue?: IntFieldUpdateOperationsInput | number
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    unlocked?: UserAchievementUpdateManyWithoutAchievementNestedInput
+  }
+
+  export type AchievementUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    category?: EnumAchievementCategoryFieldUpdateOperationsInput | $Enums.AchievementCategory
+    targetValue?: IntFieldUpdateOperationsInput | number
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    unlocked?: UserAchievementUncheckedUpdateManyWithoutAchievementNestedInput
+  }
+
+  export type AchievementCreateManyInput = {
+    id?: string
+    code: string
+    name: string
+    description: string
+    category: $Enums.AchievementCategory
+    targetValue?: number
+    sortOrder?: number
+    createdAt?: Date | string
+  }
+
+  export type AchievementUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    category?: EnumAchievementCategoryFieldUpdateOperationsInput | $Enums.AchievementCategory
+    targetValue?: IntFieldUpdateOperationsInput | number
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AchievementUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    category?: EnumAchievementCategoryFieldUpdateOperationsInput | $Enums.AchievementCategory
+    targetValue?: IntFieldUpdateOperationsInput | number
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserAchievementCreateInput = {
+    id?: string
+    progress?: number
+    unlockedAt?: Date | string | null
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutAchievementsInput
+    achievement: AchievementCreateNestedOneWithoutUnlockedInput
+  }
+
+  export type UserAchievementUncheckedCreateInput = {
+    id?: string
+    userId: string
+    achievementId: string
+    progress?: number
+    unlockedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type UserAchievementUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    unlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutAchievementsNestedInput
+    achievement?: AchievementUpdateOneRequiredWithoutUnlockedNestedInput
+  }
+
+  export type UserAchievementUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    achievementId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    unlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserAchievementCreateManyInput = {
+    id?: string
+    userId: string
+    achievementId: string
+    progress?: number
+    unlockedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type UserAchievementUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    unlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserAchievementUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    achievementId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    unlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationPreferenceCreateInput = {
+    id?: string
+    categories: JsonNullValueInput | InputJsonValue
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutNotificationPreferenceInput
+  }
+
+  export type NotificationPreferenceUncheckedCreateInput = {
+    id?: string
+    userId: string
+    categories: JsonNullValueInput | InputJsonValue
+    updatedAt?: Date | string
+  }
+
+  export type NotificationPreferenceUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    categories?: JsonNullValueInput | InputJsonValue
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutNotificationPreferenceNestedInput
+  }
+
+  export type NotificationPreferenceUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    categories?: JsonNullValueInput | InputJsonValue
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationPreferenceCreateManyInput = {
+    id?: string
+    userId: string
+    categories: JsonNullValueInput | InputJsonValue
+    updatedAt?: Date | string
+  }
+
+  export type NotificationPreferenceUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    categories?: JsonNullValueInput | InputJsonValue
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationPreferenceUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    categories?: JsonNullValueInput | InputJsonValue
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AnnouncementCreateInput = {
+    id?: string
+    title: string
+    body: string
+    publishedAt?: Date | string
+    expiresAt?: Date | string | null
+    createdAt?: Date | string
+    createdBy: UserCreateNestedOneWithoutAnnouncementsCreatedInput
+  }
+
+  export type AnnouncementUncheckedCreateInput = {
+    id?: string
+    title: string
+    body: string
+    createdById: string
+    publishedAt?: Date | string
+    expiresAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type AnnouncementUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneRequiredWithoutAnnouncementsCreatedNestedInput
+  }
+
+  export type AnnouncementUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AnnouncementCreateManyInput = {
+    id?: string
+    title: string
+    body: string
+    createdById: string
+    publishedAt?: Date | string
+    expiresAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type AnnouncementUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AnnouncementUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -34735,6 +43377,35 @@ export namespace Prisma {
     none?: NotificationWhereInput
   }
 
+  export type NotificationPreferenceNullableScalarRelationFilter = {
+    is?: NotificationPreferenceWhereInput | null
+    isNot?: NotificationPreferenceWhereInput | null
+  }
+
+  export type FollowListRelationFilter = {
+    every?: FollowWhereInput
+    some?: FollowWhereInput
+    none?: FollowWhereInput
+  }
+
+  export type MatchChallengeListRelationFilter = {
+    every?: MatchChallengeWhereInput
+    some?: MatchChallengeWhereInput
+    none?: MatchChallengeWhereInput
+  }
+
+  export type UserAchievementListRelationFilter = {
+    every?: UserAchievementWhereInput
+    some?: UserAchievementWhereInput
+    none?: UserAchievementWhereInput
+  }
+
+  export type AnnouncementListRelationFilter = {
+    every?: AnnouncementWhereInput
+    some?: AnnouncementWhereInput
+    none?: AnnouncementWhereInput
+  }
+
   export type MatchCorrectionListRelationFilter = {
     every?: MatchCorrectionWhereInput
     some?: MatchCorrectionWhereInput
@@ -34800,6 +43471,22 @@ export namespace Prisma {
   }
 
   export type NotificationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type FollowOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type MatchChallengeOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type UserAchievementOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AnnouncementOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -36321,10 +45008,13 @@ export namespace Prisma {
   export type NotificationCountOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
+    actorId?: SortOrder
     type?: SortOrder
+    category?: SortOrder
     title?: SortOrder
     body?: SortOrder
     link?: SortOrder
+    metadata?: SortOrder
     readAt?: SortOrder
     createdAt?: SortOrder
   }
@@ -36332,7 +45022,9 @@ export namespace Prisma {
   export type NotificationMaxOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
+    actorId?: SortOrder
     type?: SortOrder
+    category?: SortOrder
     title?: SortOrder
     body?: SortOrder
     link?: SortOrder
@@ -36343,7 +45035,9 @@ export namespace Prisma {
   export type NotificationMinOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
+    actorId?: SortOrder
     type?: SortOrder
+    category?: SortOrder
     title?: SortOrder
     body?: SortOrder
     link?: SortOrder
@@ -36359,6 +45053,288 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumNotificationTypeFilter<$PrismaModel>
     _max?: NestedEnumNotificationTypeFilter<$PrismaModel>
+  }
+
+  export type FollowFollowerIdFollowingIdCompoundUniqueInput = {
+    followerId: string
+    followingId: string
+  }
+
+  export type FollowCountOrderByAggregateInput = {
+    id?: SortOrder
+    followerId?: SortOrder
+    followingId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FollowMaxOrderByAggregateInput = {
+    id?: SortOrder
+    followerId?: SortOrder
+    followingId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FollowMinOrderByAggregateInput = {
+    id?: SortOrder
+    followerId?: SortOrder
+    followingId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EnumMatchChallengeStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatchChallengeStatus | EnumMatchChallengeStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.MatchChallengeStatus[] | ListEnumMatchChallengeStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatchChallengeStatus[] | ListEnumMatchChallengeStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatchChallengeStatusFilter<$PrismaModel> | $Enums.MatchChallengeStatus
+  }
+
+  export type MatchChallengeCountOrderByAggregateInput = {
+    id?: SortOrder
+    inviterId?: SortOrder
+    inviteeId?: SortOrder
+    status?: SortOrder
+    message?: SortOrder
+    matchId?: SortOrder
+    respondedAt?: SortOrder
+    createdAt?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type MatchChallengeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    inviterId?: SortOrder
+    inviteeId?: SortOrder
+    status?: SortOrder
+    message?: SortOrder
+    matchId?: SortOrder
+    respondedAt?: SortOrder
+    createdAt?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type MatchChallengeMinOrderByAggregateInput = {
+    id?: SortOrder
+    inviterId?: SortOrder
+    inviteeId?: SortOrder
+    status?: SortOrder
+    message?: SortOrder
+    matchId?: SortOrder
+    respondedAt?: SortOrder
+    createdAt?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type EnumMatchChallengeStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatchChallengeStatus | EnumMatchChallengeStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.MatchChallengeStatus[] | ListEnumMatchChallengeStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatchChallengeStatus[] | ListEnumMatchChallengeStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatchChallengeStatusWithAggregatesFilter<$PrismaModel> | $Enums.MatchChallengeStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMatchChallengeStatusFilter<$PrismaModel>
+    _max?: NestedEnumMatchChallengeStatusFilter<$PrismaModel>
+  }
+
+  export type EnumAchievementCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.AchievementCategory | EnumAchievementCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.AchievementCategory[] | ListEnumAchievementCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AchievementCategory[] | ListEnumAchievementCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumAchievementCategoryFilter<$PrismaModel> | $Enums.AchievementCategory
+  }
+
+  export type AchievementCountOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    category?: SortOrder
+    targetValue?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AchievementAvgOrderByAggregateInput = {
+    targetValue?: SortOrder
+    sortOrder?: SortOrder
+  }
+
+  export type AchievementMaxOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    category?: SortOrder
+    targetValue?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AchievementMinOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    category?: SortOrder
+    targetValue?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AchievementSumOrderByAggregateInput = {
+    targetValue?: SortOrder
+    sortOrder?: SortOrder
+  }
+
+  export type EnumAchievementCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AchievementCategory | EnumAchievementCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.AchievementCategory[] | ListEnumAchievementCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AchievementCategory[] | ListEnumAchievementCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumAchievementCategoryWithAggregatesFilter<$PrismaModel> | $Enums.AchievementCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAchievementCategoryFilter<$PrismaModel>
+    _max?: NestedEnumAchievementCategoryFilter<$PrismaModel>
+  }
+
+  export type AchievementScalarRelationFilter = {
+    is?: AchievementWhereInput
+    isNot?: AchievementWhereInput
+  }
+
+  export type UserAchievementUserIdAchievementIdCompoundUniqueInput = {
+    userId: string
+    achievementId: string
+  }
+
+  export type UserAchievementCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    achievementId?: SortOrder
+    progress?: SortOrder
+    unlockedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UserAchievementAvgOrderByAggregateInput = {
+    progress?: SortOrder
+  }
+
+  export type UserAchievementMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    achievementId?: SortOrder
+    progress?: SortOrder
+    unlockedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UserAchievementMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    achievementId?: SortOrder
+    progress?: SortOrder
+    unlockedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UserAchievementSumOrderByAggregateInput = {
+    progress?: SortOrder
+  }
+  export type JsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NotificationPreferenceCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    categories?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type NotificationPreferenceMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type NotificationPreferenceMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    updatedAt?: SortOrder
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
+  }
+
+  export type AnnouncementCountOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    createdById?: SortOrder
+    publishedAt?: SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AnnouncementMaxOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    createdById?: SortOrder
+    publishedAt?: SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AnnouncementMinOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    createdById?: SortOrder
+    publishedAt?: SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -36589,6 +45565,68 @@ export namespace Prisma {
     connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
   }
 
+  export type NotificationCreateNestedManyWithoutActorInput = {
+    create?: XOR<NotificationCreateWithoutActorInput, NotificationUncheckedCreateWithoutActorInput> | NotificationCreateWithoutActorInput[] | NotificationUncheckedCreateWithoutActorInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutActorInput | NotificationCreateOrConnectWithoutActorInput[]
+    createMany?: NotificationCreateManyActorInputEnvelope
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+  }
+
+  export type NotificationPreferenceCreateNestedOneWithoutUserInput = {
+    create?: XOR<NotificationPreferenceCreateWithoutUserInput, NotificationPreferenceUncheckedCreateWithoutUserInput>
+    connectOrCreate?: NotificationPreferenceCreateOrConnectWithoutUserInput
+    connect?: NotificationPreferenceWhereUniqueInput
+  }
+
+  export type FollowCreateNestedManyWithoutFollowerInput = {
+    create?: XOR<FollowCreateWithoutFollowerInput, FollowUncheckedCreateWithoutFollowerInput> | FollowCreateWithoutFollowerInput[] | FollowUncheckedCreateWithoutFollowerInput[]
+    connectOrCreate?: FollowCreateOrConnectWithoutFollowerInput | FollowCreateOrConnectWithoutFollowerInput[]
+    createMany?: FollowCreateManyFollowerInputEnvelope
+    connect?: FollowWhereUniqueInput | FollowWhereUniqueInput[]
+  }
+
+  export type FollowCreateNestedManyWithoutFollowingInput = {
+    create?: XOR<FollowCreateWithoutFollowingInput, FollowUncheckedCreateWithoutFollowingInput> | FollowCreateWithoutFollowingInput[] | FollowUncheckedCreateWithoutFollowingInput[]
+    connectOrCreate?: FollowCreateOrConnectWithoutFollowingInput | FollowCreateOrConnectWithoutFollowingInput[]
+    createMany?: FollowCreateManyFollowingInputEnvelope
+    connect?: FollowWhereUniqueInput | FollowWhereUniqueInput[]
+  }
+
+  export type MatchChallengeCreateNestedManyWithoutInviterInput = {
+    create?: XOR<MatchChallengeCreateWithoutInviterInput, MatchChallengeUncheckedCreateWithoutInviterInput> | MatchChallengeCreateWithoutInviterInput[] | MatchChallengeUncheckedCreateWithoutInviterInput[]
+    connectOrCreate?: MatchChallengeCreateOrConnectWithoutInviterInput | MatchChallengeCreateOrConnectWithoutInviterInput[]
+    createMany?: MatchChallengeCreateManyInviterInputEnvelope
+    connect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+  }
+
+  export type MatchChallengeCreateNestedManyWithoutInviteeInput = {
+    create?: XOR<MatchChallengeCreateWithoutInviteeInput, MatchChallengeUncheckedCreateWithoutInviteeInput> | MatchChallengeCreateWithoutInviteeInput[] | MatchChallengeUncheckedCreateWithoutInviteeInput[]
+    connectOrCreate?: MatchChallengeCreateOrConnectWithoutInviteeInput | MatchChallengeCreateOrConnectWithoutInviteeInput[]
+    createMany?: MatchChallengeCreateManyInviteeInputEnvelope
+    connect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+  }
+
+  export type UserAchievementCreateNestedManyWithoutUserInput = {
+    create?: XOR<UserAchievementCreateWithoutUserInput, UserAchievementUncheckedCreateWithoutUserInput> | UserAchievementCreateWithoutUserInput[] | UserAchievementUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserAchievementCreateOrConnectWithoutUserInput | UserAchievementCreateOrConnectWithoutUserInput[]
+    createMany?: UserAchievementCreateManyUserInputEnvelope
+    connect?: UserAchievementWhereUniqueInput | UserAchievementWhereUniqueInput[]
+  }
+
+  export type AnnouncementCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<AnnouncementCreateWithoutCreatedByInput, AnnouncementUncheckedCreateWithoutCreatedByInput> | AnnouncementCreateWithoutCreatedByInput[] | AnnouncementUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: AnnouncementCreateOrConnectWithoutCreatedByInput | AnnouncementCreateOrConnectWithoutCreatedByInput[]
+    createMany?: AnnouncementCreateManyCreatedByInputEnvelope
+    connect?: AnnouncementWhereUniqueInput | AnnouncementWhereUniqueInput[]
+  }
+
+  export type MatchChallengeCreateNestedManyWithoutUserInput = {
+    create?: XOR<MatchChallengeCreateWithoutUserInput, MatchChallengeUncheckedCreateWithoutUserInput> | MatchChallengeCreateWithoutUserInput[] | MatchChallengeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MatchChallengeCreateOrConnectWithoutUserInput | MatchChallengeCreateOrConnectWithoutUserInput[]
+    createMany?: MatchChallengeCreateManyUserInputEnvelope
+    connect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+  }
+
   export type MatchCorrectionCreateNestedManyWithoutAdminInput = {
     create?: XOR<MatchCorrectionCreateWithoutAdminInput, MatchCorrectionUncheckedCreateWithoutAdminInput> | MatchCorrectionCreateWithoutAdminInput[] | MatchCorrectionUncheckedCreateWithoutAdminInput[]
     connectOrCreate?: MatchCorrectionCreateOrConnectWithoutAdminInput | MatchCorrectionCreateOrConnectWithoutAdminInput[]
@@ -36817,6 +45855,68 @@ export namespace Prisma {
     connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
     createMany?: NotificationCreateManyUserInputEnvelope
     connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+  }
+
+  export type NotificationUncheckedCreateNestedManyWithoutActorInput = {
+    create?: XOR<NotificationCreateWithoutActorInput, NotificationUncheckedCreateWithoutActorInput> | NotificationCreateWithoutActorInput[] | NotificationUncheckedCreateWithoutActorInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutActorInput | NotificationCreateOrConnectWithoutActorInput[]
+    createMany?: NotificationCreateManyActorInputEnvelope
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+  }
+
+  export type NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput = {
+    create?: XOR<NotificationPreferenceCreateWithoutUserInput, NotificationPreferenceUncheckedCreateWithoutUserInput>
+    connectOrCreate?: NotificationPreferenceCreateOrConnectWithoutUserInput
+    connect?: NotificationPreferenceWhereUniqueInput
+  }
+
+  export type FollowUncheckedCreateNestedManyWithoutFollowerInput = {
+    create?: XOR<FollowCreateWithoutFollowerInput, FollowUncheckedCreateWithoutFollowerInput> | FollowCreateWithoutFollowerInput[] | FollowUncheckedCreateWithoutFollowerInput[]
+    connectOrCreate?: FollowCreateOrConnectWithoutFollowerInput | FollowCreateOrConnectWithoutFollowerInput[]
+    createMany?: FollowCreateManyFollowerInputEnvelope
+    connect?: FollowWhereUniqueInput | FollowWhereUniqueInput[]
+  }
+
+  export type FollowUncheckedCreateNestedManyWithoutFollowingInput = {
+    create?: XOR<FollowCreateWithoutFollowingInput, FollowUncheckedCreateWithoutFollowingInput> | FollowCreateWithoutFollowingInput[] | FollowUncheckedCreateWithoutFollowingInput[]
+    connectOrCreate?: FollowCreateOrConnectWithoutFollowingInput | FollowCreateOrConnectWithoutFollowingInput[]
+    createMany?: FollowCreateManyFollowingInputEnvelope
+    connect?: FollowWhereUniqueInput | FollowWhereUniqueInput[]
+  }
+
+  export type MatchChallengeUncheckedCreateNestedManyWithoutInviterInput = {
+    create?: XOR<MatchChallengeCreateWithoutInviterInput, MatchChallengeUncheckedCreateWithoutInviterInput> | MatchChallengeCreateWithoutInviterInput[] | MatchChallengeUncheckedCreateWithoutInviterInput[]
+    connectOrCreate?: MatchChallengeCreateOrConnectWithoutInviterInput | MatchChallengeCreateOrConnectWithoutInviterInput[]
+    createMany?: MatchChallengeCreateManyInviterInputEnvelope
+    connect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+  }
+
+  export type MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput = {
+    create?: XOR<MatchChallengeCreateWithoutInviteeInput, MatchChallengeUncheckedCreateWithoutInviteeInput> | MatchChallengeCreateWithoutInviteeInput[] | MatchChallengeUncheckedCreateWithoutInviteeInput[]
+    connectOrCreate?: MatchChallengeCreateOrConnectWithoutInviteeInput | MatchChallengeCreateOrConnectWithoutInviteeInput[]
+    createMany?: MatchChallengeCreateManyInviteeInputEnvelope
+    connect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+  }
+
+  export type UserAchievementUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<UserAchievementCreateWithoutUserInput, UserAchievementUncheckedCreateWithoutUserInput> | UserAchievementCreateWithoutUserInput[] | UserAchievementUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserAchievementCreateOrConnectWithoutUserInput | UserAchievementCreateOrConnectWithoutUserInput[]
+    createMany?: UserAchievementCreateManyUserInputEnvelope
+    connect?: UserAchievementWhereUniqueInput | UserAchievementWhereUniqueInput[]
+  }
+
+  export type AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<AnnouncementCreateWithoutCreatedByInput, AnnouncementUncheckedCreateWithoutCreatedByInput> | AnnouncementCreateWithoutCreatedByInput[] | AnnouncementUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: AnnouncementCreateOrConnectWithoutCreatedByInput | AnnouncementCreateOrConnectWithoutCreatedByInput[]
+    createMany?: AnnouncementCreateManyCreatedByInputEnvelope
+    connect?: AnnouncementWhereUniqueInput | AnnouncementWhereUniqueInput[]
+  }
+
+  export type MatchChallengeUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<MatchChallengeCreateWithoutUserInput, MatchChallengeUncheckedCreateWithoutUserInput> | MatchChallengeCreateWithoutUserInput[] | MatchChallengeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MatchChallengeCreateOrConnectWithoutUserInput | MatchChallengeCreateOrConnectWithoutUserInput[]
+    createMany?: MatchChallengeCreateManyUserInputEnvelope
+    connect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
   }
 
   export type MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput = {
@@ -37279,6 +46379,128 @@ export namespace Prisma {
     deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
   }
 
+  export type NotificationUpdateManyWithoutActorNestedInput = {
+    create?: XOR<NotificationCreateWithoutActorInput, NotificationUncheckedCreateWithoutActorInput> | NotificationCreateWithoutActorInput[] | NotificationUncheckedCreateWithoutActorInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutActorInput | NotificationCreateOrConnectWithoutActorInput[]
+    upsert?: NotificationUpsertWithWhereUniqueWithoutActorInput | NotificationUpsertWithWhereUniqueWithoutActorInput[]
+    createMany?: NotificationCreateManyActorInputEnvelope
+    set?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    disconnect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    delete?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    update?: NotificationUpdateWithWhereUniqueWithoutActorInput | NotificationUpdateWithWhereUniqueWithoutActorInput[]
+    updateMany?: NotificationUpdateManyWithWhereWithoutActorInput | NotificationUpdateManyWithWhereWithoutActorInput[]
+    deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+  }
+
+  export type NotificationPreferenceUpdateOneWithoutUserNestedInput = {
+    create?: XOR<NotificationPreferenceCreateWithoutUserInput, NotificationPreferenceUncheckedCreateWithoutUserInput>
+    connectOrCreate?: NotificationPreferenceCreateOrConnectWithoutUserInput
+    upsert?: NotificationPreferenceUpsertWithoutUserInput
+    disconnect?: NotificationPreferenceWhereInput | boolean
+    delete?: NotificationPreferenceWhereInput | boolean
+    connect?: NotificationPreferenceWhereUniqueInput
+    update?: XOR<XOR<NotificationPreferenceUpdateToOneWithWhereWithoutUserInput, NotificationPreferenceUpdateWithoutUserInput>, NotificationPreferenceUncheckedUpdateWithoutUserInput>
+  }
+
+  export type FollowUpdateManyWithoutFollowerNestedInput = {
+    create?: XOR<FollowCreateWithoutFollowerInput, FollowUncheckedCreateWithoutFollowerInput> | FollowCreateWithoutFollowerInput[] | FollowUncheckedCreateWithoutFollowerInput[]
+    connectOrCreate?: FollowCreateOrConnectWithoutFollowerInput | FollowCreateOrConnectWithoutFollowerInput[]
+    upsert?: FollowUpsertWithWhereUniqueWithoutFollowerInput | FollowUpsertWithWhereUniqueWithoutFollowerInput[]
+    createMany?: FollowCreateManyFollowerInputEnvelope
+    set?: FollowWhereUniqueInput | FollowWhereUniqueInput[]
+    disconnect?: FollowWhereUniqueInput | FollowWhereUniqueInput[]
+    delete?: FollowWhereUniqueInput | FollowWhereUniqueInput[]
+    connect?: FollowWhereUniqueInput | FollowWhereUniqueInput[]
+    update?: FollowUpdateWithWhereUniqueWithoutFollowerInput | FollowUpdateWithWhereUniqueWithoutFollowerInput[]
+    updateMany?: FollowUpdateManyWithWhereWithoutFollowerInput | FollowUpdateManyWithWhereWithoutFollowerInput[]
+    deleteMany?: FollowScalarWhereInput | FollowScalarWhereInput[]
+  }
+
+  export type FollowUpdateManyWithoutFollowingNestedInput = {
+    create?: XOR<FollowCreateWithoutFollowingInput, FollowUncheckedCreateWithoutFollowingInput> | FollowCreateWithoutFollowingInput[] | FollowUncheckedCreateWithoutFollowingInput[]
+    connectOrCreate?: FollowCreateOrConnectWithoutFollowingInput | FollowCreateOrConnectWithoutFollowingInput[]
+    upsert?: FollowUpsertWithWhereUniqueWithoutFollowingInput | FollowUpsertWithWhereUniqueWithoutFollowingInput[]
+    createMany?: FollowCreateManyFollowingInputEnvelope
+    set?: FollowWhereUniqueInput | FollowWhereUniqueInput[]
+    disconnect?: FollowWhereUniqueInput | FollowWhereUniqueInput[]
+    delete?: FollowWhereUniqueInput | FollowWhereUniqueInput[]
+    connect?: FollowWhereUniqueInput | FollowWhereUniqueInput[]
+    update?: FollowUpdateWithWhereUniqueWithoutFollowingInput | FollowUpdateWithWhereUniqueWithoutFollowingInput[]
+    updateMany?: FollowUpdateManyWithWhereWithoutFollowingInput | FollowUpdateManyWithWhereWithoutFollowingInput[]
+    deleteMany?: FollowScalarWhereInput | FollowScalarWhereInput[]
+  }
+
+  export type MatchChallengeUpdateManyWithoutInviterNestedInput = {
+    create?: XOR<MatchChallengeCreateWithoutInviterInput, MatchChallengeUncheckedCreateWithoutInviterInput> | MatchChallengeCreateWithoutInviterInput[] | MatchChallengeUncheckedCreateWithoutInviterInput[]
+    connectOrCreate?: MatchChallengeCreateOrConnectWithoutInviterInput | MatchChallengeCreateOrConnectWithoutInviterInput[]
+    upsert?: MatchChallengeUpsertWithWhereUniqueWithoutInviterInput | MatchChallengeUpsertWithWhereUniqueWithoutInviterInput[]
+    createMany?: MatchChallengeCreateManyInviterInputEnvelope
+    set?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    disconnect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    delete?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    connect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    update?: MatchChallengeUpdateWithWhereUniqueWithoutInviterInput | MatchChallengeUpdateWithWhereUniqueWithoutInviterInput[]
+    updateMany?: MatchChallengeUpdateManyWithWhereWithoutInviterInput | MatchChallengeUpdateManyWithWhereWithoutInviterInput[]
+    deleteMany?: MatchChallengeScalarWhereInput | MatchChallengeScalarWhereInput[]
+  }
+
+  export type MatchChallengeUpdateManyWithoutInviteeNestedInput = {
+    create?: XOR<MatchChallengeCreateWithoutInviteeInput, MatchChallengeUncheckedCreateWithoutInviteeInput> | MatchChallengeCreateWithoutInviteeInput[] | MatchChallengeUncheckedCreateWithoutInviteeInput[]
+    connectOrCreate?: MatchChallengeCreateOrConnectWithoutInviteeInput | MatchChallengeCreateOrConnectWithoutInviteeInput[]
+    upsert?: MatchChallengeUpsertWithWhereUniqueWithoutInviteeInput | MatchChallengeUpsertWithWhereUniqueWithoutInviteeInput[]
+    createMany?: MatchChallengeCreateManyInviteeInputEnvelope
+    set?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    disconnect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    delete?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    connect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    update?: MatchChallengeUpdateWithWhereUniqueWithoutInviteeInput | MatchChallengeUpdateWithWhereUniqueWithoutInviteeInput[]
+    updateMany?: MatchChallengeUpdateManyWithWhereWithoutInviteeInput | MatchChallengeUpdateManyWithWhereWithoutInviteeInput[]
+    deleteMany?: MatchChallengeScalarWhereInput | MatchChallengeScalarWhereInput[]
+  }
+
+  export type UserAchievementUpdateManyWithoutUserNestedInput = {
+    create?: XOR<UserAchievementCreateWithoutUserInput, UserAchievementUncheckedCreateWithoutUserInput> | UserAchievementCreateWithoutUserInput[] | UserAchievementUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserAchievementCreateOrConnectWithoutUserInput | UserAchievementCreateOrConnectWithoutUserInput[]
+    upsert?: UserAchievementUpsertWithWhereUniqueWithoutUserInput | UserAchievementUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: UserAchievementCreateManyUserInputEnvelope
+    set?: UserAchievementWhereUniqueInput | UserAchievementWhereUniqueInput[]
+    disconnect?: UserAchievementWhereUniqueInput | UserAchievementWhereUniqueInput[]
+    delete?: UserAchievementWhereUniqueInput | UserAchievementWhereUniqueInput[]
+    connect?: UserAchievementWhereUniqueInput | UserAchievementWhereUniqueInput[]
+    update?: UserAchievementUpdateWithWhereUniqueWithoutUserInput | UserAchievementUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: UserAchievementUpdateManyWithWhereWithoutUserInput | UserAchievementUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: UserAchievementScalarWhereInput | UserAchievementScalarWhereInput[]
+  }
+
+  export type AnnouncementUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<AnnouncementCreateWithoutCreatedByInput, AnnouncementUncheckedCreateWithoutCreatedByInput> | AnnouncementCreateWithoutCreatedByInput[] | AnnouncementUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: AnnouncementCreateOrConnectWithoutCreatedByInput | AnnouncementCreateOrConnectWithoutCreatedByInput[]
+    upsert?: AnnouncementUpsertWithWhereUniqueWithoutCreatedByInput | AnnouncementUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: AnnouncementCreateManyCreatedByInputEnvelope
+    set?: AnnouncementWhereUniqueInput | AnnouncementWhereUniqueInput[]
+    disconnect?: AnnouncementWhereUniqueInput | AnnouncementWhereUniqueInput[]
+    delete?: AnnouncementWhereUniqueInput | AnnouncementWhereUniqueInput[]
+    connect?: AnnouncementWhereUniqueInput | AnnouncementWhereUniqueInput[]
+    update?: AnnouncementUpdateWithWhereUniqueWithoutCreatedByInput | AnnouncementUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: AnnouncementUpdateManyWithWhereWithoutCreatedByInput | AnnouncementUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: AnnouncementScalarWhereInput | AnnouncementScalarWhereInput[]
+  }
+
+  export type MatchChallengeUpdateManyWithoutUserNestedInput = {
+    create?: XOR<MatchChallengeCreateWithoutUserInput, MatchChallengeUncheckedCreateWithoutUserInput> | MatchChallengeCreateWithoutUserInput[] | MatchChallengeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MatchChallengeCreateOrConnectWithoutUserInput | MatchChallengeCreateOrConnectWithoutUserInput[]
+    upsert?: MatchChallengeUpsertWithWhereUniqueWithoutUserInput | MatchChallengeUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: MatchChallengeCreateManyUserInputEnvelope
+    set?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    disconnect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    delete?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    connect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    update?: MatchChallengeUpdateWithWhereUniqueWithoutUserInput | MatchChallengeUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: MatchChallengeUpdateManyWithWhereWithoutUserInput | MatchChallengeUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: MatchChallengeScalarWhereInput | MatchChallengeScalarWhereInput[]
+  }
+
   export type MatchCorrectionUpdateManyWithoutAdminNestedInput = {
     create?: XOR<MatchCorrectionCreateWithoutAdminInput, MatchCorrectionUncheckedCreateWithoutAdminInput> | MatchCorrectionCreateWithoutAdminInput[] | MatchCorrectionUncheckedCreateWithoutAdminInput[]
     connectOrCreate?: MatchCorrectionCreateOrConnectWithoutAdminInput | MatchCorrectionCreateOrConnectWithoutAdminInput[]
@@ -37737,6 +46959,128 @@ export namespace Prisma {
     deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
   }
 
+  export type NotificationUncheckedUpdateManyWithoutActorNestedInput = {
+    create?: XOR<NotificationCreateWithoutActorInput, NotificationUncheckedCreateWithoutActorInput> | NotificationCreateWithoutActorInput[] | NotificationUncheckedCreateWithoutActorInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutActorInput | NotificationCreateOrConnectWithoutActorInput[]
+    upsert?: NotificationUpsertWithWhereUniqueWithoutActorInput | NotificationUpsertWithWhereUniqueWithoutActorInput[]
+    createMany?: NotificationCreateManyActorInputEnvelope
+    set?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    disconnect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    delete?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    update?: NotificationUpdateWithWhereUniqueWithoutActorInput | NotificationUpdateWithWhereUniqueWithoutActorInput[]
+    updateMany?: NotificationUpdateManyWithWhereWithoutActorInput | NotificationUpdateManyWithWhereWithoutActorInput[]
+    deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+  }
+
+  export type NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput = {
+    create?: XOR<NotificationPreferenceCreateWithoutUserInput, NotificationPreferenceUncheckedCreateWithoutUserInput>
+    connectOrCreate?: NotificationPreferenceCreateOrConnectWithoutUserInput
+    upsert?: NotificationPreferenceUpsertWithoutUserInput
+    disconnect?: NotificationPreferenceWhereInput | boolean
+    delete?: NotificationPreferenceWhereInput | boolean
+    connect?: NotificationPreferenceWhereUniqueInput
+    update?: XOR<XOR<NotificationPreferenceUpdateToOneWithWhereWithoutUserInput, NotificationPreferenceUpdateWithoutUserInput>, NotificationPreferenceUncheckedUpdateWithoutUserInput>
+  }
+
+  export type FollowUncheckedUpdateManyWithoutFollowerNestedInput = {
+    create?: XOR<FollowCreateWithoutFollowerInput, FollowUncheckedCreateWithoutFollowerInput> | FollowCreateWithoutFollowerInput[] | FollowUncheckedCreateWithoutFollowerInput[]
+    connectOrCreate?: FollowCreateOrConnectWithoutFollowerInput | FollowCreateOrConnectWithoutFollowerInput[]
+    upsert?: FollowUpsertWithWhereUniqueWithoutFollowerInput | FollowUpsertWithWhereUniqueWithoutFollowerInput[]
+    createMany?: FollowCreateManyFollowerInputEnvelope
+    set?: FollowWhereUniqueInput | FollowWhereUniqueInput[]
+    disconnect?: FollowWhereUniqueInput | FollowWhereUniqueInput[]
+    delete?: FollowWhereUniqueInput | FollowWhereUniqueInput[]
+    connect?: FollowWhereUniqueInput | FollowWhereUniqueInput[]
+    update?: FollowUpdateWithWhereUniqueWithoutFollowerInput | FollowUpdateWithWhereUniqueWithoutFollowerInput[]
+    updateMany?: FollowUpdateManyWithWhereWithoutFollowerInput | FollowUpdateManyWithWhereWithoutFollowerInput[]
+    deleteMany?: FollowScalarWhereInput | FollowScalarWhereInput[]
+  }
+
+  export type FollowUncheckedUpdateManyWithoutFollowingNestedInput = {
+    create?: XOR<FollowCreateWithoutFollowingInput, FollowUncheckedCreateWithoutFollowingInput> | FollowCreateWithoutFollowingInput[] | FollowUncheckedCreateWithoutFollowingInput[]
+    connectOrCreate?: FollowCreateOrConnectWithoutFollowingInput | FollowCreateOrConnectWithoutFollowingInput[]
+    upsert?: FollowUpsertWithWhereUniqueWithoutFollowingInput | FollowUpsertWithWhereUniqueWithoutFollowingInput[]
+    createMany?: FollowCreateManyFollowingInputEnvelope
+    set?: FollowWhereUniqueInput | FollowWhereUniqueInput[]
+    disconnect?: FollowWhereUniqueInput | FollowWhereUniqueInput[]
+    delete?: FollowWhereUniqueInput | FollowWhereUniqueInput[]
+    connect?: FollowWhereUniqueInput | FollowWhereUniqueInput[]
+    update?: FollowUpdateWithWhereUniqueWithoutFollowingInput | FollowUpdateWithWhereUniqueWithoutFollowingInput[]
+    updateMany?: FollowUpdateManyWithWhereWithoutFollowingInput | FollowUpdateManyWithWhereWithoutFollowingInput[]
+    deleteMany?: FollowScalarWhereInput | FollowScalarWhereInput[]
+  }
+
+  export type MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput = {
+    create?: XOR<MatchChallengeCreateWithoutInviterInput, MatchChallengeUncheckedCreateWithoutInviterInput> | MatchChallengeCreateWithoutInviterInput[] | MatchChallengeUncheckedCreateWithoutInviterInput[]
+    connectOrCreate?: MatchChallengeCreateOrConnectWithoutInviterInput | MatchChallengeCreateOrConnectWithoutInviterInput[]
+    upsert?: MatchChallengeUpsertWithWhereUniqueWithoutInviterInput | MatchChallengeUpsertWithWhereUniqueWithoutInviterInput[]
+    createMany?: MatchChallengeCreateManyInviterInputEnvelope
+    set?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    disconnect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    delete?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    connect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    update?: MatchChallengeUpdateWithWhereUniqueWithoutInviterInput | MatchChallengeUpdateWithWhereUniqueWithoutInviterInput[]
+    updateMany?: MatchChallengeUpdateManyWithWhereWithoutInviterInput | MatchChallengeUpdateManyWithWhereWithoutInviterInput[]
+    deleteMany?: MatchChallengeScalarWhereInput | MatchChallengeScalarWhereInput[]
+  }
+
+  export type MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput = {
+    create?: XOR<MatchChallengeCreateWithoutInviteeInput, MatchChallengeUncheckedCreateWithoutInviteeInput> | MatchChallengeCreateWithoutInviteeInput[] | MatchChallengeUncheckedCreateWithoutInviteeInput[]
+    connectOrCreate?: MatchChallengeCreateOrConnectWithoutInviteeInput | MatchChallengeCreateOrConnectWithoutInviteeInput[]
+    upsert?: MatchChallengeUpsertWithWhereUniqueWithoutInviteeInput | MatchChallengeUpsertWithWhereUniqueWithoutInviteeInput[]
+    createMany?: MatchChallengeCreateManyInviteeInputEnvelope
+    set?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    disconnect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    delete?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    connect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    update?: MatchChallengeUpdateWithWhereUniqueWithoutInviteeInput | MatchChallengeUpdateWithWhereUniqueWithoutInviteeInput[]
+    updateMany?: MatchChallengeUpdateManyWithWhereWithoutInviteeInput | MatchChallengeUpdateManyWithWhereWithoutInviteeInput[]
+    deleteMany?: MatchChallengeScalarWhereInput | MatchChallengeScalarWhereInput[]
+  }
+
+  export type UserAchievementUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<UserAchievementCreateWithoutUserInput, UserAchievementUncheckedCreateWithoutUserInput> | UserAchievementCreateWithoutUserInput[] | UserAchievementUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserAchievementCreateOrConnectWithoutUserInput | UserAchievementCreateOrConnectWithoutUserInput[]
+    upsert?: UserAchievementUpsertWithWhereUniqueWithoutUserInput | UserAchievementUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: UserAchievementCreateManyUserInputEnvelope
+    set?: UserAchievementWhereUniqueInput | UserAchievementWhereUniqueInput[]
+    disconnect?: UserAchievementWhereUniqueInput | UserAchievementWhereUniqueInput[]
+    delete?: UserAchievementWhereUniqueInput | UserAchievementWhereUniqueInput[]
+    connect?: UserAchievementWhereUniqueInput | UserAchievementWhereUniqueInput[]
+    update?: UserAchievementUpdateWithWhereUniqueWithoutUserInput | UserAchievementUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: UserAchievementUpdateManyWithWhereWithoutUserInput | UserAchievementUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: UserAchievementScalarWhereInput | UserAchievementScalarWhereInput[]
+  }
+
+  export type AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<AnnouncementCreateWithoutCreatedByInput, AnnouncementUncheckedCreateWithoutCreatedByInput> | AnnouncementCreateWithoutCreatedByInput[] | AnnouncementUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: AnnouncementCreateOrConnectWithoutCreatedByInput | AnnouncementCreateOrConnectWithoutCreatedByInput[]
+    upsert?: AnnouncementUpsertWithWhereUniqueWithoutCreatedByInput | AnnouncementUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: AnnouncementCreateManyCreatedByInputEnvelope
+    set?: AnnouncementWhereUniqueInput | AnnouncementWhereUniqueInput[]
+    disconnect?: AnnouncementWhereUniqueInput | AnnouncementWhereUniqueInput[]
+    delete?: AnnouncementWhereUniqueInput | AnnouncementWhereUniqueInput[]
+    connect?: AnnouncementWhereUniqueInput | AnnouncementWhereUniqueInput[]
+    update?: AnnouncementUpdateWithWhereUniqueWithoutCreatedByInput | AnnouncementUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: AnnouncementUpdateManyWithWhereWithoutCreatedByInput | AnnouncementUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: AnnouncementScalarWhereInput | AnnouncementScalarWhereInput[]
+  }
+
+  export type MatchChallengeUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<MatchChallengeCreateWithoutUserInput, MatchChallengeUncheckedCreateWithoutUserInput> | MatchChallengeCreateWithoutUserInput[] | MatchChallengeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MatchChallengeCreateOrConnectWithoutUserInput | MatchChallengeCreateOrConnectWithoutUserInput[]
+    upsert?: MatchChallengeUpsertWithWhereUniqueWithoutUserInput | MatchChallengeUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: MatchChallengeCreateManyUserInputEnvelope
+    set?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    disconnect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    delete?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    connect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    update?: MatchChallengeUpdateWithWhereUniqueWithoutUserInput | MatchChallengeUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: MatchChallengeUpdateManyWithWhereWithoutUserInput | MatchChallengeUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: MatchChallengeScalarWhereInput | MatchChallengeScalarWhereInput[]
+  }
+
   export type MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput = {
     create?: XOR<MatchCorrectionCreateWithoutAdminInput, MatchCorrectionUncheckedCreateWithoutAdminInput> | MatchCorrectionCreateWithoutAdminInput[] | MatchCorrectionUncheckedCreateWithoutAdminInput[]
     connectOrCreate?: MatchCorrectionCreateOrConnectWithoutAdminInput | MatchCorrectionCreateOrConnectWithoutAdminInput[]
@@ -37899,6 +47243,13 @@ export namespace Prisma {
     connect?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
   }
 
+  export type MatchChallengeCreateNestedManyWithoutMatchInput = {
+    create?: XOR<MatchChallengeCreateWithoutMatchInput, MatchChallengeUncheckedCreateWithoutMatchInput> | MatchChallengeCreateWithoutMatchInput[] | MatchChallengeUncheckedCreateWithoutMatchInput[]
+    connectOrCreate?: MatchChallengeCreateOrConnectWithoutMatchInput | MatchChallengeCreateOrConnectWithoutMatchInput[]
+    createMany?: MatchChallengeCreateManyMatchInputEnvelope
+    connect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+  }
+
   export type MatchGameUncheckedCreateNestedManyWithoutMatchInput = {
     create?: XOR<MatchGameCreateWithoutMatchInput, MatchGameUncheckedCreateWithoutMatchInput> | MatchGameCreateWithoutMatchInput[] | MatchGameUncheckedCreateWithoutMatchInput[]
     connectOrCreate?: MatchGameCreateOrConnectWithoutMatchInput | MatchGameCreateOrConnectWithoutMatchInput[]
@@ -37931,6 +47282,13 @@ export namespace Prisma {
     connectOrCreate?: MatchCorrectionCreateOrConnectWithoutMatchInput | MatchCorrectionCreateOrConnectWithoutMatchInput[]
     createMany?: MatchCorrectionCreateManyMatchInputEnvelope
     connect?: MatchCorrectionWhereUniqueInput | MatchCorrectionWhereUniqueInput[]
+  }
+
+  export type MatchChallengeUncheckedCreateNestedManyWithoutMatchInput = {
+    create?: XOR<MatchChallengeCreateWithoutMatchInput, MatchChallengeUncheckedCreateWithoutMatchInput> | MatchChallengeCreateWithoutMatchInput[] | MatchChallengeUncheckedCreateWithoutMatchInput[]
+    connectOrCreate?: MatchChallengeCreateOrConnectWithoutMatchInput | MatchChallengeCreateOrConnectWithoutMatchInput[]
+    createMany?: MatchChallengeCreateManyMatchInputEnvelope
+    connect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
   }
 
   export type EnumMatchTypeFieldUpdateOperationsInput = {
@@ -38071,6 +47429,20 @@ export namespace Prisma {
     deleteMany?: MatchCorrectionScalarWhereInput | MatchCorrectionScalarWhereInput[]
   }
 
+  export type MatchChallengeUpdateManyWithoutMatchNestedInput = {
+    create?: XOR<MatchChallengeCreateWithoutMatchInput, MatchChallengeUncheckedCreateWithoutMatchInput> | MatchChallengeCreateWithoutMatchInput[] | MatchChallengeUncheckedCreateWithoutMatchInput[]
+    connectOrCreate?: MatchChallengeCreateOrConnectWithoutMatchInput | MatchChallengeCreateOrConnectWithoutMatchInput[]
+    upsert?: MatchChallengeUpsertWithWhereUniqueWithoutMatchInput | MatchChallengeUpsertWithWhereUniqueWithoutMatchInput[]
+    createMany?: MatchChallengeCreateManyMatchInputEnvelope
+    set?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    disconnect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    delete?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    connect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    update?: MatchChallengeUpdateWithWhereUniqueWithoutMatchInput | MatchChallengeUpdateWithWhereUniqueWithoutMatchInput[]
+    updateMany?: MatchChallengeUpdateManyWithWhereWithoutMatchInput | MatchChallengeUpdateManyWithWhereWithoutMatchInput[]
+    deleteMany?: MatchChallengeScalarWhereInput | MatchChallengeScalarWhereInput[]
+  }
+
   export type MatchGameUncheckedUpdateManyWithoutMatchNestedInput = {
     create?: XOR<MatchGameCreateWithoutMatchInput, MatchGameUncheckedCreateWithoutMatchInput> | MatchGameCreateWithoutMatchInput[] | MatchGameUncheckedCreateWithoutMatchInput[]
     connectOrCreate?: MatchGameCreateOrConnectWithoutMatchInput | MatchGameCreateOrConnectWithoutMatchInput[]
@@ -38135,6 +47507,20 @@ export namespace Prisma {
     update?: MatchCorrectionUpdateWithWhereUniqueWithoutMatchInput | MatchCorrectionUpdateWithWhereUniqueWithoutMatchInput[]
     updateMany?: MatchCorrectionUpdateManyWithWhereWithoutMatchInput | MatchCorrectionUpdateManyWithWhereWithoutMatchInput[]
     deleteMany?: MatchCorrectionScalarWhereInput | MatchCorrectionScalarWhereInput[]
+  }
+
+  export type MatchChallengeUncheckedUpdateManyWithoutMatchNestedInput = {
+    create?: XOR<MatchChallengeCreateWithoutMatchInput, MatchChallengeUncheckedCreateWithoutMatchInput> | MatchChallengeCreateWithoutMatchInput[] | MatchChallengeUncheckedCreateWithoutMatchInput[]
+    connectOrCreate?: MatchChallengeCreateOrConnectWithoutMatchInput | MatchChallengeCreateOrConnectWithoutMatchInput[]
+    upsert?: MatchChallengeUpsertWithWhereUniqueWithoutMatchInput | MatchChallengeUpsertWithWhereUniqueWithoutMatchInput[]
+    createMany?: MatchChallengeCreateManyMatchInputEnvelope
+    set?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    disconnect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    delete?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    connect?: MatchChallengeWhereUniqueInput | MatchChallengeWhereUniqueInput[]
+    update?: MatchChallengeUpdateWithWhereUniqueWithoutMatchInput | MatchChallengeUpdateWithWhereUniqueWithoutMatchInput[]
+    updateMany?: MatchChallengeUpdateManyWithWhereWithoutMatchInput | MatchChallengeUpdateManyWithWhereWithoutMatchInput[]
+    deleteMany?: MatchChallengeScalarWhereInput | MatchChallengeScalarWhereInput[]
   }
 
   export type MatchCreateNestedOneWithoutCorrectionsInput = {
@@ -39005,6 +48391,12 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type UserCreateNestedOneWithoutNotificationsActedInput = {
+    create?: XOR<UserCreateWithoutNotificationsActedInput, UserUncheckedCreateWithoutNotificationsActedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutNotificationsActedInput
+    connect?: UserWhereUniqueInput
+  }
+
   export type EnumNotificationTypeFieldUpdateOperationsInput = {
     set?: $Enums.NotificationType
   }
@@ -39017,6 +48409,210 @@ export namespace Prisma {
     delete?: UserWhereInput | boolean
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutNotificationsInput, UserUpdateWithoutNotificationsInput>, UserUncheckedUpdateWithoutNotificationsInput>
+  }
+
+  export type UserUpdateOneWithoutNotificationsActedNestedInput = {
+    create?: XOR<UserCreateWithoutNotificationsActedInput, UserUncheckedCreateWithoutNotificationsActedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutNotificationsActedInput
+    upsert?: UserUpsertWithoutNotificationsActedInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutNotificationsActedInput, UserUpdateWithoutNotificationsActedInput>, UserUncheckedUpdateWithoutNotificationsActedInput>
+  }
+
+  export type UserCreateNestedOneWithoutFollowsInput = {
+    create?: XOR<UserCreateWithoutFollowsInput, UserUncheckedCreateWithoutFollowsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutFollowsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutFollowersInput = {
+    create?: XOR<UserCreateWithoutFollowersInput, UserUncheckedCreateWithoutFollowersInput>
+    connectOrCreate?: UserCreateOrConnectWithoutFollowersInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutFollowsNestedInput = {
+    create?: XOR<UserCreateWithoutFollowsInput, UserUncheckedCreateWithoutFollowsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutFollowsInput
+    upsert?: UserUpsertWithoutFollowsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutFollowsInput, UserUpdateWithoutFollowsInput>, UserUncheckedUpdateWithoutFollowsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutFollowersNestedInput = {
+    create?: XOR<UserCreateWithoutFollowersInput, UserUncheckedCreateWithoutFollowersInput>
+    connectOrCreate?: UserCreateOrConnectWithoutFollowersInput
+    upsert?: UserUpsertWithoutFollowersInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutFollowersInput, UserUpdateWithoutFollowersInput>, UserUncheckedUpdateWithoutFollowersInput>
+  }
+
+  export type UserCreateNestedOneWithoutChallengesSentInput = {
+    create?: XOR<UserCreateWithoutChallengesSentInput, UserUncheckedCreateWithoutChallengesSentInput>
+    connectOrCreate?: UserCreateOrConnectWithoutChallengesSentInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutChallengesReceivedInput = {
+    create?: XOR<UserCreateWithoutChallengesReceivedInput, UserUncheckedCreateWithoutChallengesReceivedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutChallengesReceivedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type MatchCreateNestedOneWithoutMatchChallengesInput = {
+    create?: XOR<MatchCreateWithoutMatchChallengesInput, MatchUncheckedCreateWithoutMatchChallengesInput>
+    connectOrCreate?: MatchCreateOrConnectWithoutMatchChallengesInput
+    connect?: MatchWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutMatchChallengesInput = {
+    create?: XOR<UserCreateWithoutMatchChallengesInput, UserUncheckedCreateWithoutMatchChallengesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMatchChallengesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumMatchChallengeStatusFieldUpdateOperationsInput = {
+    set?: $Enums.MatchChallengeStatus
+  }
+
+  export type UserUpdateOneRequiredWithoutChallengesSentNestedInput = {
+    create?: XOR<UserCreateWithoutChallengesSentInput, UserUncheckedCreateWithoutChallengesSentInput>
+    connectOrCreate?: UserCreateOrConnectWithoutChallengesSentInput
+    upsert?: UserUpsertWithoutChallengesSentInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutChallengesSentInput, UserUpdateWithoutChallengesSentInput>, UserUncheckedUpdateWithoutChallengesSentInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutChallengesReceivedNestedInput = {
+    create?: XOR<UserCreateWithoutChallengesReceivedInput, UserUncheckedCreateWithoutChallengesReceivedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutChallengesReceivedInput
+    upsert?: UserUpsertWithoutChallengesReceivedInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutChallengesReceivedInput, UserUpdateWithoutChallengesReceivedInput>, UserUncheckedUpdateWithoutChallengesReceivedInput>
+  }
+
+  export type MatchUpdateOneWithoutMatchChallengesNestedInput = {
+    create?: XOR<MatchCreateWithoutMatchChallengesInput, MatchUncheckedCreateWithoutMatchChallengesInput>
+    connectOrCreate?: MatchCreateOrConnectWithoutMatchChallengesInput
+    upsert?: MatchUpsertWithoutMatchChallengesInput
+    disconnect?: MatchWhereInput | boolean
+    delete?: MatchWhereInput | boolean
+    connect?: MatchWhereUniqueInput
+    update?: XOR<XOR<MatchUpdateToOneWithWhereWithoutMatchChallengesInput, MatchUpdateWithoutMatchChallengesInput>, MatchUncheckedUpdateWithoutMatchChallengesInput>
+  }
+
+  export type UserUpdateOneWithoutMatchChallengesNestedInput = {
+    create?: XOR<UserCreateWithoutMatchChallengesInput, UserUncheckedCreateWithoutMatchChallengesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMatchChallengesInput
+    upsert?: UserUpsertWithoutMatchChallengesInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutMatchChallengesInput, UserUpdateWithoutMatchChallengesInput>, UserUncheckedUpdateWithoutMatchChallengesInput>
+  }
+
+  export type UserAchievementCreateNestedManyWithoutAchievementInput = {
+    create?: XOR<UserAchievementCreateWithoutAchievementInput, UserAchievementUncheckedCreateWithoutAchievementInput> | UserAchievementCreateWithoutAchievementInput[] | UserAchievementUncheckedCreateWithoutAchievementInput[]
+    connectOrCreate?: UserAchievementCreateOrConnectWithoutAchievementInput | UserAchievementCreateOrConnectWithoutAchievementInput[]
+    createMany?: UserAchievementCreateManyAchievementInputEnvelope
+    connect?: UserAchievementWhereUniqueInput | UserAchievementWhereUniqueInput[]
+  }
+
+  export type UserAchievementUncheckedCreateNestedManyWithoutAchievementInput = {
+    create?: XOR<UserAchievementCreateWithoutAchievementInput, UserAchievementUncheckedCreateWithoutAchievementInput> | UserAchievementCreateWithoutAchievementInput[] | UserAchievementUncheckedCreateWithoutAchievementInput[]
+    connectOrCreate?: UserAchievementCreateOrConnectWithoutAchievementInput | UserAchievementCreateOrConnectWithoutAchievementInput[]
+    createMany?: UserAchievementCreateManyAchievementInputEnvelope
+    connect?: UserAchievementWhereUniqueInput | UserAchievementWhereUniqueInput[]
+  }
+
+  export type EnumAchievementCategoryFieldUpdateOperationsInput = {
+    set?: $Enums.AchievementCategory
+  }
+
+  export type UserAchievementUpdateManyWithoutAchievementNestedInput = {
+    create?: XOR<UserAchievementCreateWithoutAchievementInput, UserAchievementUncheckedCreateWithoutAchievementInput> | UserAchievementCreateWithoutAchievementInput[] | UserAchievementUncheckedCreateWithoutAchievementInput[]
+    connectOrCreate?: UserAchievementCreateOrConnectWithoutAchievementInput | UserAchievementCreateOrConnectWithoutAchievementInput[]
+    upsert?: UserAchievementUpsertWithWhereUniqueWithoutAchievementInput | UserAchievementUpsertWithWhereUniqueWithoutAchievementInput[]
+    createMany?: UserAchievementCreateManyAchievementInputEnvelope
+    set?: UserAchievementWhereUniqueInput | UserAchievementWhereUniqueInput[]
+    disconnect?: UserAchievementWhereUniqueInput | UserAchievementWhereUniqueInput[]
+    delete?: UserAchievementWhereUniqueInput | UserAchievementWhereUniqueInput[]
+    connect?: UserAchievementWhereUniqueInput | UserAchievementWhereUniqueInput[]
+    update?: UserAchievementUpdateWithWhereUniqueWithoutAchievementInput | UserAchievementUpdateWithWhereUniqueWithoutAchievementInput[]
+    updateMany?: UserAchievementUpdateManyWithWhereWithoutAchievementInput | UserAchievementUpdateManyWithWhereWithoutAchievementInput[]
+    deleteMany?: UserAchievementScalarWhereInput | UserAchievementScalarWhereInput[]
+  }
+
+  export type UserAchievementUncheckedUpdateManyWithoutAchievementNestedInput = {
+    create?: XOR<UserAchievementCreateWithoutAchievementInput, UserAchievementUncheckedCreateWithoutAchievementInput> | UserAchievementCreateWithoutAchievementInput[] | UserAchievementUncheckedCreateWithoutAchievementInput[]
+    connectOrCreate?: UserAchievementCreateOrConnectWithoutAchievementInput | UserAchievementCreateOrConnectWithoutAchievementInput[]
+    upsert?: UserAchievementUpsertWithWhereUniqueWithoutAchievementInput | UserAchievementUpsertWithWhereUniqueWithoutAchievementInput[]
+    createMany?: UserAchievementCreateManyAchievementInputEnvelope
+    set?: UserAchievementWhereUniqueInput | UserAchievementWhereUniqueInput[]
+    disconnect?: UserAchievementWhereUniqueInput | UserAchievementWhereUniqueInput[]
+    delete?: UserAchievementWhereUniqueInput | UserAchievementWhereUniqueInput[]
+    connect?: UserAchievementWhereUniqueInput | UserAchievementWhereUniqueInput[]
+    update?: UserAchievementUpdateWithWhereUniqueWithoutAchievementInput | UserAchievementUpdateWithWhereUniqueWithoutAchievementInput[]
+    updateMany?: UserAchievementUpdateManyWithWhereWithoutAchievementInput | UserAchievementUpdateManyWithWhereWithoutAchievementInput[]
+    deleteMany?: UserAchievementScalarWhereInput | UserAchievementScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutAchievementsInput = {
+    create?: XOR<UserCreateWithoutAchievementsInput, UserUncheckedCreateWithoutAchievementsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAchievementsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type AchievementCreateNestedOneWithoutUnlockedInput = {
+    create?: XOR<AchievementCreateWithoutUnlockedInput, AchievementUncheckedCreateWithoutUnlockedInput>
+    connectOrCreate?: AchievementCreateOrConnectWithoutUnlockedInput
+    connect?: AchievementWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutAchievementsNestedInput = {
+    create?: XOR<UserCreateWithoutAchievementsInput, UserUncheckedCreateWithoutAchievementsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAchievementsInput
+    upsert?: UserUpsertWithoutAchievementsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAchievementsInput, UserUpdateWithoutAchievementsInput>, UserUncheckedUpdateWithoutAchievementsInput>
+  }
+
+  export type AchievementUpdateOneRequiredWithoutUnlockedNestedInput = {
+    create?: XOR<AchievementCreateWithoutUnlockedInput, AchievementUncheckedCreateWithoutUnlockedInput>
+    connectOrCreate?: AchievementCreateOrConnectWithoutUnlockedInput
+    upsert?: AchievementUpsertWithoutUnlockedInput
+    connect?: AchievementWhereUniqueInput
+    update?: XOR<XOR<AchievementUpdateToOneWithWhereWithoutUnlockedInput, AchievementUpdateWithoutUnlockedInput>, AchievementUncheckedUpdateWithoutUnlockedInput>
+  }
+
+  export type UserCreateNestedOneWithoutNotificationPreferenceInput = {
+    create?: XOR<UserCreateWithoutNotificationPreferenceInput, UserUncheckedCreateWithoutNotificationPreferenceInput>
+    connectOrCreate?: UserCreateOrConnectWithoutNotificationPreferenceInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutNotificationPreferenceNestedInput = {
+    create?: XOR<UserCreateWithoutNotificationPreferenceInput, UserUncheckedCreateWithoutNotificationPreferenceInput>
+    connectOrCreate?: UserCreateOrConnectWithoutNotificationPreferenceInput
+    upsert?: UserUpsertWithoutNotificationPreferenceInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutNotificationPreferenceInput, UserUpdateWithoutNotificationPreferenceInput>, UserUncheckedUpdateWithoutNotificationPreferenceInput>
+  }
+
+  export type UserCreateNestedOneWithoutAnnouncementsCreatedInput = {
+    create?: XOR<UserCreateWithoutAnnouncementsCreatedInput, UserUncheckedCreateWithoutAnnouncementsCreatedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAnnouncementsCreatedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutAnnouncementsCreatedNestedInput = {
+    create?: XOR<UserCreateWithoutAnnouncementsCreatedInput, UserUncheckedCreateWithoutAnnouncementsCreatedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAnnouncementsCreatedInput
+    upsert?: UserUpsertWithoutAnnouncementsCreatedInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAnnouncementsCreatedInput, UserUpdateWithoutAnnouncementsCreatedInput>, UserUncheckedUpdateWithoutAnnouncementsCreatedInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -39617,6 +49213,63 @@ export namespace Prisma {
     _max?: NestedEnumNotificationTypeFilter<$PrismaModel>
   }
 
+  export type NestedEnumMatchChallengeStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatchChallengeStatus | EnumMatchChallengeStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.MatchChallengeStatus[] | ListEnumMatchChallengeStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatchChallengeStatus[] | ListEnumMatchChallengeStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatchChallengeStatusFilter<$PrismaModel> | $Enums.MatchChallengeStatus
+  }
+
+  export type NestedEnumMatchChallengeStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatchChallengeStatus | EnumMatchChallengeStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.MatchChallengeStatus[] | ListEnumMatchChallengeStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatchChallengeStatus[] | ListEnumMatchChallengeStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatchChallengeStatusWithAggregatesFilter<$PrismaModel> | $Enums.MatchChallengeStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMatchChallengeStatusFilter<$PrismaModel>
+    _max?: NestedEnumMatchChallengeStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumAchievementCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.AchievementCategory | EnumAchievementCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.AchievementCategory[] | ListEnumAchievementCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AchievementCategory[] | ListEnumAchievementCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumAchievementCategoryFilter<$PrismaModel> | $Enums.AchievementCategory
+  }
+
+  export type NestedEnumAchievementCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AchievementCategory | EnumAchievementCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.AchievementCategory[] | ListEnumAchievementCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AchievementCategory[] | ListEnumAchievementCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumAchievementCategoryWithAggregatesFilter<$PrismaModel> | $Enums.AchievementCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAchievementCategoryFilter<$PrismaModel>
+    _max?: NestedEnumAchievementCategoryFilter<$PrismaModel>
+  }
+  export type NestedJsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
   export type SessionCreateWithoutUserInput = {
     id?: string
     expiresAt: Date | string
@@ -39787,6 +49440,7 @@ export namespace Prisma {
     commands?: MatchCommandCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
     corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutCreatedByInput = {
@@ -39820,6 +49474,7 @@ export namespace Prisma {
     commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
     corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutCreatedByInput = {
@@ -39863,6 +49518,7 @@ export namespace Prisma {
     commands?: MatchCommandCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
     corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutPlayer1Input = {
@@ -39896,6 +49552,7 @@ export namespace Prisma {
     commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
     corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutPlayer1Input = {
@@ -39939,6 +49596,7 @@ export namespace Prisma {
     commands?: MatchCommandCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
     corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutPlayer2Input = {
@@ -39972,6 +49630,7 @@ export namespace Prisma {
     commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
     corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutPlayer2Input = {
@@ -40015,6 +49674,7 @@ export namespace Prisma {
     commands?: MatchCommandCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
     corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutWinnerInput = {
@@ -40048,6 +49708,7 @@ export namespace Prisma {
     commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
     corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutWinnerInput = {
@@ -40091,6 +49752,7 @@ export namespace Prisma {
     commands?: MatchCommandCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
     corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutLoserInput = {
@@ -40124,6 +49786,7 @@ export namespace Prisma {
     commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
     corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutLoserInput = {
@@ -41067,19 +50730,25 @@ export namespace Prisma {
   export type NotificationCreateWithoutUserInput = {
     id?: string
     type: $Enums.NotificationType
+    category?: string
     title: string
     body: string
     link?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     readAt?: Date | string | null
     createdAt?: Date | string
+    actor?: UserCreateNestedOneWithoutNotificationsActedInput
   }
 
   export type NotificationUncheckedCreateWithoutUserInput = {
     id?: string
+    actorId?: string | null
     type: $Enums.NotificationType
+    category?: string
     title: string
     body: string
     link?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     readAt?: Date | string | null
     createdAt?: Date | string
   }
@@ -41091,6 +50760,253 @@ export namespace Prisma {
 
   export type NotificationCreateManyUserInputEnvelope = {
     data: NotificationCreateManyUserInput | NotificationCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type NotificationCreateWithoutActorInput = {
+    id?: string
+    type: $Enums.NotificationType
+    category?: string
+    title: string
+    body: string
+    link?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    readAt?: Date | string | null
+    createdAt?: Date | string
+    user?: UserCreateNestedOneWithoutNotificationsInput
+  }
+
+  export type NotificationUncheckedCreateWithoutActorInput = {
+    id?: string
+    userId?: string | null
+    type: $Enums.NotificationType
+    category?: string
+    title: string
+    body: string
+    link?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationCreateOrConnectWithoutActorInput = {
+    where: NotificationWhereUniqueInput
+    create: XOR<NotificationCreateWithoutActorInput, NotificationUncheckedCreateWithoutActorInput>
+  }
+
+  export type NotificationCreateManyActorInputEnvelope = {
+    data: NotificationCreateManyActorInput | NotificationCreateManyActorInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type NotificationPreferenceCreateWithoutUserInput = {
+    id?: string
+    categories: JsonNullValueInput | InputJsonValue
+    updatedAt?: Date | string
+  }
+
+  export type NotificationPreferenceUncheckedCreateWithoutUserInput = {
+    id?: string
+    categories: JsonNullValueInput | InputJsonValue
+    updatedAt?: Date | string
+  }
+
+  export type NotificationPreferenceCreateOrConnectWithoutUserInput = {
+    where: NotificationPreferenceWhereUniqueInput
+    create: XOR<NotificationPreferenceCreateWithoutUserInput, NotificationPreferenceUncheckedCreateWithoutUserInput>
+  }
+
+  export type FollowCreateWithoutFollowerInput = {
+    id?: string
+    createdAt?: Date | string
+    following: UserCreateNestedOneWithoutFollowersInput
+  }
+
+  export type FollowUncheckedCreateWithoutFollowerInput = {
+    id?: string
+    followingId: string
+    createdAt?: Date | string
+  }
+
+  export type FollowCreateOrConnectWithoutFollowerInput = {
+    where: FollowWhereUniqueInput
+    create: XOR<FollowCreateWithoutFollowerInput, FollowUncheckedCreateWithoutFollowerInput>
+  }
+
+  export type FollowCreateManyFollowerInputEnvelope = {
+    data: FollowCreateManyFollowerInput | FollowCreateManyFollowerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type FollowCreateWithoutFollowingInput = {
+    id?: string
+    createdAt?: Date | string
+    follower: UserCreateNestedOneWithoutFollowsInput
+  }
+
+  export type FollowUncheckedCreateWithoutFollowingInput = {
+    id?: string
+    followerId: string
+    createdAt?: Date | string
+  }
+
+  export type FollowCreateOrConnectWithoutFollowingInput = {
+    where: FollowWhereUniqueInput
+    create: XOR<FollowCreateWithoutFollowingInput, FollowUncheckedCreateWithoutFollowingInput>
+  }
+
+  export type FollowCreateManyFollowingInputEnvelope = {
+    data: FollowCreateManyFollowingInput | FollowCreateManyFollowingInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MatchChallengeCreateWithoutInviterInput = {
+    id?: string
+    status?: $Enums.MatchChallengeStatus
+    message?: string | null
+    respondedAt?: Date | string | null
+    createdAt?: Date | string
+    invitee: UserCreateNestedOneWithoutChallengesReceivedInput
+    match?: MatchCreateNestedOneWithoutMatchChallengesInput
+    user?: UserCreateNestedOneWithoutMatchChallengesInput
+  }
+
+  export type MatchChallengeUncheckedCreateWithoutInviterInput = {
+    id?: string
+    inviteeId: string
+    status?: $Enums.MatchChallengeStatus
+    message?: string | null
+    matchId?: string | null
+    respondedAt?: Date | string | null
+    createdAt?: Date | string
+    userId?: string | null
+  }
+
+  export type MatchChallengeCreateOrConnectWithoutInviterInput = {
+    where: MatchChallengeWhereUniqueInput
+    create: XOR<MatchChallengeCreateWithoutInviterInput, MatchChallengeUncheckedCreateWithoutInviterInput>
+  }
+
+  export type MatchChallengeCreateManyInviterInputEnvelope = {
+    data: MatchChallengeCreateManyInviterInput | MatchChallengeCreateManyInviterInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MatchChallengeCreateWithoutInviteeInput = {
+    id?: string
+    status?: $Enums.MatchChallengeStatus
+    message?: string | null
+    respondedAt?: Date | string | null
+    createdAt?: Date | string
+    inviter: UserCreateNestedOneWithoutChallengesSentInput
+    match?: MatchCreateNestedOneWithoutMatchChallengesInput
+    user?: UserCreateNestedOneWithoutMatchChallengesInput
+  }
+
+  export type MatchChallengeUncheckedCreateWithoutInviteeInput = {
+    id?: string
+    inviterId: string
+    status?: $Enums.MatchChallengeStatus
+    message?: string | null
+    matchId?: string | null
+    respondedAt?: Date | string | null
+    createdAt?: Date | string
+    userId?: string | null
+  }
+
+  export type MatchChallengeCreateOrConnectWithoutInviteeInput = {
+    where: MatchChallengeWhereUniqueInput
+    create: XOR<MatchChallengeCreateWithoutInviteeInput, MatchChallengeUncheckedCreateWithoutInviteeInput>
+  }
+
+  export type MatchChallengeCreateManyInviteeInputEnvelope = {
+    data: MatchChallengeCreateManyInviteeInput | MatchChallengeCreateManyInviteeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserAchievementCreateWithoutUserInput = {
+    id?: string
+    progress?: number
+    unlockedAt?: Date | string | null
+    createdAt?: Date | string
+    achievement: AchievementCreateNestedOneWithoutUnlockedInput
+  }
+
+  export type UserAchievementUncheckedCreateWithoutUserInput = {
+    id?: string
+    achievementId: string
+    progress?: number
+    unlockedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type UserAchievementCreateOrConnectWithoutUserInput = {
+    where: UserAchievementWhereUniqueInput
+    create: XOR<UserAchievementCreateWithoutUserInput, UserAchievementUncheckedCreateWithoutUserInput>
+  }
+
+  export type UserAchievementCreateManyUserInputEnvelope = {
+    data: UserAchievementCreateManyUserInput | UserAchievementCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AnnouncementCreateWithoutCreatedByInput = {
+    id?: string
+    title: string
+    body: string
+    publishedAt?: Date | string
+    expiresAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type AnnouncementUncheckedCreateWithoutCreatedByInput = {
+    id?: string
+    title: string
+    body: string
+    publishedAt?: Date | string
+    expiresAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type AnnouncementCreateOrConnectWithoutCreatedByInput = {
+    where: AnnouncementWhereUniqueInput
+    create: XOR<AnnouncementCreateWithoutCreatedByInput, AnnouncementUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type AnnouncementCreateManyCreatedByInputEnvelope = {
+    data: AnnouncementCreateManyCreatedByInput | AnnouncementCreateManyCreatedByInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MatchChallengeCreateWithoutUserInput = {
+    id?: string
+    status?: $Enums.MatchChallengeStatus
+    message?: string | null
+    respondedAt?: Date | string | null
+    createdAt?: Date | string
+    inviter: UserCreateNestedOneWithoutChallengesSentInput
+    invitee: UserCreateNestedOneWithoutChallengesReceivedInput
+    match?: MatchCreateNestedOneWithoutMatchChallengesInput
+  }
+
+  export type MatchChallengeUncheckedCreateWithoutUserInput = {
+    id?: string
+    inviterId: string
+    inviteeId: string
+    status?: $Enums.MatchChallengeStatus
+    message?: string | null
+    matchId?: string | null
+    respondedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type MatchChallengeCreateOrConnectWithoutUserInput = {
+    where: MatchChallengeWhereUniqueInput
+    create: XOR<MatchChallengeCreateWithoutUserInput, MatchChallengeUncheckedCreateWithoutUserInput>
+  }
+
+  export type MatchChallengeCreateManyUserInputEnvelope = {
+    data: MatchChallengeCreateManyUserInput | MatchChallengeCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -41925,12 +51841,216 @@ export namespace Prisma {
     NOT?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
     id?: StringFilter<"Notification"> | string
     userId?: StringNullableFilter<"Notification"> | string | null
+    actorId?: StringNullableFilter<"Notification"> | string | null
     type?: EnumNotificationTypeFilter<"Notification"> | $Enums.NotificationType
+    category?: StringFilter<"Notification"> | string
     title?: StringFilter<"Notification"> | string
     body?: StringFilter<"Notification"> | string
     link?: StringNullableFilter<"Notification"> | string | null
+    metadata?: JsonNullableFilter<"Notification">
     readAt?: DateTimeNullableFilter<"Notification"> | Date | string | null
     createdAt?: DateTimeFilter<"Notification"> | Date | string
+  }
+
+  export type NotificationUpsertWithWhereUniqueWithoutActorInput = {
+    where: NotificationWhereUniqueInput
+    update: XOR<NotificationUpdateWithoutActorInput, NotificationUncheckedUpdateWithoutActorInput>
+    create: XOR<NotificationCreateWithoutActorInput, NotificationUncheckedCreateWithoutActorInput>
+  }
+
+  export type NotificationUpdateWithWhereUniqueWithoutActorInput = {
+    where: NotificationWhereUniqueInput
+    data: XOR<NotificationUpdateWithoutActorInput, NotificationUncheckedUpdateWithoutActorInput>
+  }
+
+  export type NotificationUpdateManyWithWhereWithoutActorInput = {
+    where: NotificationScalarWhereInput
+    data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyWithoutActorInput>
+  }
+
+  export type NotificationPreferenceUpsertWithoutUserInput = {
+    update: XOR<NotificationPreferenceUpdateWithoutUserInput, NotificationPreferenceUncheckedUpdateWithoutUserInput>
+    create: XOR<NotificationPreferenceCreateWithoutUserInput, NotificationPreferenceUncheckedCreateWithoutUserInput>
+    where?: NotificationPreferenceWhereInput
+  }
+
+  export type NotificationPreferenceUpdateToOneWithWhereWithoutUserInput = {
+    where?: NotificationPreferenceWhereInput
+    data: XOR<NotificationPreferenceUpdateWithoutUserInput, NotificationPreferenceUncheckedUpdateWithoutUserInput>
+  }
+
+  export type NotificationPreferenceUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    categories?: JsonNullValueInput | InputJsonValue
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationPreferenceUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    categories?: JsonNullValueInput | InputJsonValue
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FollowUpsertWithWhereUniqueWithoutFollowerInput = {
+    where: FollowWhereUniqueInput
+    update: XOR<FollowUpdateWithoutFollowerInput, FollowUncheckedUpdateWithoutFollowerInput>
+    create: XOR<FollowCreateWithoutFollowerInput, FollowUncheckedCreateWithoutFollowerInput>
+  }
+
+  export type FollowUpdateWithWhereUniqueWithoutFollowerInput = {
+    where: FollowWhereUniqueInput
+    data: XOR<FollowUpdateWithoutFollowerInput, FollowUncheckedUpdateWithoutFollowerInput>
+  }
+
+  export type FollowUpdateManyWithWhereWithoutFollowerInput = {
+    where: FollowScalarWhereInput
+    data: XOR<FollowUpdateManyMutationInput, FollowUncheckedUpdateManyWithoutFollowerInput>
+  }
+
+  export type FollowScalarWhereInput = {
+    AND?: FollowScalarWhereInput | FollowScalarWhereInput[]
+    OR?: FollowScalarWhereInput[]
+    NOT?: FollowScalarWhereInput | FollowScalarWhereInput[]
+    id?: StringFilter<"Follow"> | string
+    followerId?: StringFilter<"Follow"> | string
+    followingId?: StringFilter<"Follow"> | string
+    createdAt?: DateTimeFilter<"Follow"> | Date | string
+  }
+
+  export type FollowUpsertWithWhereUniqueWithoutFollowingInput = {
+    where: FollowWhereUniqueInput
+    update: XOR<FollowUpdateWithoutFollowingInput, FollowUncheckedUpdateWithoutFollowingInput>
+    create: XOR<FollowCreateWithoutFollowingInput, FollowUncheckedCreateWithoutFollowingInput>
+  }
+
+  export type FollowUpdateWithWhereUniqueWithoutFollowingInput = {
+    where: FollowWhereUniqueInput
+    data: XOR<FollowUpdateWithoutFollowingInput, FollowUncheckedUpdateWithoutFollowingInput>
+  }
+
+  export type FollowUpdateManyWithWhereWithoutFollowingInput = {
+    where: FollowScalarWhereInput
+    data: XOR<FollowUpdateManyMutationInput, FollowUncheckedUpdateManyWithoutFollowingInput>
+  }
+
+  export type MatchChallengeUpsertWithWhereUniqueWithoutInviterInput = {
+    where: MatchChallengeWhereUniqueInput
+    update: XOR<MatchChallengeUpdateWithoutInviterInput, MatchChallengeUncheckedUpdateWithoutInviterInput>
+    create: XOR<MatchChallengeCreateWithoutInviterInput, MatchChallengeUncheckedCreateWithoutInviterInput>
+  }
+
+  export type MatchChallengeUpdateWithWhereUniqueWithoutInviterInput = {
+    where: MatchChallengeWhereUniqueInput
+    data: XOR<MatchChallengeUpdateWithoutInviterInput, MatchChallengeUncheckedUpdateWithoutInviterInput>
+  }
+
+  export type MatchChallengeUpdateManyWithWhereWithoutInviterInput = {
+    where: MatchChallengeScalarWhereInput
+    data: XOR<MatchChallengeUpdateManyMutationInput, MatchChallengeUncheckedUpdateManyWithoutInviterInput>
+  }
+
+  export type MatchChallengeScalarWhereInput = {
+    AND?: MatchChallengeScalarWhereInput | MatchChallengeScalarWhereInput[]
+    OR?: MatchChallengeScalarWhereInput[]
+    NOT?: MatchChallengeScalarWhereInput | MatchChallengeScalarWhereInput[]
+    id?: StringFilter<"MatchChallenge"> | string
+    inviterId?: StringFilter<"MatchChallenge"> | string
+    inviteeId?: StringFilter<"MatchChallenge"> | string
+    status?: EnumMatchChallengeStatusFilter<"MatchChallenge"> | $Enums.MatchChallengeStatus
+    message?: StringNullableFilter<"MatchChallenge"> | string | null
+    matchId?: StringNullableFilter<"MatchChallenge"> | string | null
+    respondedAt?: DateTimeNullableFilter<"MatchChallenge"> | Date | string | null
+    createdAt?: DateTimeFilter<"MatchChallenge"> | Date | string
+    userId?: StringNullableFilter<"MatchChallenge"> | string | null
+  }
+
+  export type MatchChallengeUpsertWithWhereUniqueWithoutInviteeInput = {
+    where: MatchChallengeWhereUniqueInput
+    update: XOR<MatchChallengeUpdateWithoutInviteeInput, MatchChallengeUncheckedUpdateWithoutInviteeInput>
+    create: XOR<MatchChallengeCreateWithoutInviteeInput, MatchChallengeUncheckedCreateWithoutInviteeInput>
+  }
+
+  export type MatchChallengeUpdateWithWhereUniqueWithoutInviteeInput = {
+    where: MatchChallengeWhereUniqueInput
+    data: XOR<MatchChallengeUpdateWithoutInviteeInput, MatchChallengeUncheckedUpdateWithoutInviteeInput>
+  }
+
+  export type MatchChallengeUpdateManyWithWhereWithoutInviteeInput = {
+    where: MatchChallengeScalarWhereInput
+    data: XOR<MatchChallengeUpdateManyMutationInput, MatchChallengeUncheckedUpdateManyWithoutInviteeInput>
+  }
+
+  export type UserAchievementUpsertWithWhereUniqueWithoutUserInput = {
+    where: UserAchievementWhereUniqueInput
+    update: XOR<UserAchievementUpdateWithoutUserInput, UserAchievementUncheckedUpdateWithoutUserInput>
+    create: XOR<UserAchievementCreateWithoutUserInput, UserAchievementUncheckedCreateWithoutUserInput>
+  }
+
+  export type UserAchievementUpdateWithWhereUniqueWithoutUserInput = {
+    where: UserAchievementWhereUniqueInput
+    data: XOR<UserAchievementUpdateWithoutUserInput, UserAchievementUncheckedUpdateWithoutUserInput>
+  }
+
+  export type UserAchievementUpdateManyWithWhereWithoutUserInput = {
+    where: UserAchievementScalarWhereInput
+    data: XOR<UserAchievementUpdateManyMutationInput, UserAchievementUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type UserAchievementScalarWhereInput = {
+    AND?: UserAchievementScalarWhereInput | UserAchievementScalarWhereInput[]
+    OR?: UserAchievementScalarWhereInput[]
+    NOT?: UserAchievementScalarWhereInput | UserAchievementScalarWhereInput[]
+    id?: StringFilter<"UserAchievement"> | string
+    userId?: StringFilter<"UserAchievement"> | string
+    achievementId?: StringFilter<"UserAchievement"> | string
+    progress?: IntFilter<"UserAchievement"> | number
+    unlockedAt?: DateTimeNullableFilter<"UserAchievement"> | Date | string | null
+    createdAt?: DateTimeFilter<"UserAchievement"> | Date | string
+  }
+
+  export type AnnouncementUpsertWithWhereUniqueWithoutCreatedByInput = {
+    where: AnnouncementWhereUniqueInput
+    update: XOR<AnnouncementUpdateWithoutCreatedByInput, AnnouncementUncheckedUpdateWithoutCreatedByInput>
+    create: XOR<AnnouncementCreateWithoutCreatedByInput, AnnouncementUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type AnnouncementUpdateWithWhereUniqueWithoutCreatedByInput = {
+    where: AnnouncementWhereUniqueInput
+    data: XOR<AnnouncementUpdateWithoutCreatedByInput, AnnouncementUncheckedUpdateWithoutCreatedByInput>
+  }
+
+  export type AnnouncementUpdateManyWithWhereWithoutCreatedByInput = {
+    where: AnnouncementScalarWhereInput
+    data: XOR<AnnouncementUpdateManyMutationInput, AnnouncementUncheckedUpdateManyWithoutCreatedByInput>
+  }
+
+  export type AnnouncementScalarWhereInput = {
+    AND?: AnnouncementScalarWhereInput | AnnouncementScalarWhereInput[]
+    OR?: AnnouncementScalarWhereInput[]
+    NOT?: AnnouncementScalarWhereInput | AnnouncementScalarWhereInput[]
+    id?: StringFilter<"Announcement"> | string
+    title?: StringFilter<"Announcement"> | string
+    body?: StringFilter<"Announcement"> | string
+    createdById?: StringFilter<"Announcement"> | string
+    publishedAt?: DateTimeFilter<"Announcement"> | Date | string
+    expiresAt?: DateTimeNullableFilter<"Announcement"> | Date | string | null
+    createdAt?: DateTimeFilter<"Announcement"> | Date | string
+  }
+
+  export type MatchChallengeUpsertWithWhereUniqueWithoutUserInput = {
+    where: MatchChallengeWhereUniqueInput
+    update: XOR<MatchChallengeUpdateWithoutUserInput, MatchChallengeUncheckedUpdateWithoutUserInput>
+    create: XOR<MatchChallengeCreateWithoutUserInput, MatchChallengeUncheckedCreateWithoutUserInput>
+  }
+
+  export type MatchChallengeUpdateWithWhereUniqueWithoutUserInput = {
+    where: MatchChallengeWhereUniqueInput
+    data: XOR<MatchChallengeUpdateWithoutUserInput, MatchChallengeUncheckedUpdateWithoutUserInput>
+  }
+
+  export type MatchChallengeUpdateManyWithWhereWithoutUserInput = {
+    where: MatchChallengeScalarWhereInput
+    data: XOR<MatchChallengeUpdateManyMutationInput, MatchChallengeUncheckedUpdateManyWithoutUserInput>
   }
 
   export type MatchCorrectionUpsertWithWhereUniqueWithoutAdminInput = {
@@ -42033,6 +52153,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -42081,6 +52210,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -42145,6 +52283,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -42193,6 +52340,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -42241,6 +52397,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -42289,6 +52454,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -42353,6 +52527,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -42401,6 +52584,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -42449,6 +52641,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -42497,6 +52698,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -42561,6 +52771,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -42609,6 +52828,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -42657,6 +52885,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -42705,6 +52942,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -42769,6 +53015,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -42817,6 +53072,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -42865,6 +53129,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -42913,6 +53186,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -42966,6 +53248,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -43014,6 +53305,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -43067,6 +53367,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -43115,6 +53424,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -43168,6 +53486,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -43216,6 +53543,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -43269,6 +53605,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -43317,6 +53662,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -43503,6 +53857,38 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type MatchChallengeCreateWithoutMatchInput = {
+    id?: string
+    status?: $Enums.MatchChallengeStatus
+    message?: string | null
+    respondedAt?: Date | string | null
+    createdAt?: Date | string
+    inviter: UserCreateNestedOneWithoutChallengesSentInput
+    invitee: UserCreateNestedOneWithoutChallengesReceivedInput
+    user?: UserCreateNestedOneWithoutMatchChallengesInput
+  }
+
+  export type MatchChallengeUncheckedCreateWithoutMatchInput = {
+    id?: string
+    inviterId: string
+    inviteeId: string
+    status?: $Enums.MatchChallengeStatus
+    message?: string | null
+    respondedAt?: Date | string | null
+    createdAt?: Date | string
+    userId?: string | null
+  }
+
+  export type MatchChallengeCreateOrConnectWithoutMatchInput = {
+    where: MatchChallengeWhereUniqueInput
+    create: XOR<MatchChallengeCreateWithoutMatchInput, MatchChallengeUncheckedCreateWithoutMatchInput>
+  }
+
+  export type MatchChallengeCreateManyMatchInputEnvelope = {
+    data: MatchChallengeCreateManyMatchInput | MatchChallengeCreateManyMatchInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutMatchesCreatedInput = {
     update: XOR<UserUpdateWithoutMatchesCreatedInput, UserUncheckedUpdateWithoutMatchesCreatedInput>
     create: XOR<UserCreateWithoutMatchesCreatedInput, UserUncheckedCreateWithoutMatchesCreatedInput>
@@ -43558,6 +53944,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -43606,6 +54001,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -43665,6 +54069,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -43713,6 +54126,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -43772,6 +54194,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -43820,6 +54251,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -43879,6 +54319,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -43927,6 +54376,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -43986,6 +54444,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -44034,6 +54501,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -44151,6 +54627,22 @@ export namespace Prisma {
     data: XOR<MatchCorrectionUpdateManyMutationInput, MatchCorrectionUncheckedUpdateManyWithoutMatchInput>
   }
 
+  export type MatchChallengeUpsertWithWhereUniqueWithoutMatchInput = {
+    where: MatchChallengeWhereUniqueInput
+    update: XOR<MatchChallengeUpdateWithoutMatchInput, MatchChallengeUncheckedUpdateWithoutMatchInput>
+    create: XOR<MatchChallengeCreateWithoutMatchInput, MatchChallengeUncheckedCreateWithoutMatchInput>
+  }
+
+  export type MatchChallengeUpdateWithWhereUniqueWithoutMatchInput = {
+    where: MatchChallengeWhereUniqueInput
+    data: XOR<MatchChallengeUpdateWithoutMatchInput, MatchChallengeUncheckedUpdateWithoutMatchInput>
+  }
+
+  export type MatchChallengeUpdateManyWithWhereWithoutMatchInput = {
+    where: MatchChallengeScalarWhereInput
+    data: XOR<MatchChallengeUpdateManyMutationInput, MatchChallengeUncheckedUpdateManyWithoutMatchInput>
+  }
+
   export type MatchCreateWithoutCorrectionsInput = {
     id?: string
     requestId: string
@@ -44182,6 +54674,7 @@ export namespace Prisma {
     pointHistory?: MatchPointCreateNestedManyWithoutMatchInput
     commands?: MatchCommandCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutCorrectionsInput = {
@@ -44215,6 +54708,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUncheckedCreateNestedManyWithoutMatchInput
     commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutCorrectionsInput = {
@@ -44267,6 +54761,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
 
@@ -44315,6 +54818,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
 
@@ -44365,6 +54877,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutCorrectionsInput = {
@@ -44398,6 +54911,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUncheckedUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type UserUpsertWithoutMatchCorrectionsInput = {
@@ -44456,6 +54970,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
 
@@ -44504,6 +55027,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
 
@@ -44538,6 +55070,7 @@ export namespace Prisma {
     commands?: MatchCommandCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
     corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutGamesInput = {
@@ -44571,6 +55104,7 @@ export namespace Prisma {
     commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
     corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutGamesInput = {
@@ -44622,6 +55156,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -44670,6 +55213,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -44723,6 +55275,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -44771,6 +55332,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -44866,6 +55436,7 @@ export namespace Prisma {
     commands?: MatchCommandUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
     corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutGamesInput = {
@@ -44899,6 +55470,7 @@ export namespace Prisma {
     commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
     corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type UserUpsertWithoutGamesAsFirstServerInput = {
@@ -44956,6 +55528,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -45004,6 +55585,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -45063,6 +55653,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -45111,6 +55710,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -45162,6 +55770,7 @@ export namespace Prisma {
     commands?: MatchCommandCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
     corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutPointHistoryInput = {
@@ -45195,6 +55804,7 @@ export namespace Prisma {
     commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
     corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutPointHistoryInput = {
@@ -45277,6 +55887,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -45325,6 +55944,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -45378,6 +56006,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -45426,6 +56063,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -45479,6 +56125,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -45527,6 +56182,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -45580,6 +56244,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -45628,6 +56301,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -45679,6 +56361,7 @@ export namespace Prisma {
     commands?: MatchCommandUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
     corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutPointHistoryInput = {
@@ -45712,6 +56395,7 @@ export namespace Prisma {
     commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
     corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchGameUpsertWithoutPointsInput = {
@@ -45806,6 +56490,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -45854,6 +56547,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -45913,6 +56615,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -45961,6 +56672,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -46020,6 +56740,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -46068,6 +56797,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -46127,6 +56865,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -46175,6 +56922,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -46210,6 +56966,7 @@ export namespace Prisma {
     pointHistory?: MatchPointCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
     corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutCommandsInput = {
@@ -46243,6 +57000,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUncheckedCreateNestedManyWithoutMatchInput
     tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
     corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutCommandsInput = {
@@ -46294,6 +57052,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -46342,6 +57109,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -46393,6 +57169,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
     corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutCommandsInput = {
@@ -46426,6 +57203,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUncheckedUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
     corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type UserUpsertWithoutMatchCommandsInput = {
@@ -46483,6 +57261,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -46531,6 +57318,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -46579,6 +57375,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -46627,6 +57432,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -46680,6 +57494,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -46728,6 +57551,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -46781,6 +57613,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -46829,6 +57670,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -47001,6 +57851,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -47049,6 +57908,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -47108,6 +57976,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -47156,6 +58033,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -47215,6 +58101,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -47263,6 +58158,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -47436,6 +58340,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -47484,6 +58397,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -47619,6 +58541,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -47667,6 +58598,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -48003,6 +58943,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -48051,6 +59000,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -48104,6 +59062,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -48152,6 +59119,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -48205,6 +59181,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -48253,6 +59238,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -48306,6 +59300,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -48354,6 +59357,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -48394,6 +59406,7 @@ export namespace Prisma {
     pointHistory?: MatchPointCreateNestedManyWithoutMatchInput
     commands?: MatchCommandCreateNestedManyWithoutMatchInput
     corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutTournamentFixtureInput = {
@@ -48427,6 +59440,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUncheckedCreateNestedManyWithoutMatchInput
     commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
     corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutTournamentFixtureInput = {
@@ -48589,6 +59603,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -48637,6 +59660,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -48696,6 +59728,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -48744,6 +59785,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -48803,6 +59853,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -48851,6 +59910,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -48910,6 +59978,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -48958,6 +60035,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -49004,6 +60090,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUpdateManyWithoutMatchNestedInput
     corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutTournamentFixtureInput = {
@@ -49037,6 +60124,7 @@ export namespace Prisma {
     pointHistory?: MatchPointUncheckedUpdateManyWithoutMatchNestedInput
     commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
     corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type UserCreateWithoutAuditLogsInput = {
@@ -49083,6 +60171,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -49131,6 +60228,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -49184,6 +60290,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -49232,6 +60347,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -49296,6 +60420,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -49344,6 +60477,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -49403,6 +60545,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -49451,6 +60602,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -49499,6 +60659,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -49547,6 +60716,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -49600,6 +60778,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -49648,6 +60835,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -49764,6 +60960,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -49812,6 +61017,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -49871,6 +61085,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -49919,6 +61142,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -50050,6 +61282,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
   }
 
@@ -50098,6 +61339,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
   }
 
@@ -50205,6 +61455,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
   }
 
@@ -50253,6 +61512,15 @@ export namespace Prisma {
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
   }
 
@@ -50380,6 +61648,15 @@ export namespace Prisma {
     reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -50428,6 +61705,15 @@ export namespace Prisma {
     reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -50481,6 +61767,15 @@ export namespace Prisma {
     reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -50529,6 +61824,15 @@ export namespace Prisma {
     reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -50593,6 +61897,15 @@ export namespace Prisma {
     reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -50641,6 +61954,15 @@ export namespace Prisma {
     reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -50700,6 +62022,15 @@ export namespace Prisma {
     reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -50748,6 +62079,15 @@ export namespace Prisma {
     reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -50796,6 +62136,15 @@ export namespace Prisma {
     reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
   }
@@ -50844,6 +62193,15 @@ export namespace Prisma {
     reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
     moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
     matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
     reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -50851,6 +62209,125 @@ export namespace Prisma {
   export type UserCreateOrConnectWithoutNotificationsInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+  }
+
+  export type UserCreateWithoutNotificationsActedInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserUncheckedCreateWithoutNotificationsActedInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointUncheckedCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointUncheckedCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointUncheckedCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointUncheckedCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandUncheckedCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentUncheckedCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantUncheckedCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserCreateOrConnectWithoutNotificationsActedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutNotificationsActedInput, UserUncheckedCreateWithoutNotificationsActedInput>
   }
 
   export type UserUpsertWithoutNotificationsInput = {
@@ -50908,6 +62385,15 @@ export namespace Prisma {
     reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
     moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
   }
@@ -50956,6 +62442,2346 @@ export namespace Prisma {
     reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
     moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUpsertWithoutNotificationsActedInput = {
+    update: XOR<UserUpdateWithoutNotificationsActedInput, UserUncheckedUpdateWithoutNotificationsActedInput>
+    create: XOR<UserCreateWithoutNotificationsActedInput, UserUncheckedCreateWithoutNotificationsActedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutNotificationsActedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutNotificationsActedInput, UserUncheckedUpdateWithoutNotificationsActedInput>
+  }
+
+  export type UserUpdateWithoutNotificationsActedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutNotificationsActedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUncheckedUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUncheckedUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUncheckedUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUncheckedUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUncheckedUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUncheckedUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUncheckedUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserCreateWithoutFollowsInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserUncheckedCreateWithoutFollowsInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointUncheckedCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointUncheckedCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointUncheckedCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointUncheckedCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandUncheckedCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentUncheckedCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantUncheckedCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserCreateOrConnectWithoutFollowsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutFollowsInput, UserUncheckedCreateWithoutFollowsInput>
+  }
+
+  export type UserCreateWithoutFollowersInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserUncheckedCreateWithoutFollowersInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointUncheckedCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointUncheckedCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointUncheckedCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointUncheckedCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandUncheckedCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentUncheckedCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantUncheckedCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserCreateOrConnectWithoutFollowersInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutFollowersInput, UserUncheckedCreateWithoutFollowersInput>
+  }
+
+  export type UserUpsertWithoutFollowsInput = {
+    update: XOR<UserUpdateWithoutFollowsInput, UserUncheckedUpdateWithoutFollowsInput>
+    create: XOR<UserCreateWithoutFollowsInput, UserUncheckedCreateWithoutFollowsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutFollowsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutFollowsInput, UserUncheckedUpdateWithoutFollowsInput>
+  }
+
+  export type UserUpdateWithoutFollowsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutFollowsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUncheckedUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUncheckedUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUncheckedUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUncheckedUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUncheckedUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUncheckedUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUncheckedUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUpsertWithoutFollowersInput = {
+    update: XOR<UserUpdateWithoutFollowersInput, UserUncheckedUpdateWithoutFollowersInput>
+    create: XOR<UserCreateWithoutFollowersInput, UserUncheckedCreateWithoutFollowersInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutFollowersInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutFollowersInput, UserUncheckedUpdateWithoutFollowersInput>
+  }
+
+  export type UserUpdateWithoutFollowersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutFollowersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUncheckedUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUncheckedUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUncheckedUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUncheckedUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUncheckedUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUncheckedUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUncheckedUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserCreateWithoutChallengesSentInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserUncheckedCreateWithoutChallengesSentInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointUncheckedCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointUncheckedCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointUncheckedCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointUncheckedCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandUncheckedCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentUncheckedCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantUncheckedCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserCreateOrConnectWithoutChallengesSentInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutChallengesSentInput, UserUncheckedCreateWithoutChallengesSentInput>
+  }
+
+  export type UserCreateWithoutChallengesReceivedInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserUncheckedCreateWithoutChallengesReceivedInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointUncheckedCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointUncheckedCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointUncheckedCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointUncheckedCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandUncheckedCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentUncheckedCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantUncheckedCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserCreateOrConnectWithoutChallengesReceivedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutChallengesReceivedInput, UserUncheckedCreateWithoutChallengesReceivedInput>
+  }
+
+  export type MatchCreateWithoutMatchChallengesInput = {
+    id?: string
+    requestId: string
+    matchType?: $Enums.MatchType
+    bestOf: number
+    scheduledAt: Date | string
+    location?: string | null
+    notes?: string | null
+    status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
+    startedAt?: Date | string | null
+    completedAt?: Date | string | null
+    abandonedAt?: Date | string | null
+    durationSeconds?: number | null
+    player1GamesWon?: number
+    player2GamesWon?: number
+    player1TotalPoints?: number
+    player2TotalPoints?: number
+    version?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy: UserCreateNestedOneWithoutMatchesCreatedInput
+    player1: UserCreateNestedOneWithoutMatchesAsPlayer1Input
+    player2: UserCreateNestedOneWithoutMatchesAsPlayer2Input
+    winner?: UserCreateNestedOneWithoutMatchesWonInput
+    loser?: UserCreateNestedOneWithoutMatchesLostInput
+    games?: MatchGameCreateNestedManyWithoutMatchInput
+    pointHistory?: MatchPointCreateNestedManyWithoutMatchInput
+    commands?: MatchCommandCreateNestedManyWithoutMatchInput
+    tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
+  }
+
+  export type MatchUncheckedCreateWithoutMatchChallengesInput = {
+    id?: string
+    requestId: string
+    createdById: string
+    player1Id: string
+    player2Id: string
+    matchType?: $Enums.MatchType
+    bestOf: number
+    scheduledAt: Date | string
+    location?: string | null
+    notes?: string | null
+    status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
+    startedAt?: Date | string | null
+    completedAt?: Date | string | null
+    abandonedAt?: Date | string | null
+    durationSeconds?: number | null
+    winnerId?: string | null
+    loserId?: string | null
+    player1GamesWon?: number
+    player2GamesWon?: number
+    player1TotalPoints?: number
+    player2TotalPoints?: number
+    version?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    games?: MatchGameUncheckedCreateNestedManyWithoutMatchInput
+    pointHistory?: MatchPointUncheckedCreateNestedManyWithoutMatchInput
+    commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
+    tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
+  }
+
+  export type MatchCreateOrConnectWithoutMatchChallengesInput = {
+    where: MatchWhereUniqueInput
+    create: XOR<MatchCreateWithoutMatchChallengesInput, MatchUncheckedCreateWithoutMatchChallengesInput>
+  }
+
+  export type UserCreateWithoutMatchChallengesInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserUncheckedCreateWithoutMatchChallengesInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointUncheckedCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointUncheckedCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointUncheckedCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointUncheckedCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandUncheckedCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentUncheckedCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantUncheckedCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserCreateOrConnectWithoutMatchChallengesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutMatchChallengesInput, UserUncheckedCreateWithoutMatchChallengesInput>
+  }
+
+  export type UserUpsertWithoutChallengesSentInput = {
+    update: XOR<UserUpdateWithoutChallengesSentInput, UserUncheckedUpdateWithoutChallengesSentInput>
+    create: XOR<UserCreateWithoutChallengesSentInput, UserUncheckedCreateWithoutChallengesSentInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutChallengesSentInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutChallengesSentInput, UserUncheckedUpdateWithoutChallengesSentInput>
+  }
+
+  export type UserUpdateWithoutChallengesSentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutChallengesSentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUncheckedUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUncheckedUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUncheckedUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUncheckedUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUncheckedUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUncheckedUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUncheckedUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUpsertWithoutChallengesReceivedInput = {
+    update: XOR<UserUpdateWithoutChallengesReceivedInput, UserUncheckedUpdateWithoutChallengesReceivedInput>
+    create: XOR<UserCreateWithoutChallengesReceivedInput, UserUncheckedCreateWithoutChallengesReceivedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutChallengesReceivedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutChallengesReceivedInput, UserUncheckedUpdateWithoutChallengesReceivedInput>
+  }
+
+  export type UserUpdateWithoutChallengesReceivedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutChallengesReceivedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUncheckedUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUncheckedUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUncheckedUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUncheckedUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUncheckedUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUncheckedUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUncheckedUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type MatchUpsertWithoutMatchChallengesInput = {
+    update: XOR<MatchUpdateWithoutMatchChallengesInput, MatchUncheckedUpdateWithoutMatchChallengesInput>
+    create: XOR<MatchCreateWithoutMatchChallengesInput, MatchUncheckedCreateWithoutMatchChallengesInput>
+    where?: MatchWhereInput
+  }
+
+  export type MatchUpdateToOneWithWhereWithoutMatchChallengesInput = {
+    where?: MatchWhereInput
+    data: XOR<MatchUpdateWithoutMatchChallengesInput, MatchUncheckedUpdateWithoutMatchChallengesInput>
+  }
+
+  export type MatchUpdateWithoutMatchChallengesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    requestId?: StringFieldUpdateOperationsInput | string
+    matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
+    bestOf?: IntFieldUpdateOperationsInput | number
+    scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    player1GamesWon?: IntFieldUpdateOperationsInput | number
+    player2GamesWon?: IntFieldUpdateOperationsInput | number
+    player1TotalPoints?: IntFieldUpdateOperationsInput | number
+    player2TotalPoints?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneRequiredWithoutMatchesCreatedNestedInput
+    player1?: UserUpdateOneRequiredWithoutMatchesAsPlayer1NestedInput
+    player2?: UserUpdateOneRequiredWithoutMatchesAsPlayer2NestedInput
+    winner?: UserUpdateOneWithoutMatchesWonNestedInput
+    loser?: UserUpdateOneWithoutMatchesLostNestedInput
+    games?: MatchGameUpdateManyWithoutMatchNestedInput
+    pointHistory?: MatchPointUpdateManyWithoutMatchNestedInput
+    commands?: MatchCommandUpdateManyWithoutMatchNestedInput
+    tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
+  }
+
+  export type MatchUncheckedUpdateWithoutMatchChallengesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    requestId?: StringFieldUpdateOperationsInput | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    player1Id?: StringFieldUpdateOperationsInput | string
+    player2Id?: StringFieldUpdateOperationsInput | string
+    matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
+    bestOf?: IntFieldUpdateOperationsInput | number
+    scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    winnerId?: NullableStringFieldUpdateOperationsInput | string | null
+    loserId?: NullableStringFieldUpdateOperationsInput | string | null
+    player1GamesWon?: IntFieldUpdateOperationsInput | number
+    player2GamesWon?: IntFieldUpdateOperationsInput | number
+    player1TotalPoints?: IntFieldUpdateOperationsInput | number
+    player2TotalPoints?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    games?: MatchGameUncheckedUpdateManyWithoutMatchNestedInput
+    pointHistory?: MatchPointUncheckedUpdateManyWithoutMatchNestedInput
+    commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
+    tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
+  }
+
+  export type UserUpsertWithoutMatchChallengesInput = {
+    update: XOR<UserUpdateWithoutMatchChallengesInput, UserUncheckedUpdateWithoutMatchChallengesInput>
+    create: XOR<UserCreateWithoutMatchChallengesInput, UserUncheckedCreateWithoutMatchChallengesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutMatchChallengesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutMatchChallengesInput, UserUncheckedUpdateWithoutMatchChallengesInput>
+  }
+
+  export type UserUpdateWithoutMatchChallengesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutMatchChallengesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUncheckedUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUncheckedUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUncheckedUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUncheckedUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUncheckedUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUncheckedUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUncheckedUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserAchievementCreateWithoutAchievementInput = {
+    id?: string
+    progress?: number
+    unlockedAt?: Date | string | null
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutAchievementsInput
+  }
+
+  export type UserAchievementUncheckedCreateWithoutAchievementInput = {
+    id?: string
+    userId: string
+    progress?: number
+    unlockedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type UserAchievementCreateOrConnectWithoutAchievementInput = {
+    where: UserAchievementWhereUniqueInput
+    create: XOR<UserAchievementCreateWithoutAchievementInput, UserAchievementUncheckedCreateWithoutAchievementInput>
+  }
+
+  export type UserAchievementCreateManyAchievementInputEnvelope = {
+    data: UserAchievementCreateManyAchievementInput | UserAchievementCreateManyAchievementInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserAchievementUpsertWithWhereUniqueWithoutAchievementInput = {
+    where: UserAchievementWhereUniqueInput
+    update: XOR<UserAchievementUpdateWithoutAchievementInput, UserAchievementUncheckedUpdateWithoutAchievementInput>
+    create: XOR<UserAchievementCreateWithoutAchievementInput, UserAchievementUncheckedCreateWithoutAchievementInput>
+  }
+
+  export type UserAchievementUpdateWithWhereUniqueWithoutAchievementInput = {
+    where: UserAchievementWhereUniqueInput
+    data: XOR<UserAchievementUpdateWithoutAchievementInput, UserAchievementUncheckedUpdateWithoutAchievementInput>
+  }
+
+  export type UserAchievementUpdateManyWithWhereWithoutAchievementInput = {
+    where: UserAchievementScalarWhereInput
+    data: XOR<UserAchievementUpdateManyMutationInput, UserAchievementUncheckedUpdateManyWithoutAchievementInput>
+  }
+
+  export type UserCreateWithoutAchievementsInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserUncheckedCreateWithoutAchievementsInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointUncheckedCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointUncheckedCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointUncheckedCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointUncheckedCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandUncheckedCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentUncheckedCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantUncheckedCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserCreateOrConnectWithoutAchievementsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAchievementsInput, UserUncheckedCreateWithoutAchievementsInput>
+  }
+
+  export type AchievementCreateWithoutUnlockedInput = {
+    id?: string
+    code: string
+    name: string
+    description: string
+    category: $Enums.AchievementCategory
+    targetValue?: number
+    sortOrder?: number
+    createdAt?: Date | string
+  }
+
+  export type AchievementUncheckedCreateWithoutUnlockedInput = {
+    id?: string
+    code: string
+    name: string
+    description: string
+    category: $Enums.AchievementCategory
+    targetValue?: number
+    sortOrder?: number
+    createdAt?: Date | string
+  }
+
+  export type AchievementCreateOrConnectWithoutUnlockedInput = {
+    where: AchievementWhereUniqueInput
+    create: XOR<AchievementCreateWithoutUnlockedInput, AchievementUncheckedCreateWithoutUnlockedInput>
+  }
+
+  export type UserUpsertWithoutAchievementsInput = {
+    update: XOR<UserUpdateWithoutAchievementsInput, UserUncheckedUpdateWithoutAchievementsInput>
+    create: XOR<UserCreateWithoutAchievementsInput, UserUncheckedCreateWithoutAchievementsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAchievementsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAchievementsInput, UserUncheckedUpdateWithoutAchievementsInput>
+  }
+
+  export type UserUpdateWithoutAchievementsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAchievementsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUncheckedUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUncheckedUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUncheckedUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUncheckedUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUncheckedUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUncheckedUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUncheckedUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type AchievementUpsertWithoutUnlockedInput = {
+    update: XOR<AchievementUpdateWithoutUnlockedInput, AchievementUncheckedUpdateWithoutUnlockedInput>
+    create: XOR<AchievementCreateWithoutUnlockedInput, AchievementUncheckedCreateWithoutUnlockedInput>
+    where?: AchievementWhereInput
+  }
+
+  export type AchievementUpdateToOneWithWhereWithoutUnlockedInput = {
+    where?: AchievementWhereInput
+    data: XOR<AchievementUpdateWithoutUnlockedInput, AchievementUncheckedUpdateWithoutUnlockedInput>
+  }
+
+  export type AchievementUpdateWithoutUnlockedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    category?: EnumAchievementCategoryFieldUpdateOperationsInput | $Enums.AchievementCategory
+    targetValue?: IntFieldUpdateOperationsInput | number
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AchievementUncheckedUpdateWithoutUnlockedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    category?: EnumAchievementCategoryFieldUpdateOperationsInput | $Enums.AchievementCategory
+    targetValue?: IntFieldUpdateOperationsInput | number
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserCreateWithoutNotificationPreferenceInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserUncheckedCreateWithoutNotificationPreferenceInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointUncheckedCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointUncheckedCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointUncheckedCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointUncheckedCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandUncheckedCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentUncheckedCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantUncheckedCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserCreateOrConnectWithoutNotificationPreferenceInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutNotificationPreferenceInput, UserUncheckedCreateWithoutNotificationPreferenceInput>
+  }
+
+  export type UserUpsertWithoutNotificationPreferenceInput = {
+    update: XOR<UserUpdateWithoutNotificationPreferenceInput, UserUncheckedUpdateWithoutNotificationPreferenceInput>
+    create: XOR<UserCreateWithoutNotificationPreferenceInput, UserUncheckedCreateWithoutNotificationPreferenceInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutNotificationPreferenceInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutNotificationPreferenceInput, UserUncheckedUpdateWithoutNotificationPreferenceInput>
+  }
+
+  export type UserUpdateWithoutNotificationPreferenceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutNotificationPreferenceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUncheckedUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUncheckedUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUncheckedUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUncheckedUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUncheckedUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUncheckedUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUncheckedUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserCreateWithoutAnnouncementsCreatedInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserUncheckedCreateWithoutAnnouncementsCreatedInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointUncheckedCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointUncheckedCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointUncheckedCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointUncheckedCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandUncheckedCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentUncheckedCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantUncheckedCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserCreateOrConnectWithoutAnnouncementsCreatedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAnnouncementsCreatedInput, UserUncheckedCreateWithoutAnnouncementsCreatedInput>
+  }
+
+  export type UserUpsertWithoutAnnouncementsCreatedInput = {
+    update: XOR<UserUpdateWithoutAnnouncementsCreatedInput, UserUncheckedUpdateWithoutAnnouncementsCreatedInput>
+    create: XOR<UserCreateWithoutAnnouncementsCreatedInput, UserUncheckedCreateWithoutAnnouncementsCreatedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAnnouncementsCreatedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAnnouncementsCreatedInput, UserUncheckedUpdateWithoutAnnouncementsCreatedInput>
+  }
+
+  export type UserUpdateWithoutAnnouncementsCreatedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAnnouncementsCreatedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUncheckedUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUncheckedUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUncheckedUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUncheckedUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUncheckedUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUncheckedUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUncheckedUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
     matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
     reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -51480,11 +65306,89 @@ export namespace Prisma {
 
   export type NotificationCreateManyUserInput = {
     id?: string
+    actorId?: string | null
     type: $Enums.NotificationType
+    category?: string
     title: string
     body: string
     link?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationCreateManyActorInput = {
+    id?: string
+    userId?: string | null
+    type: $Enums.NotificationType
+    category?: string
+    title: string
+    body: string
+    link?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type FollowCreateManyFollowerInput = {
+    id?: string
+    followingId: string
+    createdAt?: Date | string
+  }
+
+  export type FollowCreateManyFollowingInput = {
+    id?: string
+    followerId: string
+    createdAt?: Date | string
+  }
+
+  export type MatchChallengeCreateManyInviterInput = {
+    id?: string
+    inviteeId: string
+    status?: $Enums.MatchChallengeStatus
+    message?: string | null
+    matchId?: string | null
+    respondedAt?: Date | string | null
+    createdAt?: Date | string
+    userId?: string | null
+  }
+
+  export type MatchChallengeCreateManyInviteeInput = {
+    id?: string
+    inviterId: string
+    status?: $Enums.MatchChallengeStatus
+    message?: string | null
+    matchId?: string | null
+    respondedAt?: Date | string | null
+    createdAt?: Date | string
+    userId?: string | null
+  }
+
+  export type UserAchievementCreateManyUserInput = {
+    id?: string
+    achievementId: string
+    progress?: number
+    unlockedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type AnnouncementCreateManyCreatedByInput = {
+    id?: string
+    title: string
+    body: string
+    publishedAt?: Date | string
+    expiresAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type MatchChallengeCreateManyUserInput = {
+    id?: string
+    inviterId: string
+    inviteeId: string
+    status?: $Enums.MatchChallengeStatus
+    message?: string | null
+    matchId?: string | null
+    respondedAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -51637,6 +65541,7 @@ export namespace Prisma {
     commands?: MatchCommandUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
     corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutCreatedByInput = {
@@ -51670,6 +65575,7 @@ export namespace Prisma {
     commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
     corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateManyWithoutCreatedByInput = {
@@ -51731,6 +65637,7 @@ export namespace Prisma {
     commands?: MatchCommandUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
     corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutPlayer1Input = {
@@ -51764,6 +65671,7 @@ export namespace Prisma {
     commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
     corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateManyWithoutPlayer1Input = {
@@ -51825,6 +65733,7 @@ export namespace Prisma {
     commands?: MatchCommandUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
     corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutPlayer2Input = {
@@ -51858,6 +65767,7 @@ export namespace Prisma {
     commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
     corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateManyWithoutPlayer2Input = {
@@ -51919,6 +65829,7 @@ export namespace Prisma {
     commands?: MatchCommandUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
     corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutWinnerInput = {
@@ -51952,6 +65863,7 @@ export namespace Prisma {
     commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
     corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateManyWithoutWinnerInput = {
@@ -52013,6 +65925,7 @@ export namespace Prisma {
     commands?: MatchCommandUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
     corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutLoserInput = {
@@ -52046,6 +65959,7 @@ export namespace Prisma {
     commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
     tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
     corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateManyWithoutLoserInput = {
@@ -53141,30 +67055,264 @@ export namespace Prisma {
   export type NotificationUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    category?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     body?: StringFieldUpdateOperationsInput | string
     link?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    actor?: UserUpdateOneWithoutNotificationsActedNestedInput
   }
 
   export type NotificationUncheckedUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    category?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     body?: StringFieldUpdateOperationsInput | string
     link?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type NotificationUncheckedUpdateManyWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    category?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     body?: StringFieldUpdateOperationsInput | string
     link?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUpdateWithoutActorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    category?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneWithoutNotificationsNestedInput
+  }
+
+  export type NotificationUncheckedUpdateWithoutActorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    category?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUncheckedUpdateManyWithoutActorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    category?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FollowUpdateWithoutFollowerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    following?: UserUpdateOneRequiredWithoutFollowersNestedInput
+  }
+
+  export type FollowUncheckedUpdateWithoutFollowerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    followingId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FollowUncheckedUpdateManyWithoutFollowerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    followingId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FollowUpdateWithoutFollowingInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    follower?: UserUpdateOneRequiredWithoutFollowsNestedInput
+  }
+
+  export type FollowUncheckedUpdateWithoutFollowingInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    followerId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FollowUncheckedUpdateManyWithoutFollowingInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    followerId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatchChallengeUpdateWithoutInviterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumMatchChallengeStatusFieldUpdateOperationsInput | $Enums.MatchChallengeStatus
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    invitee?: UserUpdateOneRequiredWithoutChallengesReceivedNestedInput
+    match?: MatchUpdateOneWithoutMatchChallengesNestedInput
+    user?: UserUpdateOneWithoutMatchChallengesNestedInput
+  }
+
+  export type MatchChallengeUncheckedUpdateWithoutInviterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    inviteeId?: StringFieldUpdateOperationsInput | string
+    status?: EnumMatchChallengeStatusFieldUpdateOperationsInput | $Enums.MatchChallengeStatus
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    matchId?: NullableStringFieldUpdateOperationsInput | string | null
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type MatchChallengeUncheckedUpdateManyWithoutInviterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    inviteeId?: StringFieldUpdateOperationsInput | string
+    status?: EnumMatchChallengeStatusFieldUpdateOperationsInput | $Enums.MatchChallengeStatus
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    matchId?: NullableStringFieldUpdateOperationsInput | string | null
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type MatchChallengeUpdateWithoutInviteeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumMatchChallengeStatusFieldUpdateOperationsInput | $Enums.MatchChallengeStatus
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    inviter?: UserUpdateOneRequiredWithoutChallengesSentNestedInput
+    match?: MatchUpdateOneWithoutMatchChallengesNestedInput
+    user?: UserUpdateOneWithoutMatchChallengesNestedInput
+  }
+
+  export type MatchChallengeUncheckedUpdateWithoutInviteeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    inviterId?: StringFieldUpdateOperationsInput | string
+    status?: EnumMatchChallengeStatusFieldUpdateOperationsInput | $Enums.MatchChallengeStatus
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    matchId?: NullableStringFieldUpdateOperationsInput | string | null
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type MatchChallengeUncheckedUpdateManyWithoutInviteeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    inviterId?: StringFieldUpdateOperationsInput | string
+    status?: EnumMatchChallengeStatusFieldUpdateOperationsInput | $Enums.MatchChallengeStatus
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    matchId?: NullableStringFieldUpdateOperationsInput | string | null
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type UserAchievementUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    unlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    achievement?: AchievementUpdateOneRequiredWithoutUnlockedNestedInput
+  }
+
+  export type UserAchievementUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    achievementId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    unlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserAchievementUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    achievementId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    unlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AnnouncementUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AnnouncementUncheckedUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AnnouncementUncheckedUpdateManyWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatchChallengeUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumMatchChallengeStatusFieldUpdateOperationsInput | $Enums.MatchChallengeStatus
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    inviter?: UserUpdateOneRequiredWithoutChallengesSentNestedInput
+    invitee?: UserUpdateOneRequiredWithoutChallengesReceivedNestedInput
+    match?: MatchUpdateOneWithoutMatchChallengesNestedInput
+  }
+
+  export type MatchChallengeUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    inviterId?: StringFieldUpdateOperationsInput | string
+    inviteeId?: StringFieldUpdateOperationsInput | string
+    status?: EnumMatchChallengeStatusFieldUpdateOperationsInput | $Enums.MatchChallengeStatus
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    matchId?: NullableStringFieldUpdateOperationsInput | string | null
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatchChallengeUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    inviterId?: StringFieldUpdateOperationsInput | string
+    inviteeId?: StringFieldUpdateOperationsInput | string
+    status?: EnumMatchChallengeStatusFieldUpdateOperationsInput | $Enums.MatchChallengeStatus
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    matchId?: NullableStringFieldUpdateOperationsInput | string | null
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -53260,6 +67408,17 @@ export namespace Prisma {
     previousResult: string
     newResult: string
     createdAt?: Date | string
+  }
+
+  export type MatchChallengeCreateManyMatchInput = {
+    id?: string
+    inviterId: string
+    inviteeId: string
+    status?: $Enums.MatchChallengeStatus
+    message?: string | null
+    respondedAt?: Date | string | null
+    createdAt?: Date | string
+    userId?: string | null
   }
 
   export type MatchGameUpdateWithoutMatchInput = {
@@ -53400,6 +67559,39 @@ export namespace Prisma {
     previousResult?: StringFieldUpdateOperationsInput | string
     newResult?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatchChallengeUpdateWithoutMatchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumMatchChallengeStatusFieldUpdateOperationsInput | $Enums.MatchChallengeStatus
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    inviter?: UserUpdateOneRequiredWithoutChallengesSentNestedInput
+    invitee?: UserUpdateOneRequiredWithoutChallengesReceivedNestedInput
+    user?: UserUpdateOneWithoutMatchChallengesNestedInput
+  }
+
+  export type MatchChallengeUncheckedUpdateWithoutMatchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    inviterId?: StringFieldUpdateOperationsInput | string
+    inviteeId?: StringFieldUpdateOperationsInput | string
+    status?: EnumMatchChallengeStatusFieldUpdateOperationsInput | $Enums.MatchChallengeStatus
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type MatchChallengeUncheckedUpdateManyWithoutMatchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    inviterId?: StringFieldUpdateOperationsInput | string
+    inviteeId?: StringFieldUpdateOperationsInput | string
+    status?: EnumMatchChallengeStatusFieldUpdateOperationsInput | $Enums.MatchChallengeStatus
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type MatchPointCreateManyGameInput = {
@@ -53761,6 +67953,38 @@ export namespace Prisma {
     toStatus?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     adminId?: StringFieldUpdateOperationsInput | string
     reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserAchievementCreateManyAchievementInput = {
+    id?: string
+    userId: string
+    progress?: number
+    unlockedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type UserAchievementUpdateWithoutAchievementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    unlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutAchievementsNestedInput
+  }
+
+  export type UserAchievementUncheckedUpdateWithoutAchievementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    unlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserAchievementUncheckedUpdateManyWithoutAchievementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    unlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

@@ -8,6 +8,7 @@ import {
   Flag,
   Gavel,
   History,
+  Megaphone,
   Settings,
   ShieldCheck,
   Swords,
@@ -25,6 +26,7 @@ const navigation = [
   { label: "Reports & Disputes", href: "/admin/reports", icon: Flag },
   { label: "Moderation", href: "/admin/moderation", icon: Gavel },
   { label: "Rankings", href: "/admin/rankings", icon: ChartNoAxesCombined },
+  { label: "Announcements", href: "/admin/announcements", icon: Megaphone },
   { label: "Platform Settings", href: "/admin/settings", icon: Settings },
   { label: "Audit Logs", href: "/admin/audit-logs", icon: History },
 ] as const;

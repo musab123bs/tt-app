@@ -4,6 +4,7 @@ import { useState, type ChangeEvent, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { normalizeDateInput } from "@/lib/date-input";
 
 const defaultAvatar = (name: string) =>
   `https://ui-avatars.com/api/?name=${encodeURIComponent(name || "Player")}&background=0B82FF&color=fff&size=200`;
@@ -40,7 +41,7 @@ export function ProfileForm({ profile, userName, userImage }: ProfileFormProps) 
     playingHand: profile?.playingHand ?? "RIGHT_HANDED",
     playingStyle: profile?.playingStyle ?? "ALL_ROUND",
     level: profile?.level ?? "BEGINNER",
-    dateOfBirth: profile?.dateOfBirth ?? "",
+    dateOfBirth: normalizeDateInput(profile?.dateOfBirth) ?? "",
     profileImage: profile?.profileImage ?? userImage ?? null,
     publicId: profile?.publicId ?? null,
     isPublic: profile?.isPublic ?? true,

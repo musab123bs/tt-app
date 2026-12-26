@@ -411,11 +411,70 @@ exports.Prisma.ModerationActionScalarFieldEnum = {
 exports.Prisma.NotificationScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  actorId: 'actorId',
   type: 'type',
+  category: 'category',
   title: 'title',
   body: 'body',
   link: 'link',
+  metadata: 'metadata',
   readAt: 'readAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.FollowScalarFieldEnum = {
+  id: 'id',
+  followerId: 'followerId',
+  followingId: 'followingId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.MatchChallengeScalarFieldEnum = {
+  id: 'id',
+  inviterId: 'inviterId',
+  inviteeId: 'inviteeId',
+  status: 'status',
+  message: 'message',
+  matchId: 'matchId',
+  respondedAt: 'respondedAt',
+  createdAt: 'createdAt',
+  userId: 'userId'
+};
+
+exports.Prisma.AchievementScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  description: 'description',
+  category: 'category',
+  targetValue: 'targetValue',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.UserAchievementScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  achievementId: 'achievementId',
+  progress: 'progress',
+  unlockedAt: 'unlockedAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.NotificationPreferenceScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  categories: 'categories',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.AnnouncementScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  body: 'body',
+  createdById: 'createdById',
+  publishedAt: 'publishedAt',
+  expiresAt: 'expiresAt',
   createdAt: 'createdAt'
 };
 
@@ -426,6 +485,10 @@ exports.Prisma.SortOrder = {
 
 exports.Prisma.NullableJsonNullValueInput = {
   DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull
+};
+
+exports.Prisma.JsonNullValueInput = {
   JsonNull: Prisma.JsonNull
 };
 
@@ -567,7 +630,8 @@ exports.AdminAuditAction = exports.$Enums.AdminAuditAction = {
   REPORT_STATUS_CHANGED: 'REPORT_STATUS_CHANGED',
   REPORT_NOTED: 'REPORT_NOTED',
   PLATFORM_SETTINGS_UPDATED: 'PLATFORM_SETTINGS_UPDATED',
-  ADMIN_NOTIFICATION_SENT: 'ADMIN_NOTIFICATION_SENT'
+  ADMIN_NOTIFICATION_SENT: 'ADMIN_NOTIFICATION_SENT',
+  ANNOUNCEMENT_PUBLISHED: 'ANNOUNCEMENT_PUBLISHED'
 };
 
 exports.ReportCategory = exports.$Enums.ReportCategory = {
@@ -607,7 +671,32 @@ exports.NotificationType = exports.$Enums.NotificationType = {
   SUSPICIOUS_ACTIVITY: 'SUSPICIOUS_ACTIVITY',
   MODERATION_EVENT: 'MODERATION_EVENT',
   SYSTEM_EVENT: 'SYSTEM_EVENT',
-  ADMIN_NOTE: 'ADMIN_NOTE'
+  ADMIN_NOTE: 'ADMIN_NOTE',
+  MATCH_RESULT: 'MATCH_RESULT',
+  MATCH_SCHEDULED: 'MATCH_SCHEDULED',
+  TOURNAMENT_UPDATE: 'TOURNAMENT_UPDATE',
+  REPORT_UPDATE: 'REPORT_UPDATE',
+  CHALLENGE_RECEIVED: 'CHALLENGE_RECEIVED',
+  CHALLENGE_UPDATED: 'CHALLENGE_UPDATED',
+  NEW_FOLLOWER: 'NEW_FOLLOWER',
+  ACHIEVEMENT_UNLOCKED: 'ACHIEVEMENT_UNLOCKED',
+  ANNOUNCEMENT: 'ANNOUNCEMENT'
+};
+
+exports.MatchChallengeStatus = exports.$Enums.MatchChallengeStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  DECLINED: 'DECLINED',
+  CANCELLED: 'CANCELLED'
+};
+
+exports.AchievementCategory = exports.$Enums.AchievementCategory = {
+  MATCHES: 'MATCHES',
+  WINS: 'WINS',
+  STREAK: 'STREAK',
+  POINTS: 'POINTS',
+  TOURNAMENT: 'TOURNAMENT',
+  SOCIAL: 'SOCIAL'
 };
 
 exports.Prisma.ModelName = {
@@ -631,7 +720,13 @@ exports.Prisma.ModelName = {
   ReportNote: 'ReportNote',
   ReportStatusChange: 'ReportStatusChange',
   ModerationAction: 'ModerationAction',
-  Notification: 'Notification'
+  Notification: 'Notification',
+  Follow: 'Follow',
+  MatchChallenge: 'MatchChallenge',
+  Achievement: 'Achievement',
+  UserAchievement: 'UserAchievement',
+  NotificationPreference: 'NotificationPreference',
+  Announcement: 'Announcement'
 };
 
 /**

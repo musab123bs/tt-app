@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 
 import { authClient } from "@/lib/auth-client";
 import { AdminConsoleLink } from "@/components/admin/admin-console-link";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 
 type TopbarProps = {
   playerName: string;
@@ -68,6 +69,7 @@ export function Topbar({
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3">
+          <NotificationBell />
           <div className="flex items-center gap-2">
             {playerImage ? (
               <Image

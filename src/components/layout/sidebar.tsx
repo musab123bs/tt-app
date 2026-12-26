@@ -4,11 +4,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BarChart3,
+  Bell,
   ChartNoAxesCombined,
   House,
+  Medal,
+  Megaphone,
+  Rss,
   Settings,
+  Swords,
   Trophy,
   UserRound,
+  Users,
 } from "lucide-react";
 import type { RefObject } from "react";
 
@@ -18,6 +24,12 @@ const navigation = [
   { label: "My Matches", href: "/matches", icon: Trophy, available: true },
   { label: "Statistics", href: "/analytics", icon: BarChart3, available: true },
   { label: "Rankings", href: "/leaderboard", icon: ChartNoAxesCombined, available: true },
+  { label: "Players", href: "/players", icon: Users, available: true },
+  { label: "Activity Feed", href: "/feed", icon: Rss, available: true },
+  { label: "Challenges", href: "/challenges", icon: Swords, available: true },
+  { label: "Achievements", href: "/achievements", icon: Medal, available: true },
+  { label: "Announcements", href: "/announcements", icon: Megaphone, available: true },
+  { label: "Notifications", href: "/notifications", icon: Bell, available: true },
   { label: "Settings", icon: Settings, available: false },
 ] as const;
 

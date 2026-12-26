@@ -2,8 +2,11 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { ProfileForm } from "@/components/profile/profile-form";
+import { NotificationPreferences } from "@/components/notifications/notification-preferences";
 import { getPrismaClient } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
+import { formatDateInput } from "@/lib/date-input";
+import { getNotificationPreferences } from "@/lib/services/notifications";
 
 export default function ProfilePage() {
   return (
@@ -23,6 +26,9 @@ async function ProfileContent() {
       })
     : null;
 
+  const categories = await getNotificationPreferences(session.user.id);
+
+
   return (
     <main className="min-h-screen bg-slate-100 px-4 py-6 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
@@ -37,10 +43,12 @@ async function ProfileContent() {
         </div>
 
         <ProfileForm
-          profile={profile ? { ...profile, dateOfBirth: profile.dateOfBirth ? profile.dateOfBirth.toISOString() : null } : null}
+          profile={profile ? { ...profile, dateOfBirth: profile.dateOfBirth ? formatDateInput(profile.dateOfBirth) : null } : null}
           userName={session.user.name ?? "Player"}
           userImage={session.user.image ?? null}
         />
+
+        <NotificationPreferences initialCategories={categories} />
       </div>
     </main>
   );

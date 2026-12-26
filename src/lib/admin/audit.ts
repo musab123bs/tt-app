@@ -20,7 +20,8 @@ export type AuditAction =
   | "REPORT_STATUS_CHANGED"
   | "REPORT_NOTED"
   | "PLATFORM_SETTINGS_UPDATED"
-  | "ADMIN_NOTIFICATION_SENT";
+  | "ADMIN_NOTIFICATION_SENT"
+  | "ANNOUNCEMENT_PUBLISHED";
 
 export type AuditInput = {
   adminId: string;
