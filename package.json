@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "NEXT_BUILD_DIST_DIR=.next-dev next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start",
+    "postinstall": "prisma generate",
     "lint": "eslint .",
     "test": "node --experimental-strip-types --test src/lib/matches/scoring.test.ts src/lib/tournaments/formats.test.ts src/lib/analytics/calculations.test.ts src/lib/admin/rules.test.ts src/lib/admin/moderation-rules.test.ts src/lib/admin/match-correction.test.ts src/lib/admin/platform-settings-schema.test.ts src/lib/admin/report-rules.test.ts src/lib/engagement/notification-categories.test.ts src/lib/engagement/follow-rules.test.ts src/lib/engagement/challenge-rules.test.ts src/lib/engagement/achievement-definitions.test.ts src/lib/date-input.test.ts",
     "db:generate": "prisma generate",

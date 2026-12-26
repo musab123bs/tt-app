@@ -40,6 +40,27 @@ async function syncSuperAdminRole(userId: string, email: string) {
   });
 }
 
+/**
+ * Fallback origin used only when the request host cannot be resolved. On
+ * Vercel the deployment URL is known from the environment, so the fallback
+ * points at the real deployment instead of the local development port.
+ */
+function resolveFallbackOrigin() {
+  // On Vercel the deployment URL is known from the environment, so the
+  // fallback points at the real deployment instead of the local development
+  // port that the checked-in .env file carries.
+  const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelUrl) return `https://${vercelUrl}`;
+
+  const vercelDeploymentUrl = process.env.VERCEL_URL?.trim();
+  if (vercelDeploymentUrl) return `https://${vercelDeploymentUrl}`;
+
+  const configured = process.env.NEXT_PUBLIC_APP_URL?.trim();
+  if (configured) return configured;
+
+  return "http://localhost:4000";
+}
+
 export const auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
   // The app can be served from any host (local dev, preview URL, production),
@@ -47,7 +68,7 @@ export const auth = betterAuth({
   // being pinned to one origin and one port.
   baseURL: {
     allowedHosts: ["*"],
-    fallback: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:4000",
+    fallback: resolveFallbackOrigin(),
   },
   // Trust sign in / sign up requests coming from the host the app is served on.
   trustedOrigins: ["http://*", "https://*"],
