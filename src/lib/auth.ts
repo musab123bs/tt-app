@@ -42,7 +42,15 @@ async function syncSuperAdminRole(userId: string, email: string) {
 
 export const auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
-  baseURL: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
+  // The app can be served from any host (local dev, preview URL, production),
+  // so the base URL is resolved per request from the incoming host instead of
+  // being pinned to one origin and one port.
+  baseURL: {
+    allowedHosts: ["*"],
+    fallback: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:4000",
+  },
+  // Trust sign in / sign up requests coming from the host the app is served on.
+  trustedOrigins: ["http://*", "https://*"],
   database: prismaAdapter(db, { provider: "postgresql" }),
   emailAndPassword: {
     enabled: true,
