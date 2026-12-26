@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -12,6 +13,10 @@ const periods: LeaderboardPeriod[] = ["overall", "weekly", "monthly", "yearly"];
 const pageSize = 50;
 
 export default async function LeaderboardPage({ searchParams }: { searchParams: Promise<{ period?: string; page?: string }> }) {
+  // The leaderboard is always computed against the current time, so it must be
+  // rendered per request instead of being prerendered.
+  await connection();
+
   const query = await searchParams;
   const period = periods.includes(query.period as LeaderboardPeriod) ? query.period as LeaderboardPeriod : "overall";
   const data = await getPlayerLeaderboard(period);
