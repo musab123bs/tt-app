@@ -1,3 +1,5 @@
+import { connection } from "next/server";
+
 import {
   AdminEmptyState,
   AdminErrorState,
@@ -37,6 +39,8 @@ export default async function AdminAuditLogsPage({
 }: {
   searchParams: Promise<{ action?: string; targetType?: string; page?: string }>;
 }) {
+  await connection();
+
   const params = await searchParams;
   const page = Math.max(Number.parseInt(params.page ?? "1", 10) || 1, 1);
   const action = (ACTIONS.includes(params.action as AuditAction) ? params.action : "ALL") as AuditAction | "ALL";

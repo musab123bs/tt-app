@@ -1,3 +1,5 @@
+import { connection } from "next/server";
+
 import { PlatformSettingsForm } from "@/components/admin/platform-settings-form";
 import { AdminErrorState, AdminPageHeader } from "@/components/admin/admin-ui";
 import { getPlatformSettings } from "@/lib/admin/platform-settings";
@@ -5,6 +7,8 @@ import { getPlatformSettings } from "@/lib/admin/platform-settings";
 export const instant = false;
 
 export default async function AdminSettingsPage() {
+  await connection();
+
   let settings: Awaited<ReturnType<typeof getPlatformSettings>>;
   try {
     settings = await getPlatformSettings();

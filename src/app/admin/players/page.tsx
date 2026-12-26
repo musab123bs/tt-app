@@ -1,3 +1,5 @@
+import { connection } from "next/server";
+
 import Link from "next/link";
 
 import {
@@ -23,6 +25,8 @@ export default async function AdminPlayersPage({
 }: {
   searchParams: Promise<{ q?: string; level?: string; page?: string }>;
 }) {
+  await connection();
+
   const params = await searchParams;
   const page = Math.max(Number.parseInt(params.page ?? "1", 10) || 1, 1);
 

@@ -1,3 +1,5 @@
+import { connection } from "next/server";
+
 import { AdminErrorState, AdminPageHeader, AdminPanel, AdminStatCard, AdminTable, AdminTd, AdminTh, StatusBadge } from "@/components/admin/admin-ui";
 import { getPlayerLeaderboard } from "@/lib/services/analytics";
 import type { LeaderboardPeriod } from "@/lib/analytics/calculations";
@@ -16,6 +18,8 @@ export default async function AdminRankingsPage({
 }: {
   searchParams: Promise<{ period?: string }>;
 }) {
+  await connection();
+
   const params = await searchParams;
   const period = (PERIODS.some((option) => option.value === params.period) ? params.period : "overall") as LeaderboardPeriod;
 

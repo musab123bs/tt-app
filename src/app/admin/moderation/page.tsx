@@ -1,9 +1,13 @@
+import { connection } from "next/server";
+
 import { AdminErrorState, AdminPageHeader, AdminPanel, AdminTable, AdminTd, AdminTh, StatusBadge } from "@/components/admin/admin-ui";
 import { getPrismaClient } from "@/lib/prisma";
 
 export const instant = false;
 
 export default async function AdminModerationPage() {
+  await connection();
+
   const prisma = getPrismaClient();
   if (!prisma) return <AdminErrorState message="Database unavailable." />;
 

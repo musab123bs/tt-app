@@ -1,14 +1,14 @@
 import "server-only";
 
+import {
+  checkRestriction,
+  evaluateRestriction,
+  type AccountRestriction,
+  type RestrictionCheck,
+} from "@/lib/admin/moderation-rules";
 import { getPrismaClient } from "@/lib/prisma";
 
-export type AccountRestriction = {
-  status: "ACTIVE" | "SUSPENDED" | "RESTRICTED" | "DELETED";
-  suspendedUntil: Date | null;
-  suspensionReason: string | null;
-  deletedAt: Date | null;
-  restricted: boolean;
-};
+export type { AccountRestriction, RestrictionCheck };
 
 /**
  * Loads the moderation state for a user. Expired suspensions are treated as
@@ -24,24 +24,8 @@ export async function getAccountRestriction(userId: string): Promise<AccountRest
   });
   if (!user) return null;
 
-  const expired = user.suspendedUntil ? user.suspendedUntil.getTime() <= Date.now() : false;
-  if (user.status === "SUSPENDED" && expired) {
-    return { status: "ACTIVE", suspendedUntil: null, suspensionReason: null, deletedAt: user.deletedAt, restricted: false };
-  }
-
-  return {
-    status: user.status,
-    suspendedUntil: user.suspendedUntil,
-    suspensionReason: user.suspensionReason,
-    deletedAt: user.deletedAt,
-    restricted: user.status === "RESTRICTED",
-  };
+  return evaluateRestriction(user);
 }
-
-export type RestrictionCheck = {
-  allowed: boolean;
-  reason?: string;
-};
 
 /**
  * Server-side gate used by protected write flows. Suspended and deleted
@@ -49,14 +33,5 @@ export type RestrictionCheck = {
  */
 export async function assertNotRestricted(userId: string, action: string): Promise<RestrictionCheck> {
   const restriction = await getAccountRestriction(userId);
-  if (!restriction) return { allowed: false, reason: "Account not found." };
-  if (restriction.deletedAt) return { allowed: false, reason: "This account has been deleted." };
-  if (restriction.status === "SUSPENDED") {
-    const until = restriction.suspendedUntil ? ` until ${restriction.suspendedUntil.toISOString()}` : "";
-    return { allowed: false, reason: `Your account is suspended${until}. ${action} is not allowed.` };
-  }
-  if (restriction.status === "RESTRICTED") {
-    return { allowed: false, reason: `Your account is restricted. ${action} is not allowed.` };
-  }
-  return { allowed: true };
+  return checkRestriction(restriction, action);
 }

@@ -1,5 +1,6 @@
 import { prismaAdapter } from "@better-auth/prisma-adapter";
 import { betterAuth } from "better-auth";
+import { createAuthMiddleware } from "better-auth/api";
 import { nextCookies, toNextJsHandler } from "better-auth/next-js";
 
 import { getPrismaClient } from "@/lib/prisma";
@@ -12,6 +13,8 @@ if (!prisma) {
   );
 }
 
+const db = prisma;
+
 /**
  * Emails that are allowed to hold the Super Admin role. The list is read from
  * the environment on the server so a client can never assign itself the role.
@@ -23,11 +26,24 @@ const superAdminEmails = new Set(
     .filter(Boolean),
 );
 
+/**
+ * Grants the Super Admin role when the account email is listed in
+ * `SUPER_ADMIN_EMAILS`. This is the only path that can assign the role, and
+ * it only ever runs on the server.
+ */
+async function syncSuperAdminRole(userId: string, email: string) {
+  if (!superAdminEmails.has(email.trim().toLowerCase())) return;
+
+  await db.user.updateMany({
+    where: { id: userId, role: { not: "SUPER_ADMIN" } },
+    data: { role: "SUPER_ADMIN" },
+  });
+}
 
 export const auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
   baseURL: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
-  database: prismaAdapter(prisma, { provider: "postgresql" }),
+  database: prismaAdapter(db, { provider: "postgresql" }),
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: false,
@@ -51,19 +67,29 @@ export const auth = betterAuth({
         // has a player profile. Create it as part of Better Auth's account
         // creation lifecycle, with ownership derived from the new user.
         after: async (user) => {
-          await prisma.playerProfile.upsert({
+          await db.playerProfile.upsert({
             where: { userId: user.id },
             create: { userId: user.id, fullName: user.name, level: "BEGINNER" },
             update: {},
           });
 
           // Super Admin access is granted from server-side configuration only.
-          if (superAdminEmails.has(user.email.toLowerCase())) {
-            await prisma.user.update({ where: { id: user.id }, data: { role: "SUPER_ADMIN" } });
-          }
+          await syncSuperAdminRole(user.id, user.email);
         },
       },
     },
+  },
+  hooks: {
+    // The allow list is also applied on sign in so an account created before
+    // the list was configured still receives the role on its next login.
+    after: createAuthMiddleware(async (ctx) => {
+      if (!ctx.path.startsWith("/sign-in") && !ctx.path.startsWith("/callback/")) return;
+
+      const newSession = ctx.context.newSession;
+      if (!newSession?.user?.email) return;
+
+      await syncSuperAdminRole(newSession.user.id, newSession.user.email);
+    }),
   },
   plugins: [nextCookies()],
 });

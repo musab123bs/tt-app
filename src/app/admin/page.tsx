@@ -1,3 +1,5 @@
+import { connection } from "next/server";
+
 import Link from "next/link";
 
 import {
@@ -14,6 +16,8 @@ import { getAdminOverview } from "@/lib/services/admin/overview";
 export const instant = false;
 
 export default async function AdminOverviewPage() {
+  await connection();
+
   let overview: Awaited<ReturnType<typeof getAdminOverview>>;
   try {
     overview = await getAdminOverview();

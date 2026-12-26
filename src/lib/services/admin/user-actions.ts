@@ -2,6 +2,7 @@ import "server-only";
 
 import { recordAudit } from "@/lib/admin/audit";
 import { createNotification } from "@/lib/admin/notifications";
+import { guardAdminTargetAction, isAssignableRole, type AdminRole } from "@/lib/admin/rules";
 import { getPrismaClient } from "@/lib/prisma";
 
 export class AdminActionError extends Error {
@@ -11,19 +12,10 @@ export class AdminActionError extends Error {
   }
 }
 
-const ASSIGNABLE_ROLES = ["PLAYER", "ADMIN", "COACH", "SCORER", "SUPER_ADMIN"] as const;
-export type AssignableRole = (typeof ASSIGNABLE_ROLES)[number];
+export const ASSIGNABLE_ROLES = ["PLAYER", "ADMIN", "COACH", "SCORER", "SUPER_ADMIN"] as const;
+export type AssignableRole = AdminRole;
 
-export function isAssignableRole(value: unknown): value is AssignableRole {
-  return typeof value === "string" && (ASSIGNABLE_ROLES as readonly string[]).includes(value);
-}
-
-/** Guards against an admin removing their own critical access. */
-function assertNotSelf(adminId: string, targetUserId: string, action: string) {
-  if (adminId === targetUserId) {
-    throw new AdminActionError(`You cannot ${action} your own account.`, 400);
-  }
-}
+export { isAssignableRole };
 
 export async function changeUserRole(adminId: string, targetUserId: string, role: AssignableRole, reason: string) {
   if (!isAssignableRole(role)) throw new AdminActionError("That role cannot be assigned.", 400);
@@ -36,10 +28,13 @@ export async function changeUserRole(adminId: string, targetUserId: string, role
     select: { id: true, role: true, deletedAt: true },
   });
   if (!target) throw new AdminActionError("User not found.", 404);
-  if (target.deletedAt) throw new AdminActionError("This account has been deleted.", 400);
-  if (target.role === "SUPER_ADMIN") throw new AdminActionError("The Super Admin role cannot be changed.", 403);
+  const guard = guardAdminTargetAction(adminId, target, {
+    action: "change the role of",
+    allowSelf: true,
+    superAdminMessage: "The Super Admin role cannot be changed.",
+  });
+  if (!guard.allowed) throw new AdminActionError(guard.message, guard.status);
   if (target.role === role) throw new AdminActionError("That user already has this role.", 400);
-
   await prisma.$transaction(async (tx) => {
     await tx.user.update({ where: { id: targetUserId }, data: { role } });
     await recordAudit(
@@ -65,8 +60,6 @@ export async function suspendUser(
   targetUserId: string,
   options: { reason: string; until?: Date | null; restrictOnly?: boolean },
 ) {
-  assertNotSelf(adminId, targetUserId, "suspend");
-
   const prisma = getPrismaClient();
   if (!prisma) throw new AdminActionError("Database unavailable.", 503);
 
@@ -75,8 +68,11 @@ export async function suspendUser(
     select: { id: true, role: true, status: true, deletedAt: true },
   });
   if (!target) throw new AdminActionError("User not found.", 404);
-  if (target.deletedAt) throw new AdminActionError("This account has been deleted.", 400);
-  if (target.role === "SUPER_ADMIN") throw new AdminActionError("The Super Admin account cannot be suspended.", 403);
+  const guard = guardAdminTargetAction(adminId, target, {
+    action: "suspend",
+    superAdminMessage: "The Super Admin account cannot be suspended.",
+  });
+  if (!guard.allowed) throw new AdminActionError(guard.message, guard.status);
   if (target.status === "SUSPENDED" || target.status === "RESTRICTED") {
     throw new AdminActionError("This account is already moderated.", 400);
   }
@@ -138,7 +134,12 @@ export async function reactivateUser(adminId: string, targetUserId: string, reas
     select: { id: true, role: true, status: true, deletedAt: true },
   });
   if (!target) throw new AdminActionError("User not found.", 404);
-  if (target.deletedAt) throw new AdminActionError("This account has been deleted.", 400);
+  const guard = guardAdminTargetAction(adminId, target, {
+    action: "reactivate",
+    allowSelf: true,
+    allowSuperAdminTarget: true,
+  });
+  if (!guard.allowed) throw new AdminActionError(guard.message, guard.status);
   if (target.status === "ACTIVE") throw new AdminActionError("This account is already active.", 400);
 
   await prisma.$transaction(async (tx) => {
@@ -190,8 +191,6 @@ export async function reactivateUser(adminId: string, targetUserId: string, reas
  * their referential integrity and statistics remain intact.
  */
 export async function deleteUser(adminId: string, targetUserId: string, reason: string) {
-  assertNotSelf(adminId, targetUserId, "delete");
-
   const prisma = getPrismaClient();
   if (!prisma) throw new AdminActionError("Database unavailable.", 503);
 
@@ -201,7 +200,11 @@ export async function deleteUser(adminId: string, targetUserId: string, reason: 
   });
   if (!target) throw new AdminActionError("User not found.", 404);
   if (target.deletedAt) throw new AdminActionError("This account has already been deleted.", 400);
-  if (target.role === "SUPER_ADMIN") throw new AdminActionError("The Super Admin account cannot be deleted.", 403);
+  const guard = guardAdminTargetAction(adminId, target, {
+    action: "delete",
+    superAdminMessage: "The Super Admin account cannot be deleted.",
+  });
+  if (!guard.allowed) throw new AdminActionError(guard.message, guard.status);
 
   const now = new Date();
   await prisma.$transaction(async (tx) => {

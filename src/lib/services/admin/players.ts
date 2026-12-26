@@ -108,18 +108,6 @@ export async function getPlayerAdminDetail(userId: string) {
           status: true,
           deletedAt: true,
           createdAt: true,
-          matchesAsPlayer1: {
-            where: { status: "COMPLETED" },
-            orderBy: { completedAt: "desc" },
-            take: 20,
-            select: {
-              id: true,
-              completedAt: true,
-              winnerId: true,
-              player1GamesWon: true,
-              player2GamesWon: true,
-            },
-          },
           tournamentRegistrations: {
             orderBy: { registeredAt: "desc" },
             take: 20,
@@ -137,13 +125,44 @@ export async function getPlayerAdminDetail(userId: string) {
 
   if (!profile) return null;
 
-  const [matchesWon, matchesLost, matchesPlayed] = await Promise.all([
+  const [matchesWon, matchesLost, matchesPlayed, recentMatches] = await Promise.all([
     prisma.match.count({ where: { status: "COMPLETED", winnerId: userId } }),
     prisma.match.count({ where: { status: "COMPLETED", loserId: userId } }),
     prisma.match.count({ where: { status: "COMPLETED", OR: [{ player1Id: userId }, { player2Id: userId }] } }),
+    prisma.match.findMany({
+      where: { status: "COMPLETED", OR: [{ player1Id: userId }, { player2Id: userId }] },
+      orderBy: { completedAt: "desc" },
+      take: 20,
+      select: {
+        id: true,
+        completedAt: true,
+        winnerId: true,
+        player1Id: true,
+        player1GamesWon: true,
+        player2GamesWon: true,
+        player1: { select: { name: true } },
+        player2: { select: { name: true } },
+      },
+    }),
   ]);
 
-  return { profile, matchesWon, matchesLost, matchesPlayed };
+  return {
+    profile,
+    matchesWon,
+    matchesLost,
+    matchesPlayed,
+    recentMatches: recentMatches.map((match) => {
+      const isPlayer1 = match.player1Id === userId;
+      return {
+        id: match.id,
+        completedAt: match.completedAt,
+        opponentName: isPlayer1 ? match.player2.name : match.player1.name,
+        playerGamesWon: isPlayer1 ? match.player1GamesWon : match.player2GamesWon,
+        opponentGamesWon: isPlayer1 ? match.player2GamesWon : match.player1GamesWon,
+        outcome: match.winnerId === userId ? ("WON" as const) : ("LOST" as const),
+      };
+    }),
+  };
 }
 
 export type PlayerProfileCorrection = {

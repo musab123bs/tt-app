@@ -1,3 +1,5 @@
+import { connection } from "next/server";
+
 import { AdminDialog } from "@/components/admin/admin-dialog";
 import {
   AdminEmptyState,
@@ -23,6 +25,8 @@ export default async function AdminTournamentsPage({
 }: {
   searchParams: Promise<{ q?: string; status?: string; format?: string; page?: string }>;
 }) {
+  await connection();
+
   const params = await searchParams;
   const page = Math.max(Number.parseInt(params.page ?? "1", 10) || 1, 1);
 

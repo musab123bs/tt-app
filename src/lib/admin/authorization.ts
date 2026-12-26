@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 
 import { getPrismaClient } from "@/lib/prisma";
 import { getCurrentSession } from "@/lib/session";
+import { isAdminAccount } from "@/lib/admin/rules";
 
 export type AdminIdentity = {
   id: string;
@@ -28,9 +29,7 @@ export async function getAdminIdentity(): Promise<AdminIdentity | null> {
     select: { id: true, name: true, email: true, role: true, status: true, deletedAt: true },
   });
 
-  if (!user || user.deletedAt) return null;
-  if (user.role !== "SUPER_ADMIN") return null;
-  if (user.status !== "ACTIVE") return null;
+  if (!user || !isAdminAccount(user)) return null;
 
   return { id: user.id, name: user.name, email: user.email };
 }

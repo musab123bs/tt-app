@@ -1,3 +1,5 @@
+import { connection } from "next/server";
+
 import { notFound } from "next/navigation";
 
 import { AdminDialog } from "@/components/admin/admin-dialog";
@@ -21,6 +23,8 @@ export default async function AdminPlayerDetailPage({
 }: {
   params: Promise<{ userId: string }>;
 }) {
+  await connection();
+
   const { userId } = await params;
 
   let detail: Awaited<ReturnType<typeof getPlayerAdminDetail>>;
@@ -31,7 +35,7 @@ export default async function AdminPlayerDetailPage({
   }
   if (!detail) notFound();
 
-  const { profile, matchesWon, matchesLost, matchesPlayed } = detail;
+  const { profile, matchesWon, matchesLost, matchesPlayed, recentMatches } = detail;
 
   return (
     <div className="space-y-6">
@@ -144,28 +148,30 @@ export default async function AdminPlayerDetailPage({
       </AdminPanel>
 
       <AdminPanel title="Match history" description="Completed matches for this player.">
-        {profile.user.matchesAsPlayer1.length === 0 ? (
+        {recentMatches.length === 0 ? (
           <p className="px-5 py-8 text-center text-sm text-slate-500">No completed matches recorded.</p>
         ) : (
           <AdminTable>
             <thead>
               <tr>
                 <AdminTh>Date</AdminTh>
+                <AdminTh>Opponent</AdminTh>
                 <AdminTh>Result</AdminTh>
                 <AdminTh>Games</AdminTh>
               </tr>
             </thead>
             <tbody>
-              {profile.user.matchesAsPlayer1.map((match) => (
+              {recentMatches.map((match) => (
                 <tr key={match.id} className="border-t border-slate-100">
                   <AdminTd className="text-xs text-slate-500">
                     {match.completedAt?.toLocaleDateString("en", { dateStyle: "medium" }) ?? "—"}
                   </AdminTd>
+                  <AdminTd className="font-medium text-slate-900">{match.opponentName}</AdminTd>
                   <AdminTd>
-                    <StatusBadge value={match.winnerId === profile.user.id ? "COMPLETED" : "ABANDONED"} />
+                    <StatusBadge value={match.outcome === "WON" ? "WON" : "LOST"} />
                   </AdminTd>
                   <AdminTd className="text-xs text-slate-600">
-                    {match.player1GamesWon}–{match.player2GamesWon}
+                    {match.playerGamesWon}–{match.opponentGamesWon}
                   </AdminTd>
                 </tr>
               ))}

@@ -1,7 +1,6 @@
 import "server-only";
 
 import { getPrismaClient } from "@/lib/prisma";
-import { getCurrentSession } from "@/lib/session";
 
 const ACTIVITY_WINDOW_MS = 5 * 60 * 1000;
 
@@ -26,10 +25,4 @@ export async function touchLastActive(userId: string) {
     where: { id: userId },
     data: { lastActiveAt: new Date(now) },
   });
-}
-
-export async function touchCurrentSessionActivity() {
-  const session = await getCurrentSession();
-  if (!session) return;
-  await touchLastActive(session.user.id);
 }

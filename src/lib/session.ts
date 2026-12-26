@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { auth } from "@/lib/auth";
+import { touchLastActive } from "@/lib/admin/activity";
 
 export async function getCurrentSession() {
   return auth.api.getSession({
@@ -15,6 +16,8 @@ export async function requireUser() {
   if (!session) {
     redirect("/login");
   }
+
+  await touchLastActive(session.user.id);
 
   return session;
 }

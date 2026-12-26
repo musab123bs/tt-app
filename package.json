@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "test": "node --experimental-strip-types --test src/lib/matches/scoring.test.ts src/lib/tournaments/formats.test.ts src/lib/analytics/calculations.test.ts src/lib/admin/rules.test.ts src/lib/admin/moderation-rules.test.ts src/lib/admin/match-correction.test.ts src/lib/admin/platform-settings-schema.test.ts src/lib/admin/report-rules.test.ts",
     "db:generate": "prisma generate",
     "db:validate": "prisma validate"
   },

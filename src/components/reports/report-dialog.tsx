@@ -10,13 +10,6 @@ const CATEGORIES = [
   { value: "OTHER", label: "Other platform issue" },
 ] as const;
 
-const TARGET_TYPES = [
-  { value: "MATCH", label: "Match" },
-  { value: "PLAYER", label: "Player" },
-  { value: "TOURNAMENT", label: "Tournament" },
-  { value: "PLATFORM", label: "The platform itself" },
-] as const;
-
 export function ReportDialog({
   targetType,
   targetId,

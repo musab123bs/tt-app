@@ -1,3 +1,5 @@
+import { connection } from "next/server";
+
 import Link from "next/link";
 
 import { AdminDialog } from "@/components/admin/admin-dialog";
@@ -25,6 +27,8 @@ export default async function AdminUsersPage({
 }: {
   searchParams: Promise<{ q?: string; role?: string; status?: string; page?: string }>;
 }) {
+  await connection();
+
   const params = await searchParams;
   const page = Math.max(Number.parseInt(params.page ?? "1", 10) || 1, 1);
 

@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { recordAudit } from "@/lib/admin/audit";
 import { createNotification } from "@/lib/admin/notifications";
+import { checkReportStatusChange, type ReportStatus } from "@/lib/admin/report-rules";
 import { getPrismaClient } from "@/lib/prisma";
 import { AdminActionError } from "@/lib/services/admin/user-actions";
 
@@ -222,18 +223,17 @@ async function loadReportContext(targetType: string, targetId: string | null) {
   return null;
 }
 
-export async function changeReportStatus(adminId: string, reportId: string, status: "PENDING" | "UNDER_REVIEW" | "RESOLVED" | "REJECTED", reason: string) {
+export async function changeReportStatus(adminId: string, reportId: string, status: ReportStatus, reason: string) {
   const prisma = getPrismaClient();
   if (!prisma) throw new AdminActionError("Database unavailable.", 503);
 
   const report = await prisma.userReport.findUnique({ where: { id: reportId }, select: { id: true, status: true, reporterId: true } });
   if (!report) throw new AdminActionError("Report not found.", 404);
-  if (report.status === status) throw new AdminActionError("The report already has this status.", 400);
-  if ((status === "RESOLVED" || status === "REJECTED") && !reason) {
-    throw new AdminActionError("Record a resolution reason before closing this report.", 400);
-  }
 
-  const isClosing = status === "RESOLVED" || status === "REJECTED";
+  const check = checkReportStatusChange(report.status as ReportStatus, status, reason);
+  if (!check.ok) throw new AdminActionError(check.message, 400);
+
+  const isClosing = check.closing;
 
   await prisma.$transaction(async (tx) => {
     await tx.userReport.update({

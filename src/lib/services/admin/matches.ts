@@ -1,8 +1,8 @@
 import "server-only";
 
 import { recordAudit } from "@/lib/admin/audit";
+import { validateMatchCorrection } from "@/lib/admin/match-correction";
 import { getPrismaClient } from "@/lib/prisma";
-import { getGamesToWin, getMatchWinner } from "@/lib/matches/scoring";
 import { AdminActionError } from "@/lib/services/admin/user-actions";
 
 export type AdminMatchRow = {
@@ -290,29 +290,14 @@ export async function correctMatchResult(adminId: string, matchId: string, input
   if (match.status !== "COMPLETED") {
     throw new AdminActionError("Only completed matches can have their result corrected.", 400);
   }
-  if (input.winnerId !== match.player1Id && input.winnerId !== match.player2Id) {
-    throw new AdminActionError("The winner must be one of the players in this match.", 400);
-  }
+  const check = validateMatchCorrection(
+    { player1Id: match.player1Id, player2Id: match.player2Id, bestOf: match.bestOf },
+    input,
+  );
+  if (!check.ok) throw new AdminActionError(check.message, 400);
 
-  const gamesToWin = getGamesToWin(match.bestOf);
-  if (input.player1GamesWon > gamesToWin || input.player2GamesWon > gamesToWin) {
-    throw new AdminActionError(`Each player can win at most ${gamesToWin} games in a best-of-${match.bestOf}.`, 400);
-  }
-  const expectedWinner = getMatchWinner(input.player1GamesWon, input.player2GamesWon, match.bestOf);
-  if (!expectedWinner) {
-    throw new AdminActionError("The corrected score does not decide a winner.", 400);
-  }
-  const winnerSide = expectedWinner === 1 ? input.player1GamesWon : input.player2GamesWon;
-  const loserSide = expectedWinner === 1 ? input.player2GamesWon : input.player1GamesWon;
-  if (winnerSide <= loserSide) {
-    throw new AdminActionError("The winner must have won more games than the loser.", 400);
-  }
-  if (input.player1TotalPoints < 0 || input.player2TotalPoints < 0) {
-    throw new AdminActionError("Point totals cannot be negative.", 400);
-  }
-
-  const winnerId = expectedWinner === 1 ? match.player1Id : match.player2Id;
-  const loserId = expectedWinner === 1 ? match.player2Id : match.player1Id;
+  const winnerId = check.winnerId;
+  const loserId = check.loserId;
 
   const previousResult = JSON.stringify({
     winnerId: match.winnerId,
