@@ -207,6 +207,8 @@ exports.Prisma.MatchScalarFieldEnum = {
   createdById: 'createdById',
   player1Id: 'player1Id',
   player2Id: 'player2Id',
+  player3Id: 'player3Id',
+  player4Id: 'player4Id',
   matchType: 'matchType',
   bestOf: 'bestOf',
   scheduledAt: 'scheduledAt',
@@ -541,7 +543,8 @@ exports.PlayerLevel = exports.$Enums.PlayerLevel = {
 };
 
 exports.MatchType = exports.$Enums.MatchType = {
-  SINGLES: 'SINGLES'
+  SINGLES: 'SINGLES',
+  DOUBLES: 'DOUBLES'
 };
 
 exports.MatchStatus = exports.$Enums.MatchStatus = {

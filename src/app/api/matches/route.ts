@@ -59,6 +59,9 @@ export async function POST(request: Request) {
   const creationCheck = validateMatchCreation({
     actorId: session.user.id,
     opponentId: parsed.data.opponentId,
+    matchType: parsed.data.matchType,
+    partnerId: parsed.data.partnerId ?? null,
+    opponentPartnerId: parsed.data.opponentPartnerId ?? null,
     bestOf: parsed.data.bestOf,
     scheduledAt: parsed.data.scheduledAt,
   });
@@ -82,13 +85,31 @@ export async function POST(request: Request) {
       return NextResponse.json({ match }, { status: 200 });
     }
 
-    const opponent = await prisma.user.findUnique({
-      where: { id: parsed.data.opponentId },
-      select: { id: true, role: true, playerProfile: { select: { isPublic: true } } },
+    const requiredPlayerIds = [
+      parsed.data.opponentId,
+      ...(parsed.data.matchType === "DOUBLES"
+        ? [parsed.data.partnerId, parsed.data.opponentPartnerId].filter((id): id is string => Boolean(id))
+        : []),
+    ];
+
+    const players = await prisma.user.findMany({
+      where: { id: { in: requiredPlayerIds } },
+      select: { id: true, name: true, role: true, playerProfile: { select: { isPublic: true } } },
     });
-    if (!opponent || opponent.role !== "PLAYER" || !opponent.playerProfile?.isPublic) {
-      return NextResponse.json({ error: "Choose an available registered player." }, { status: 400 });
+    const availablePlayers = new Map(players.map((player) => [player.id, player]));
+    const unavailable = requiredPlayerIds.filter(
+      (id) => {
+        const player = availablePlayers.get(id);
+        return !player || player.role !== "PLAYER" || !player.playerProfile?.isPublic;
+      },
+    );
+    if (unavailable.length > 0) {
+      return NextResponse.json({ error: "Choose available registered players." }, { status: 400 });
     }
+
+    const opponent = availablePlayers.get(parsed.data.opponentId)!;
+    const partnerId = parsed.data.matchType === "DOUBLES" ? parsed.data.partnerId! : null;
+    const opponentPartnerId = parsed.data.matchType === "DOUBLES" ? parsed.data.opponentPartnerId! : null;
 
     const created = await prisma.match.create({
       data: {
@@ -96,6 +117,8 @@ export async function POST(request: Request) {
         createdById: session.user.id,
         player1Id: session.user.id,
         player2Id: opponent.id,
+        player3Id: partnerId,
+        player4Id: opponentPartnerId,
         matchType: parsed.data.matchType,
         bestOf: parsed.data.bestOf,
         scheduledAt: new Date(parsed.data.scheduledAt),
@@ -105,16 +128,43 @@ export async function POST(request: Request) {
       select: { id: true },
     });
 
+    const creatorName = session.user.name ?? "A player";
     await notifyUser({
       userId: opponent.id,
       actorId: session.user.id,
       type: "MATCH_SCHEDULED",
       category: "MATCH",
       title: "Match scheduled",
-      body: `${session.user.name ?? "A player"} scheduled a match with you. Open it to start scoring.`,
+      body: `${creatorName} scheduled a match with you. Open it to start scoring.`,
       link: `/matches/${created.id}`,
       metadata: { matchId: created.id },
     });
+
+    if (opponentPartnerId) {
+      await notifyUser({
+        userId: opponentPartnerId,
+        actorId: session.user.id,
+        type: "MATCH_SCHEDULED",
+        category: "MATCH",
+        title: "Match scheduled",
+        body: `${creatorName} scheduled a doubles match with your team. Open it to start scoring.`,
+        link: `/matches/${created.id}`,
+        metadata: { matchId: created.id },
+      });
+    }
+
+    if (partnerId) {
+      await notifyUser({
+        userId: partnerId,
+        actorId: session.user.id,
+        type: "MATCH_SCHEDULED",
+        category: "MATCH",
+        title: "Match scheduled",
+        body: `${creatorName} scheduled a doubles match with you as their partner. Open it to start scoring.`,
+        link: `/matches/${created.id}`,
+        metadata: { matchId: created.id },
+      });
+    }
 
     const match = await getAccessibleMatch(session.user.id, created.id);
     return NextResponse.json({ match }, { status: 201 });

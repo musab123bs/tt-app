@@ -113,3 +113,58 @@ test("best-of-three corrections are validated against their own format", () => {
   assert.equal(invalid.ok, false);
   if (!invalid.ok) assert.match(invalid.message, /at most 2 games/);
 });
+
+const doublesTarget = {
+  player1Id: "p1",
+  player2Id: "p2",
+  player3Id: "p3",
+  player4Id: "p4",
+  bestOf: 5,
+};
+
+test("a doubles correction accepts a partner as the winner and stores the team lead", () => {
+  const check = validateMatchCorrection(doublesTarget, {
+    winnerId: "p3",
+    player1GamesWon: 3,
+    player2GamesWon: 1,
+    player1TotalPoints: 60,
+    player2TotalPoints: 45,
+  });
+
+  assert.equal(check.ok, true);
+  if (check.ok) {
+    assert.equal(check.winnerSide, 1);
+    assert.equal(check.winnerId, "p1");
+    assert.equal(check.loserId, "p2");
+  }
+});
+
+test("a doubles correction accepts the opposing partner as the winner", () => {
+  const check = validateMatchCorrection(doublesTarget, {
+    winnerId: "p4",
+    player1GamesWon: 1,
+    player2GamesWon: 3,
+    player1TotalPoints: 40,
+    player2TotalPoints: 55,
+  });
+
+  assert.equal(check.ok, true);
+  if (check.ok) {
+    assert.equal(check.winnerSide, 2);
+    assert.equal(check.winnerId, "p2");
+    assert.equal(check.loserId, "p1");
+  }
+});
+
+test("a doubles correction cannot award a win to a player who was not on a team", () => {
+  const check = validateMatchCorrection(doublesTarget, {
+    winnerId: "stranger",
+    player1GamesWon: 3,
+    player2GamesWon: 0,
+    player1TotalPoints: 30,
+    player2TotalPoints: 0,
+  });
+
+  assert.equal(check.ok, false);
+  if (!check.ok) assert.match(check.message, /one of the players/);
+});

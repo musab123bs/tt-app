@@ -53,6 +53,7 @@ enum MatchStatus {
 
 enum MatchType {
   SINGLES
+  DOUBLES
 }
 
 enum MatchGameStatus {
@@ -232,6 +233,8 @@ model User {
   matchesCreated              Match[]                 @relation("MatchCreator")
   matchesAsPlayer1            Match[]                 @relation("MatchPlayer1")
   matchesAsPlayer2            Match[]                 @relation("MatchPlayer2")
+  matchesAsPlayer3            Match[]                 @relation("MatchPlayer3")
+  matchesAsPlayer4            Match[]                 @relation("MatchPlayer4")
   matchesWon                  Match[]                 @relation("MatchWinner")
   matchesLost                 Match[]                 @relation("MatchLoser")
   gamesAsFirstServer          MatchGame[]             @relation("GameFirstServer")
@@ -342,6 +345,10 @@ model Match {
   player1            User               @relation("MatchPlayer1", fields: [player1Id], references: [id], onDelete: Restrict)
   player2Id          String
   player2            User               @relation("MatchPlayer2", fields: [player2Id], references: [id], onDelete: Restrict)
+  player3Id          String?
+  player3            User?              @relation("MatchPlayer3", fields: [player3Id], references: [id], onDelete: Restrict)
+  player4Id          String?
+  player4            User?              @relation("MatchPlayer4", fields: [player4Id], references: [id], onDelete: Restrict)
   matchType          MatchType          @default(SINGLES)
   bestOf             Int
   scheduledAt        DateTime

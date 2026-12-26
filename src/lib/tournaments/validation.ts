@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { isAllowedBannerReference } from "@/lib/tournament-banner-storage";
+
 export const tournamentFormatSchema = z.enum(["SINGLE_ELIMINATION", "ROUND_ROBIN"]);
 export const tournamentStatusSchema = z.enum(["DRAFT", "OPEN_REGISTRATION", "REGISTRATION_CLOSED", "IN_PROGRESS", "COMPLETED", "CANCELLED"]);
 export const tieBreakRuleSchema = z.enum(["MATCH_WIN_PERCENTAGE", "HEAD_TO_HEAD", "GAME_DIFFERENCE", "POINT_DIFFERENCE"]);
@@ -7,7 +9,16 @@ export const tieBreakRuleSchema = z.enum(["MATCH_WIN_PERCENTAGE", "HEAD_TO_HEAD"
 const tournamentFields = z.object({
   name: z.string().trim().min(3).max(120),
   description: z.string().trim().max(2000).optional().default(""),
-  bannerImage: z.string().trim().max(2048).optional().default(""),
+  bannerImage: z
+    .string()
+    .trim()
+    .max(2048)
+    .optional()
+    .default("")
+    .refine(isAllowedBannerReference, {
+      message: "Upload a banner image through the file picker.",
+      path: ["bannerImage"],
+    }),
   location: z.string().trim().max(200).optional().default(""),
   startDate: z.iso.datetime(),
   endDate: z.iso.datetime(),

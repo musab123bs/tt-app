@@ -2,6 +2,7 @@ import "server-only";
 
 import type { Prisma } from "@/generated/prisma";
 import { getPrismaClient } from "@/lib/prisma";
+import { didPlayerWin } from "@/lib/matches/teams";
 import type { MatchDetailView, MatchFilter, MatchPlayer, MatchSummary } from "@/lib/matches/types";
 
 const playerInclude = {
@@ -16,6 +17,8 @@ const playerInclude = {
 export const matchDetailInclude = {
   player1: playerInclude,
   player2: playerInclude,
+  player3: playerInclude,
+  player4: playerInclude,
   games: {
     orderBy: { number: "asc" },
     include: {
@@ -34,7 +37,25 @@ export const matchDetailInclude = {
 
 type RawMatchDetail = Prisma.MatchGetPayload<{ include: typeof matchDetailInclude }>;
 
-function serializePlayer(player: RawMatchDetail["player1"], viewerId?: string): MatchPlayer {
+type RawPlayer = RawMatchDetail["player1"];
+
+/**
+ * Matches are visible to every player who took part in them. Doubles matches
+ * have two extra participants, so the access filter has to cover all four.
+ */
+export function matchParticipantWhere(userId: string): Prisma.MatchWhereInput {
+  return {
+    OR: [
+      { player1Id: userId },
+      { player2Id: userId },
+      { player3Id: userId },
+      { player4Id: userId },
+    ],
+  };
+}
+
+function serializePlayer(player: RawPlayer | null, viewerId?: string): MatchPlayer | null {
+  if (!player) return null;
   return {
     id: player.id,
     name: player.playerProfile?.fullName?.trim() || player.name,
@@ -49,8 +70,10 @@ function serializeSummary(match: RawMatchDetail, viewerId?: string): MatchSummar
   return {
     id: match.id,
     createdById: match.createdById,
-    player1: serializePlayer(match.player1, viewerId),
-    player2: serializePlayer(match.player2, viewerId),
+    player1: serializePlayer(match.player1, viewerId)!,
+    player2: serializePlayer(match.player2, viewerId)!,
+    player3: serializePlayer(match.player3, viewerId),
+    player4: serializePlayer(match.player4, viewerId),
     bestOf: match.bestOf as 3 | 5 | 7,
     matchType: match.matchType,
     scheduledAt: match.scheduledAt.toISOString(),
@@ -109,7 +132,7 @@ export async function getAccessibleMatch(userId: string, matchId: string) {
   const match = await prisma.match.findFirst({
     where: {
       id: matchId,
-      OR: [{ player1Id: userId }, { player2Id: userId }],
+      ...matchParticipantWhere(userId),
     },
     include: matchDetailInclude,
   });
@@ -122,30 +145,36 @@ export async function getPlayerMatchList(userId: string, filter: MatchFilter = "
   if (!prisma) throw new Error("Database unavailable.");
 
   const filterWhere: Prisma.MatchWhereInput =
-    filter === "won"
-      ? { status: "COMPLETED", winnerId: userId }
-      : filter === "lost"
-        ? { status: "COMPLETED", loserId: userId }
-        : filter === "scheduled"
-          ? { status: "SCHEDULED" }
-          : filter === "in_progress"
-            ? { status: "IN_PROGRESS" }
-            : {};
+    filter === "scheduled"
+      ? { status: "SCHEDULED" }
+      : filter === "in_progress"
+        ? { status: "IN_PROGRESS" }
+        : filter === "won" || filter === "lost"
+          ? { status: "COMPLETED" }
+          : {};
 
   const matches = await prisma.match.findMany({
     where: {
       ...filterWhere,
-      OR: [{ player1Id: userId }, { player2Id: userId }],
+      ...matchParticipantWhere(userId),
     },
     include: {
       player1: playerInclude,
       player2: playerInclude,
+      player3: playerInclude,
+      player4: playerInclude,
     },
     orderBy: [{ scheduledAt: "desc" }, { createdAt: "desc" }],
     take: 100,
   });
 
-  return matches.map((match) => ({
+  const visible = matches.filter((match) => {
+    if (filter !== "won" && filter !== "lost") return true;
+    const won = didPlayerWin(match, match.winnerId, userId);
+    return filter === "won" ? won : !won;
+  });
+
+  return visible.map((match) => ({
     id: match.id,
     createdById: match.createdById,
     player1: {
@@ -164,6 +193,26 @@ export async function getPlayerMatchList(userId: string, filter: MatchFilter = "
           ? match.player2.playerProfile?.profileImage || match.player2.image
           : null,
     },
+    player3: match.player3
+      ? {
+          id: match.player3.id,
+          name: match.player3.playerProfile?.fullName?.trim() || match.player3.name,
+          image:
+            match.player3.id === userId || !match.player3.playerProfile || match.player3.playerProfile.isPublic
+              ? match.player3.playerProfile?.profileImage || match.player3.image
+              : null,
+        }
+      : null,
+    player4: match.player4
+      ? {
+          id: match.player4.id,
+          name: match.player4.playerProfile?.fullName?.trim() || match.player4.name,
+          image:
+            match.player4.id === userId || !match.player4.playerProfile || match.player4.playerProfile.isPublic
+              ? match.player4.playerProfile?.profileImage || match.player4.image
+              : null,
+        }
+      : null,
     bestOf: match.bestOf as 3 | 5 | 7,
     matchType: match.matchType,
     scheduledAt: match.scheduledAt.toISOString(),
@@ -192,7 +241,7 @@ export async function findAuthorizedMatch(
   return transaction.match.findFirst({
     where: {
       id: matchId,
-      OR: [{ player1Id: userId }, { player2Id: userId }],
+      ...matchParticipantWhere(userId),
     },
     include: matchDetailInclude,
   });

@@ -5,6 +5,7 @@ import { getPrismaClient } from "@/lib/prisma";
 import {
   findAuthorizedMatch,
   matchDetailInclude,
+  matchParticipantWhere,
   serializeMatchDetail,
 } from "@/lib/services/matches";
 import {
@@ -13,6 +14,7 @@ import {
   getMatchWinner,
   getServerId,
 } from "@/lib/matches/scoring";
+import { getDoublesFirstServerForNextGame, getDoublesServerId, getPlayerSide } from "@/lib/matches/teams";
 import type { MatchDetailView } from "@/lib/matches/types";
 import { completeTournamentMatch, markTournamentMatchAbandoned, markTournamentMatchStarted } from "@/lib/services/tournament-match-sync";
 import { TournamentError } from "@/lib/services/tournaments";
@@ -168,19 +170,38 @@ export async function performMatchCommand(input: {
       if (getGameWinner(game.player1Score, game.player2Score)) {
         throw new MatchCommandError("Confirm this game before adding more points.", 409);
       }
-      if (input.playerId !== match.player1Id && input.playerId !== match.player2Id) {
+      const awardedSide = input.playerId ? getPlayerSide(match, input.playerId) : null;
+      if (!awardedSide) {
         throw new MatchCommandError("Choose one of the players to award the point.", 400);
       }
 
-      const player1Scored = input.playerId === match.player1Id;
+      const player1Scored = awardedSide === 1;
       const player1Score = game.player1Score + (player1Scored ? 1 : 0);
       const player2Score = game.player2Score + (player1Scored ? 0 : 1);
-      const serverId = getServerId(
-        game.firstServerId,
-        match.player1Id,
-        match.player2Id,
-        game.player1Score + game.player2Score,
-      );
+      const serverId =
+        match.matchType === "DOUBLES"
+          ? getDoublesServerId(match, game.firstServerId, [
+              ...game.points.map((point) => ({
+                action: point.action,
+                scorePlayer1: point.scorePlayer1,
+                scorePlayer2: point.scorePlayer2,
+                playerAwardedId: point.playerAwardedId,
+                undoneAt: point.undoneAt,
+              })),
+              {
+                action: "POINT" as const,
+                scorePlayer1: player1Score,
+                scorePlayer2: player2Score,
+                playerAwardedId: input.playerId!,
+                undoneAt: null,
+              },
+            ])
+          : getServerId(
+              game.firstServerId,
+              match.player1Id,
+              match.player2Id,
+              game.player1Score + game.player2Score,
+            );
 
       await transaction.matchPoint.create({
         data: {
@@ -218,7 +239,12 @@ export async function performMatchCommand(input: {
         throw new MatchCommandError("There is no point to undo in this game.", 409);
       }
 
-      const player1Scored = lastPoint.playerAwardedId === match.player1Id;
+      const awardedSide = lastPoint.playerAwardedId ? getPlayerSide(match, lastPoint.playerAwardedId) : null;
+      if (!awardedSide) {
+        throw new MatchCommandError("There is no point to undo in this game.", 409);
+      }
+
+      const player1Scored = awardedSide === 1;
       const player1Score = game.player1Score - (player1Scored ? 1 : 0);
       const player2Score = game.player2Score - (player1Scored ? 0 : 1);
       const now = new Date();
@@ -276,11 +302,10 @@ export async function performMatchCommand(input: {
           data: {
             matchId: match.id,
             number: game.number + 1,
-            firstServerId: getFirstServerForNextGame(
-              game.firstServerId,
-              match.player1Id,
-              match.player2Id,
-            ),
+            firstServerId:
+              match.matchType === "DOUBLES"
+                ? getDoublesFirstServerForNextGame(match, game.firstServerId)
+                : getFirstServerForNextGame(game.firstServerId, match.player1Id, match.player2Id),
           },
         });
       }
@@ -335,7 +360,7 @@ export async function recoverDuplicateCommand(
   if (!command) return null;
 
   const match = await prisma.match.findFirst({
-    where: { id: matchId, OR: [{ player1Id: userId }, { player2Id: userId }] },
+    where: { id: matchId, ...matchParticipantWhere(userId) },
     include: matchDetailInclude,
   });
       return match ? serializeMatchDetail(match, userId) : null;

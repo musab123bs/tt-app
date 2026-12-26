@@ -159,10 +159,12 @@ export default async function AdminMatchesPage({
                 <tr key={match.id} className="border-t border-slate-100 align-top">
                   <AdminTd>
                     <p className="font-medium text-slate-900">
-                      {match.player1Name} vs {match.player2Name}
+                      {match.player1Name}
+                      {match.player3Name ? ` & ${match.player3Name}` : ""} vs {match.player2Name}
+                      {match.player4Name ? ` & ${match.player4Name}` : ""}
                     </p>
                     <p className="text-xs text-slate-500">
-                      Best of {match.bestOf}
+                      {match.matchType === "DOUBLES" ? "Doubles" : "Singles"} · Best of {match.bestOf}
                       {match.tournamentName ? ` · ${match.tournamentName}` : ""}
                     </p>
                   </AdminTd>
@@ -228,32 +230,38 @@ export default async function AdminMatchesPage({
                               options: [
                                 { value: match.player1Id, label: match.player1Name },
                                 { value: match.player2Id, label: match.player2Name },
+                                ...(match.player3Id && match.player3Name
+                                  ? [{ value: match.player3Id, label: match.player3Name }]
+                                  : []),
+                                ...(match.player4Id && match.player4Name
+                                  ? [{ value: match.player4Id, label: match.player4Name }]
+                                  : []),
                               ],
                             },
                             {
                               name: "player1GamesWon",
-                              label: `${match.player1Name} games won`,
+                              label: `Team 1 (${match.player1Name}${match.player3Name ? ` & ${match.player3Name}` : ""}) games won`,
                               type: "number",
                               required: true,
                               defaultValue: String(match.player1GamesWon),
                             },
                             {
                               name: "player2GamesWon",
-                              label: `${match.player2Name} games won`,
+                              label: `Team 2 (${match.player2Name}${match.player4Name ? ` & ${match.player4Name}` : ""}) games won`,
                               type: "number",
                               required: true,
                               defaultValue: String(match.player2GamesWon),
                             },
                             {
                               name: "player1TotalPoints",
-                              label: `${match.player1Name} total points`,
+                              label: "Team 1 total points",
                               type: "number",
                               required: true,
                               defaultValue: String(match.player1TotalPoints),
                             },
                             {
                               name: "player2TotalPoints",
-                              label: `${match.player2Name} total points`,
+                              label: "Team 2 total points",
                               type: "number",
                               required: true,
                               defaultValue: String(match.player2TotalPoints),

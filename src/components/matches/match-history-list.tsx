@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, CalendarDays, MapPin, Swords } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
-import type { MatchFilter, MatchSummary } from "@/lib/matches/types";
+import type { MatchFilter, MatchPlayer, MatchSummary } from "@/lib/matches/types";
 
 const filters: Array<{ value: MatchFilter; label: string }> = [
   { value: "all", label: "All matches" },
@@ -53,23 +53,34 @@ export function MatchHistoryList({
       ) : (
         <div className="space-y-3">
           {matches.map((match) => {
-            const player1 = match.player1.id === playerId;
-            const opponent = player1 ? match.player2 : match.player1;
+            const mySide =
+              match.player1.id === playerId || match.player3?.id === playerId
+                ? 1
+                : 2;
+            const opponents = (
+              mySide === 1
+                ? [match.player2, match.player4]
+                : [match.player1, match.player3]
+            ).filter((player): player is MatchPlayer => Boolean(player));
+            const opponent = opponents[0];
             const result = match.status === "COMPLETED"
-              ? match.winnerId === playerId ? "Won" : "Lost"
+              ? match.winnerId === match.player1.id
+                ? mySide === 1 ? "Won" : "Lost"
+                : mySide === 2 ? "Won" : "Lost"
               : null;
-            const score = player1
+            const score = mySide === 1
               ? `${match.player1GamesWon}–${match.player2GamesWon}`
               : `${match.player2GamesWon}–${match.player1GamesWon}`;
             const playedAt = match.completedAt ?? match.scheduledAt;
+            const opponentName = opponents.map((player) => player.name).join(" & ");
 
             return (
               <Link key={match.id} href={`/matches/${match.id}`} className="block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B82FF]">
                 <Card className="flex flex-col gap-4 p-4 transition hover:border-blue-200 hover:shadow-md sm:flex-row sm:items-center sm:p-5">
-                  <PlayerAvatar name={opponent.name} image={opponent.image} />
+                  <PlayerAvatar name={opponentName} image={opponent.image} />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="truncate font-semibold text-slate-900">vs {opponent.name}</h2>
+                      <h2 className="truncate font-semibold text-slate-900">vs {opponentName}</h2>
                       <StatusLabel status={match.status} result={result} />
                     </div>
                     <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
@@ -80,7 +91,7 @@ export function MatchHistoryList({
                   <div className="flex items-center justify-between gap-4 border-t border-slate-100 pt-3 sm:border-0 sm:pt-0 sm:text-right">
                     <div>
                       <p className="text-sm font-semibold tabular-nums text-slate-900">{score}</p>
-                      <p className="mt-0.5 text-xs text-slate-500">Singles · Best of {match.bestOf}</p>
+                      <p className="mt-0.5 text-xs text-slate-500">{match.matchType === "DOUBLES" ? "Doubles" : "Singles"} · Best of {match.bestOf}</p>
                     </div>
                     <ArrowUpRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
                   </div>

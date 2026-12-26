@@ -2,6 +2,8 @@ import "server-only";
 
 import { recordAudit } from "@/lib/admin/audit";
 import { getPrismaClient } from "@/lib/prisma";
+import { didPlayerWin, getPlayerSide } from "@/lib/matches/teams";
+import { matchParticipantWhere } from "@/lib/services/matches";
 import { AdminActionError } from "@/lib/services/admin/user-actions";
 
 export type AdminPlayerQuery = {
@@ -64,6 +66,8 @@ export async function listPlayers(query: AdminPlayerQuery) {
               select: {
                 matchesAsPlayer1: true,
                 matchesAsPlayer2: true,
+                matchesAsPlayer3: true,
+                matchesAsPlayer4: true,
                 matchesWon: true,
                 tournamentRegistrations: true,
               },
@@ -128,9 +132,9 @@ export async function getPlayerAdminDetail(userId: string) {
   const [matchesWon, matchesLost, matchesPlayed, recentMatches] = await Promise.all([
     prisma.match.count({ where: { status: "COMPLETED", winnerId: userId } }),
     prisma.match.count({ where: { status: "COMPLETED", loserId: userId } }),
-    prisma.match.count({ where: { status: "COMPLETED", OR: [{ player1Id: userId }, { player2Id: userId }] } }),
+    prisma.match.count({ where: { status: "COMPLETED", ...matchParticipantWhere(userId) } }),
     prisma.match.findMany({
-      where: { status: "COMPLETED", OR: [{ player1Id: userId }, { player2Id: userId }] },
+      where: { status: "COMPLETED", ...matchParticipantWhere(userId) },
       orderBy: { completedAt: "desc" },
       take: 20,
       select: {
@@ -138,10 +142,15 @@ export async function getPlayerAdminDetail(userId: string) {
         completedAt: true,
         winnerId: true,
         player1Id: true,
+        player2Id: true,
+        player3Id: true,
+        player4Id: true,
         player1GamesWon: true,
         player2GamesWon: true,
         player1: { select: { name: true } },
         player2: { select: { name: true } },
+        player3: { select: { name: true } },
+        player4: { select: { name: true } },
       },
     }),
   ]);
@@ -152,14 +161,19 @@ export async function getPlayerAdminDetail(userId: string) {
     matchesLost,
     matchesPlayed,
     recentMatches: recentMatches.map((match) => {
-      const isPlayer1 = match.player1Id === userId;
+      const side = getPlayerSide(match, userId) ?? 1;
+      const opponents = (
+        side === 1
+          ? [match.player2, match.player4]
+          : [match.player1, match.player3]
+      ).filter((player): player is NonNullable<typeof player> => Boolean(player));
       return {
         id: match.id,
         completedAt: match.completedAt,
-        opponentName: isPlayer1 ? match.player2.name : match.player1.name,
-        playerGamesWon: isPlayer1 ? match.player1GamesWon : match.player2GamesWon,
-        opponentGamesWon: isPlayer1 ? match.player2GamesWon : match.player1GamesWon,
-        outcome: match.winnerId === userId ? ("WON" as const) : ("LOST" as const),
+        opponentName: opponents.map((opponent) => opponent.name).join(" & "),
+        playerGamesWon: side === 1 ? match.player1GamesWon : match.player2GamesWon,
+        opponentGamesWon: side === 1 ? match.player2GamesWon : match.player1GamesWon,
+        outcome: didPlayerWin(match, match.winnerId, userId) ? ("WON" as const) : ("LOST" as const),
       };
     }),
   };

@@ -22,6 +22,11 @@ export type AdminMatchRow = {
   player2Name: string;
   player1Id: string;
   player2Id: string;
+  matchType: "SINGLES" | "DOUBLES";
+  player3Id: string | null;
+  player4Id: string | null;
+  player3Name: string | null;
+  player4Name: string | null;
   location: string | null;
   tournamentName: string | null;
 };
@@ -52,8 +57,12 @@ export async function listMatches(query: AdminMatchQuery) {
           OR: [
             { player1: { name: { contains: search, mode: "insensitive" as const } } },
             { player2: { name: { contains: search, mode: "insensitive" as const } } },
+            { player3: { name: { contains: search, mode: "insensitive" as const } } },
+            { player4: { name: { contains: search, mode: "insensitive" as const } } },
             { player1: { playerProfile: { fullName: { contains: search, mode: "insensitive" as const } } } },
             { player2: { playerProfile: { fullName: { contains: search, mode: "insensitive" as const } } } },
+            { player3: { playerProfile: { fullName: { contains: search, mode: "insensitive" as const } } } },
+            { player4: { playerProfile: { fullName: { contains: search, mode: "insensitive" as const } } } },
           ],
         }
       : {}),
@@ -84,8 +93,11 @@ export async function listMatches(query: AdminMatchQuery) {
         player1TotalPoints: true,
         player2TotalPoints: true,
         location: true,
+        matchType: true,
         player1: { select: { id: true, name: true } },
         player2: { select: { id: true, name: true } },
+        player3: { select: { id: true, name: true } },
+        player4: { select: { id: true, name: true } },
         tournamentFixture: { select: { tournament: { select: { name: true } } } },
       },
     }),
@@ -109,6 +121,11 @@ export async function listMatches(query: AdminMatchQuery) {
     player2Id: match.player2.id,
     player1Name: match.player1.name,
     player2Name: match.player2.name,
+    matchType: match.matchType,
+    player3Id: match.player3?.id ?? null,
+    player4Id: match.player4?.id ?? null,
+    player3Name: match.player3?.name ?? null,
+    player4Name: match.player4?.name ?? null,
     location: match.location,
     tournamentName: match.tournamentFixture?.tournament.name ?? null,
   }));
@@ -143,6 +160,8 @@ export async function getMatchDetail(matchId: string) {
       player2TotalPoints: true,
       player1: { select: { id: true, name: true, email: true, playerProfile: { select: { fullName: true } } } },
       player2: { select: { id: true, name: true, email: true, playerProfile: { select: { fullName: true } } } },
+      player3: { select: { id: true, name: true, email: true, playerProfile: { select: { fullName: true } } } },
+      player4: { select: { id: true, name: true, email: true, playerProfile: { select: { fullName: true } } } },
       games: {
         orderBy: { number: "asc" },
         select: {
@@ -277,6 +296,8 @@ export async function correctMatchResult(adminId: string, matchId: string, input
       bestOf: true,
       player1Id: true,
       player2Id: true,
+      player3Id: true,
+      player4Id: true,
       player1GamesWon: true,
       player2GamesWon: true,
       player1TotalPoints: true,
@@ -291,7 +312,13 @@ export async function correctMatchResult(adminId: string, matchId: string, input
     throw new AdminActionError("Only completed matches can have their result corrected.", 400);
   }
   const check = validateMatchCorrection(
-    { player1Id: match.player1Id, player2Id: match.player2Id, bestOf: match.bestOf },
+    {
+      player1Id: match.player1Id,
+      player2Id: match.player2Id,
+      player3Id: match.player3Id,
+      player4Id: match.player4Id,
+      bestOf: match.bestOf,
+    },
     input,
   );
   if (!check.ok) throw new AdminActionError(check.message, 400);

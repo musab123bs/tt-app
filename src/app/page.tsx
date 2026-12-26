@@ -1,6 +1,10 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { ArrowRight, BarChart3, Database, Lock, Trophy } from "lucide-react";
 
+import { HomeSessionActions } from "@/components/home/home-session-actions";
+import { HomeUpdatesSection } from "@/components/home/home-updates-section";
+import { HomeUpdatesSkeleton } from "@/components/home/home-recent-updates";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -46,12 +50,9 @@ export default function Home() {
         </nav>
 
         <div className="hidden items-center gap-3 sm:flex">
-          <Link href="/login">
-            <Button variant="secondary">Sign in</Button>
-          </Link>
-          <Link href="/register">
-            <Button>Join now</Button>
-          </Link>
+          <Suspense fallback={<div className="h-10 w-32" />}>
+            <HomeSessionActions />
+          </Suspense>
         </div>
       </header>
 
@@ -108,6 +109,10 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <Suspense fallback={<HomeUpdatesSkeleton />}>
+          <HomeUpdatesSection />
+        </Suspense>
 
         <section>
           <div className="mb-8 max-w-2xl">

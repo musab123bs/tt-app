@@ -201,6 +201,8 @@ export async function getActivityFeed(
     OR: [
       { player1Id: { in: playerIds } },
       { player2Id: { in: playerIds } },
+      { player3Id: { in: playerIds } },
+      { player4Id: { in: playerIds } },
     ],
     ...(options.playerId ? {} : { status: { in: ["SCHEDULED", "IN_PROGRESS", "COMPLETED"] } }),
   };
@@ -217,11 +219,14 @@ export async function getActivityFeed(
         scheduledAt: true,
         completedAt: true,
         bestOf: true,
+        matchType: true,
         player1GamesWon: true,
         player2GamesWon: true,
         winnerId: true,
         player1: { select: { id: true, name: true, playerProfile: { select: { fullName: true } } } },
         player2: { select: { id: true, name: true, playerProfile: { select: { fullName: true } } } },
+        player3: { select: { id: true, name: true, playerProfile: { select: { fullName: true } } } },
+        player4: { select: { id: true, name: true, playerProfile: { select: { fullName: true } } } },
       },
     }),
     prisma.match.count({ where }),
@@ -234,6 +239,7 @@ export async function getActivityFeed(
       scheduledAt: match.scheduledAt.toISOString(),
       completedAt: match.completedAt?.toISOString() ?? null,
       bestOf: match.bestOf,
+      matchType: match.matchType,
       player1: {
         id: match.player1.id,
         name: match.player1.playerProfile?.fullName?.trim() || match.player1.name,
@@ -242,6 +248,18 @@ export async function getActivityFeed(
         id: match.player2.id,
         name: match.player2.playerProfile?.fullName?.trim() || match.player2.name,
       },
+      player3: match.player3
+        ? {
+            id: match.player3.id,
+            name: match.player3.playerProfile?.fullName?.trim() || match.player3.name,
+          }
+        : null,
+      player4: match.player4
+        ? {
+            id: match.player4.id,
+            name: match.player4.playerProfile?.fullName?.trim() || match.player4.name,
+          }
+        : null,
       player1GamesWon: match.player1GamesWon,
       player2GamesWon: match.player2GamesWon,
       winnerId: match.winnerId,

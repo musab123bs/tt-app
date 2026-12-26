@@ -1,6 +1,8 @@
 import "server-only";
 
 import { getPrismaClient } from "@/lib/prisma";
+import { didPlayerWin, getPlayerSide } from "@/lib/matches/teams";
+import { matchParticipantWhere } from "@/lib/services/matches";
 
 const profileFields = [
   { key: "fullName", label: "Full name" },
@@ -133,11 +135,13 @@ export async function getPlayerDashboardStats(userId: string): Promise<PlayerDas
   const completedMatches = await prisma.match.findMany({
     where: {
       status: "COMPLETED",
-      OR: [{ player1Id: userId }, { player2Id: userId }],
+      ...matchParticipantWhere(userId),
     },
     select: {
       player1Id: true,
       player2Id: true,
+      player3Id: true,
+      player4Id: true,
       winnerId: true,
       completedAt: true,
       player1GamesWon: true,
@@ -148,24 +152,24 @@ export async function getPlayerDashboardStats(userId: string): Promise<PlayerDas
     orderBy: { completedAt: "asc" },
   });
 
-  const wins = completedMatches.filter((match) => match.winnerId === userId).length;
+  const wins = completedMatches.filter((match) => didPlayerWin(match, match.winnerId, userId)).length;
   const losses = completedMatches.length - wins;
   const games = completedMatches.reduce(
     (total, match) => {
-      const player1 = match.player1Id === userId;
+      const side = getPlayerSide(match, userId) ?? 1;
       return {
-        won: total.won + (player1 ? match.player1GamesWon : match.player2GamesWon),
-        lost: total.lost + (player1 ? match.player2GamesWon : match.player1GamesWon),
+        won: total.won + (side === 1 ? match.player1GamesWon : match.player2GamesWon),
+        lost: total.lost + (side === 1 ? match.player2GamesWon : match.player1GamesWon),
       };
     },
     { won: 0, lost: 0 },
   );
   const points = completedMatches.reduce(
     (total, match) => {
-      const player1 = match.player1Id === userId;
+      const side = getPlayerSide(match, userId) ?? 1;
       return {
-        won: total.won + (player1 ? match.player1TotalPoints : match.player2TotalPoints),
-        lost: total.lost + (player1 ? match.player2TotalPoints : match.player1TotalPoints),
+        won: total.won + (side === 1 ? match.player1TotalPoints : match.player2TotalPoints),
+        lost: total.lost + (side === 1 ? match.player2TotalPoints : match.player1TotalPoints),
       };
     },
     { won: 0, lost: 0 },
@@ -173,14 +177,14 @@ export async function getPlayerDashboardStats(userId: string): Promise<PlayerDas
 
   let winningStreak = 0;
   for (const match of [...completedMatches].reverse()) {
-    if (match.winnerId !== userId) break;
+    if (!didPlayerWin(match, match.winnerId, userId)) break;
     winningStreak += 1;
   }
 
   const performanceByDay = new Map<string, { wins: number; losses: number }>();
   let cumulativeWins = 0;
   const performanceTrend = completedMatches.map((match, index) => {
-    const won = match.winnerId === userId;
+    const won = didPlayerWin(match, match.winnerId, userId);
     if (won) cumulativeWins += 1;
     const day = match.completedAt?.toISOString().slice(0, 10) ?? "Unknown";
     const daily = performanceByDay.get(day) ?? { wins: 0, losses: 0 };
@@ -193,11 +197,14 @@ export async function getPlayerDashboardStats(userId: string): Promise<PlayerDas
   });
 
   const recentMatches = await prisma.match.findMany({
-    where: { OR: [{ player1Id: userId }, { player2Id: userId }] },
+    where: matchParticipantWhere(userId),
     select: {
       id: true,
       player1Id: true,
       player2Id: true,
+      player3Id: true,
+      player4Id: true,
+      matchType: true,
       bestOf: true,
       status: true,
       winnerId: true,
@@ -219,34 +226,55 @@ export async function getPlayerDashboardStats(userId: string): Promise<PlayerDas
           playerProfile: { select: { fullName: true, profileImage: true, isPublic: true } },
         },
       },
+      player3: {
+        select: {
+          name: true,
+          image: true,
+          playerProfile: { select: { fullName: true, profileImage: true, isPublic: true } },
+        },
+      },
+      player4: {
+        select: {
+          name: true,
+          image: true,
+          playerProfile: { select: { fullName: true, profileImage: true, isPublic: true } },
+        },
+      },
     },
     orderBy: [{ updatedAt: "desc" }, { scheduledAt: "desc" }],
     take: 5,
   });
 
   const recentPlayerMatches: RecentPlayerMatch[] = recentMatches.map((match) => {
-    const player1 = match.player1Id === userId;
-    const opponent = player1 ? match.player2 : match.player1;
+    const side = getPlayerSide(match, userId) ?? 1;
+    const opponents = (
+      side === 1
+        ? [match.player2, match.player4]
+        : [match.player1, match.player3]
+    ).filter((player): player is NonNullable<typeof player> => Boolean(player));
+    const opponent = opponents[0];
     const statusLabel: RecentPlayerMatch["result"] =
       match.status === "SCHEDULED"
         ? "Scheduled"
         : match.status === "IN_PROGRESS"
           ? "In progress"
           : match.status === "COMPLETED"
-            ? match.winnerId === userId
+            ? didPlayerWin(match, match.winnerId, userId)
               ? "Win"
               : "Loss"
             : "Abandoned";
 
     return {
       id: match.id,
-      opponentName: opponent.playerProfile?.fullName?.trim() || opponent.name,
+      opponentName: opponents
+        .map((entry) => entry.playerProfile?.fullName?.trim() || entry.name)
+        .join(" & "),
       opponentImage: opponent.playerProfile?.isPublic
         ? opponent.playerProfile.profileImage || opponent.image
         : null,
       playedAt: (match.completedAt ?? match.scheduledAt).toISOString(),
-      format: `Best of ${match.bestOf}`,
-      finalScore: player1
+      format: `${match.matchType === "DOUBLES" ? "Doubles" : "Singles"} · Best of ${match.bestOf}`,
+      finalScore: side === 1
         ? `${match.player1GamesWon}–${match.player2GamesWon}`
         : `${match.player2GamesWon}–${match.player1GamesWon}`,
       result: statusLabel,
@@ -255,10 +283,10 @@ export async function getPlayerDashboardStats(userId: string): Promise<PlayerDas
   });
 
   const bestWin = completedMatches
-    .filter((match) => match.winnerId === userId)
+    .filter((match) => didPlayerWin(match, match.winnerId, userId))
     .reduce<number | null>((best, match) => {
-      const player1 = match.player1Id === userId;
-      const margin = player1
+      const side = getPlayerSide(match, userId) ?? 1;
+      const margin = side === 1
         ? match.player1GamesWon - match.player2GamesWon
         : match.player2GamesWon - match.player1GamesWon;
       return best === null || margin > best ? margin : best;

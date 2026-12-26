@@ -13,6 +13,7 @@ import {
   getPlayerSides,
   getServerId,
 } from "@/lib/matches/scoring";
+import { getDoublesServerId } from "@/lib/matches/teams";
 import type { MatchDetailView, MatchPlayer } from "@/lib/matches/types";
 
 type LiveMatchScoreboardProps = {
@@ -40,15 +41,45 @@ export function LiveMatchScoreboard({ initialMatch }: LiveMatchScoreboardProps) 
     match.bestOf,
     pointHistory,
   );
+  const isDoubles = match.matchType === "DOUBLES";
+  const teamOneMembers = [match.player1, match.player3].filter(
+    (player): player is MatchPlayer => Boolean(player),
+  );
+  const teamTwoMembers = [match.player2, match.player4].filter(
+    (player): player is MatchPlayer => Boolean(player),
+  );
   const currentServerId =
     currentGame && match.status === "IN_PROGRESS"
-      ? getServerId(
-          currentGame.firstServerId,
-          match.player1.id,
-          match.player2.id,
-          currentGame.player1Score + currentGame.player2Score,
-        )
+      ? isDoubles
+        ? getDoublesServerId(
+            {
+              matchType: "DOUBLES",
+              player1Id: match.player1.id,
+              player2Id: match.player2.id,
+              player3Id: match.player3?.id ?? null,
+              player4Id: match.player4?.id ?? null,
+            },
+            currentGame.firstServerId,
+            currentGame.points.map((point) => ({
+              action: point.action,
+              scorePlayer1: point.scorePlayer1,
+              scorePlayer2: point.scorePlayer2,
+              playerAwardedId: point.playerAwardedId,
+              undoneAt: point.undoneAt,
+            })),
+          )
+        : getServerId(
+            currentGame.firstServerId,
+            match.player1.id,
+            match.player2.id,
+            currentGame.player1Score + currentGame.player2Score,
+          )
       : null;
+  const serverName = currentServerId
+    ? [match.player1, match.player2, match.player3, match.player4]
+        .filter((player): player is MatchPlayer => Boolean(player))
+        .find((player) => player.id === currentServerId)?.name ?? null
+    : null;
   const pendingGameWinner = currentGame
     ? getGameWinner(currentGame.player1Score, currentGame.player2Score)
     : null;
@@ -111,16 +142,36 @@ export function LiveMatchScoreboard({ initialMatch }: LiveMatchScoreboardProps) 
     void postCommand("abandon", {}, `/api/matches/${match.id}/abandon`);
   }
 
-  const winner = match.winnerId === match.player1.id ? match.player1 : match.player2;
+  const allPlayers = [match.player1, match.player2, match.player3, match.player4].filter(
+    (player): player is MatchPlayer => Boolean(player),
+  );
+  const teamOneName = teamOneMembers.map((player) => player.name).join(" & ");
+  const teamTwoName = teamTwoMembers.map((player) => player.name).join(" & ");
+  const winnerTeamName =
+    match.winnerId === match.player1.id
+      ? teamOneName
+      : match.winnerId === match.player2.id
+        ? teamTwoName
+        : null;
 
   return (
     <div className="space-y-5">
       <Card className="p-5 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-700">Singles · Best of {match.bestOf}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-700">
+              {isDoubles ? "Doubles" : "Singles"} · Best of {match.bestOf}
+            </p>
             <h2 className="mt-2 text-xl font-semibold text-slate-900">
-              {match.player1.name} <span className="font-normal text-slate-400">vs</span> {match.player2.name}
+              {isDoubles ? (
+                <>
+                  {teamOneName} <span className="font-normal text-slate-400">vs</span> {teamTwoName}
+                </>
+              ) : (
+                <>
+                  {match.player1.name} <span className="font-normal text-slate-400">vs</span> {match.player2.name}
+                </>
+              )}
             </h2>
             <p className="mt-1 text-sm text-slate-500">
               {dateFormatter.format(new Date(match.scheduledAt))}
@@ -145,29 +196,29 @@ export function LiveMatchScoreboard({ initialMatch }: LiveMatchScoreboardProps) 
           {currentServerId && (
             <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800" aria-live="polite">
               <span className="h-2 w-2 rounded-full bg-amber-500" />
-              Serving: {currentServerId === match.player1.id ? match.player1.name : match.player2.name}
+              Serving: {serverName}
             </div>
           )}
           {endsChanged && <span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">Ends changed at 5</span>}
         </div>
 
         <div className="grid gap-3 p-4 sm:grid-cols-[1fr_auto_1fr] sm:items-stretch sm:gap-4 sm:p-6">
-          <ScorePlayer
-            player={match.player1}
+          <ScoreTeam
+            members={teamOneMembers}
             score={displayedGame?.player1Score ?? 0}
             gameWins={match.player1GamesWon}
             side={sides.player1}
-            serving={currentServerId === match.player1.id}
+            serving={currentServerId === match.player1.id || currentServerId === match.player3?.id}
             leading={Boolean(displayedGame && displayedGame.player1Score > displayedGame.player2Score)}
             awardedGame={displayedGame?.winnerId === match.player1.id}
           />
           <div className="flex items-center justify-center py-1 text-sm font-semibold uppercase tracking-widest text-slate-300 sm:px-1">vs</div>
-          <ScorePlayer
-            player={match.player2}
+          <ScoreTeam
+            members={teamTwoMembers}
             score={displayedGame?.player2Score ?? 0}
             gameWins={match.player2GamesWon}
             side={sides.player2}
-            serving={currentServerId === match.player2.id}
+            serving={currentServerId === match.player2.id || currentServerId === match.player4?.id}
             leading={Boolean(displayedGame && displayedGame.player2Score > displayedGame.player1Score)}
             awardedGame={displayedGame?.winnerId === match.player2.id}
           />
@@ -185,10 +236,10 @@ export function LiveMatchScoreboard({ initialMatch }: LiveMatchScoreboardProps) 
         {currentGame && match.status === "IN_PROGRESS" && !pendingGameWinner && (
           <div className="grid gap-3 border-t border-slate-100 p-4 sm:grid-cols-2 sm:p-6">
             <Button className="min-h-14 text-base" disabled={busy} onClick={() => void postCommand("point", { playerId: match.player1.id })}>
-              +1 point · {match.player1.name}
+              +1 point · {isDoubles ? `Team 1 (${teamOneName})` : match.player1.name}
             </Button>
             <Button className="min-h-14 bg-slate-800 text-base hover:bg-slate-700" disabled={busy} onClick={() => void postCommand("point", { playerId: match.player2.id })}>
-              +1 point · {match.player2.name}
+              +1 point · {isDoubles ? `Team 2 (${teamTwoName})` : match.player2.name}
             </Button>
             <div className="flex flex-wrap items-center justify-center gap-3 sm:col-span-2">
               <Button
@@ -208,7 +259,7 @@ export function LiveMatchScoreboard({ initialMatch }: LiveMatchScoreboardProps) 
         {currentGame && pendingGameWinner && match.status === "IN_PROGRESS" && (
           <div className="border-t border-emerald-100 bg-emerald-50/70 px-4 py-5 text-center sm:px-6">
             <p className="font-semibold text-emerald-900">
-              Game point: {pendingGameWinner === 1 ? match.player1.name : match.player2.name} has won this game.
+              Game point: {pendingGameWinner === 1 ? teamOneName : teamTwoName} has won this game.
             </p>
             <Button className="mt-3" disabled={busy} onClick={() => void postCommand("confirm_game", {})}>
               {busy ? "Confirming…" : "Confirm game completion"}
@@ -219,7 +270,7 @@ export function LiveMatchScoreboard({ initialMatch }: LiveMatchScoreboardProps) 
         {canFinish && (
           <div className="border-t border-emerald-100 bg-emerald-50/70 px-4 py-5 text-center sm:px-6">
             <p className="font-semibold text-emerald-900">
-              {matchWinner === 1 ? match.player1.name : match.player2.name} has won the match.
+              {matchWinner === 1 ? teamOneName : teamTwoName} has won the match.
             </p>
             <Button className="mt-3" disabled={busy} onClick={() => void postCommand("finish", {})}>
               {busy ? "Saving result…" : "Finish match"}
@@ -229,7 +280,7 @@ export function LiveMatchScoreboard({ initialMatch }: LiveMatchScoreboardProps) 
 
         {match.status === "COMPLETED" && (
           <div className="border-t border-emerald-100 bg-emerald-50 px-4 py-5 text-center sm:px-6">
-            <p className="font-semibold text-emerald-900">{winner.name} won this match.</p>
+            <p className="font-semibold text-emerald-900">{winnerTeamName ?? "The match"} won this match.</p>
             <p className="mt-1 text-sm text-emerald-800">
               Final match score {match.player1GamesWon}–{match.player2GamesWon} · {match.player1TotalPoints}–{match.player2TotalPoints} total points
             </p>
@@ -267,7 +318,7 @@ export function LiveMatchScoreboard({ initialMatch }: LiveMatchScoreboardProps) 
               <details key={game.id} open={game.status === "IN_PROGRESS" || game === match.games.at(-1)} className="rounded-xl border border-slate-200">
                 <summary className="cursor-pointer list-none px-4 py-3 text-sm font-semibold text-slate-800">
                   Game {game.number}: {game.player1Score}–{game.player2Score}
-                  {game.winnerId ? ` · ${game.winnerId === match.player1.id ? match.player1.name : match.player2.name} won` : " · In progress"}
+                  {game.winnerId ? ` · ${allPlayers.find((player) => player.id === game.winnerId)?.name ?? "A team"} won` : " · In progress"}
                 </summary>
                 <div className="border-t border-slate-100 px-4 py-3">
                   {game.points.length === 0 ? (
@@ -279,7 +330,7 @@ export function LiveMatchScoreboard({ initialMatch }: LiveMatchScoreboardProps) 
                           <span>
                             {point.action === "UNDO"
                               ? `${point.actorName} undid a point`
-                              : `${point.playerAwardedName ?? "A player"} scored${point.serverId ? ` · server ${point.serverId === match.player1.id ? match.player1.name : match.player2.name}` : ""}`}
+                              : `${point.playerAwardedName ?? "A player"} scored${point.serverId ? ` · server ${allPlayers.find((player) => player.id === point.serverId)?.name ?? "a player"}` : ""}`}
                             {point.undoneAt ? " · undone" : ""}
                           </span>
                           <span className="font-semibold tabular-nums">{point.scorePlayer1}–{point.scorePlayer2}</span>
@@ -301,8 +352,8 @@ export function LiveMatchScoreboard({ initialMatch }: LiveMatchScoreboardProps) 
   );
 }
 
-function ScorePlayer({
-  player,
+function ScoreTeam({
+  members,
   score,
   gameWins,
   side,
@@ -310,7 +361,7 @@ function ScorePlayer({
   leading,
   awardedGame,
 }: {
-  player: MatchPlayer;
+  members: MatchPlayer[];
   score: number;
   gameWins: number;
   side: "left" | "right";
@@ -318,14 +369,19 @@ function ScorePlayer({
   leading: boolean;
   awardedGame: boolean;
 }) {
+  const teamName = members.map((player) => player.name).join(" & ");
   return (
     <div className={`relative flex min-h-56 flex-col items-center justify-center rounded-2xl border p-5 text-center sm:min-h-72 ${awardedGame ? "border-emerald-300 bg-emerald-50" : leading ? "border-blue-200 bg-blue-50/70" : "border-slate-200 bg-slate-50"}`}>
       <div className="absolute left-3 top-3 rounded-full bg-white/80 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">{side} end</div>
       {serving && <div className="absolute right-3 top-3 rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-amber-900">Serving</div>}
-      <Avatar player={player} />
-      <p className="mt-3 max-w-full truncate text-base font-semibold text-slate-900 sm:text-lg">{player.name}</p>
+      <div className="flex -space-x-3">
+        {members.map((player) => (
+          <Avatar key={player.id} player={player} />
+        ))}
+      </div>
+      <p className="mt-3 max-w-full truncate text-base font-semibold text-slate-900 sm:text-lg">{teamName}</p>
       <p className="mt-1 text-xs font-medium text-slate-500">{gameWins} {gameWins === 1 ? "game" : "games"} won</p>
-      <p className={`mt-2 text-6xl font-bold tabular-nums tracking-tight sm:text-7xl ${leading ? "text-[#0B82FF]" : "text-slate-900"}`} aria-label={`${player.name} score ${score}`}>
+      <p className={`mt-2 text-6xl font-bold tabular-nums tracking-tight sm:text-7xl ${leading ? "text-[#0B82FF]" : "text-slate-900"}`} aria-label={`${teamName} score ${score}`}>
         {score}
       </p>
     </div>

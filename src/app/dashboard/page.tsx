@@ -14,9 +14,11 @@ import {
 import { Suspense } from "react";
 
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
+import { DashboardHighlightsGrid } from "@/components/dashboard/dashboard-highlights";
 import { PerformanceCharts } from "@/components/dashboard/performance-charts";
 import { PageHeader } from "@/components/shared/page-header";
 import { Card } from "@/components/ui/card";
+import { getDashboardHighlights } from "@/lib/services/dashboard-highlights";
 import { getPlayerDashboardStats } from "@/lib/services/player-statistics";
 import { requireUser } from "@/lib/session";
 
@@ -30,7 +32,10 @@ export default function DashboardPage() {
 
 async function DashboardContent() {
   const session = await requireUser();
-  const stats = await getPlayerDashboardStats(session.user.id);
+  const [stats, highlights] = await Promise.all([
+    getPlayerDashboardStats(session.user.id),
+    getDashboardHighlights(session.user.id),
+  ]);
 
   return (
     <DashboardShell playerName={stats.player.name} playerImage={stats.player.avatar}>
@@ -180,6 +185,8 @@ async function DashboardContent() {
             </div>
           </Card>
         </section>
+
+        <DashboardHighlightsGrid highlights={highlights} />
 
         <PerformanceCharts
           matchPerformance={stats.matchPerformance}

@@ -14,11 +14,16 @@ import {
 } from "@/lib/analytics/calculations";
 import { getPrismaClient } from "@/lib/prisma";
 import { getPlatformSettings } from "@/lib/admin/platform-settings";
+import { getPlayerSide, getWinnerSide } from "@/lib/matches/teams";
+import { matchParticipantWhere } from "@/lib/services/matches";
 
 const completedMatchSelect = {
   id: true,
   player1Id: true,
   player2Id: true,
+  player3Id: true,
+  player4Id: true,
+  matchType: true,
   winnerId: true,
   completedAt: true,
   player1GamesWon: true,
@@ -69,7 +74,7 @@ export async function getPlayerAnalytics(
       status: "COMPLETED",
       completedAt: { not: null },
       winnerId: { not: null },
-      OR: [{ player1Id: playerId }, { player2Id: playerId }],
+      ...matchParticipantWhere(playerId),
     },
     select: {
       ...completedMatchSelect,
@@ -80,33 +85,59 @@ export async function getPlayerAnalytics(
       player2: {
         select: { id: true, name: true, image: true, playerProfile: { select: { fullName: true, profileImage: true, isPublic: true } } },
       },
+      player3: {
+        select: { id: true, name: true, image: true, playerProfile: { select: { fullName: true, profileImage: true, isPublic: true } } },
+      },
+      player4: {
+        select: { id: true, name: true, image: true, playerProfile: { select: { fullName: true, profileImage: true, isPublic: true } } },
+      },
     },
     orderBy: [{ completedAt: "asc" }, { id: "asc" }],
   });
   const matches = rawMatches.flatMap((match) => {
     const record = completedRecord(match);
-    return record ? [{ ...record, bestOf: match.bestOf, player1: match.player1, player2: match.player2 }] : [];
+    return record
+      ? [{
+          ...record,
+          bestOf: match.bestOf,
+          player1: match.player1,
+          player2: match.player2,
+          player3: match.player3,
+          player4: match.player4,
+        }]
+      : [];
   });
   const records = matches as Array<CompletedMatchRecord & {
     bestOf: number;
     player1: typeof rawMatches[number]["player1"];
     player2: typeof rawMatches[number]["player2"];
+    player3: typeof rawMatches[number]["player3"];
+    player4: typeof rawMatches[number]["player4"];
   }>;
   const allTimeTotals = calculatePlayerTotals(records, playerId);
   const timeframeMatches = filterMatchesByTimeframe(records, timeframe, now);
   const timeframeTotals = calculatePlayerTotals(timeframeMatches, playerId);
   const recentMatches = [...records].reverse().slice(0, 10).map((match) => {
-    const player1 = match.player1Id === playerId;
-    const opponent = player1 ? match.player2 : match.player1;
-    const showOpponent = viewerId === playerId || !opponent.playerProfile || opponent.playerProfile.isPublic;
+    const side = getPlayerSide(match, playerId) ?? 1;
+    const player1 = side === 1;
+    const opponents = player1
+      ? [match.player2, match.player4].filter((player) => player !== null)
+      : [match.player1, match.player3].filter((player) => player !== null);
+    const lead = opponents[0];
+    const showOpponent = viewerId === playerId || !lead.playerProfile || lead.playerProfile.isPublic;
+    const opponentName = showOpponent
+      ? opponents
+          .map((opponent) => opponent.playerProfile?.fullName?.trim() || opponent.name)
+          .join(" & ")
+      : "Private player";
     return {
       id: match.id,
-      opponentName: showOpponent ? opponent.playerProfile?.fullName?.trim() || opponent.name : "Private player",
-      opponentImage: showOpponent ? opponent.playerProfile?.profileImage || opponent.image : null,
+      opponentName,
+      opponentImage: showOpponent ? lead.playerProfile?.profileImage || lead.image : null,
       completedAt: match.completedAt.toISOString(),
-      result: match.winnerId === playerId ? "Win" as const : "Loss" as const,
+      result: getWinnerSide(match, match.winnerId) === side ? "Win" as const : "Loss" as const,
       score: formatScore(match.player1GamesWon, match.player2GamesWon, player1),
-      format: `Best of ${match.bestOf}`,
+      format: `${match.matchType === "DOUBLES" ? "Doubles" : "Singles"} · Best of ${match.bestOf}`,
     };
   });
 
@@ -147,8 +178,10 @@ export async function getHeadToHeadAnalytics(playerAId: string, playerBId: strin
         completedAt: { not: null },
         winnerId: { not: null },
         OR: [
-          { player1Id: playerAId, player2Id: playerBId },
-          { player1Id: playerBId, player2Id: playerAId },
+          { player1Id: { in: [playerAId, playerBId] } },
+          { player2Id: { in: [playerAId, playerBId] } },
+          { player3Id: { in: [playerAId, playerBId] } },
+          { player4Id: { in: [playerAId, playerBId] } },
         ],
       },
       select: completedMatchSelect,

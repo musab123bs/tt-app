@@ -8,6 +8,8 @@ import {
   type AchievementStats,
 } from "@/lib/engagement/achievement-definitions";
 import { notifyUser } from "@/lib/services/notifications";
+import { didPlayerWin, getPlayerSide } from "@/lib/matches/teams";
+import { matchParticipantWhere } from "@/lib/services/matches";
 
 function requirePrisma() {
   const prisma = getPrismaClient();
@@ -23,22 +25,21 @@ function requirePrisma() {
 export async function collectAchievementStats(userId: string): Promise<AchievementStats> {
   const prisma = requirePrisma();
 
-  const [wins, matches, completed, games, tournaments, following, followers] = await Promise.all([
-    prisma.match.count({ where: { winnerId: userId, status: "COMPLETED" } }),
+  const [matches, completed, games, tournaments, following, followers] = await Promise.all([
     prisma.match.count({
-      where: { status: "COMPLETED", OR: [{ player1Id: userId }, { player2Id: userId }] },
+      where: { status: "COMPLETED", ...matchParticipantWhere(userId) },
     }),
     prisma.match.findMany({
-      where: { status: "COMPLETED", OR: [{ player1Id: userId }, { player2Id: userId }] },
+      where: { status: "COMPLETED", ...matchParticipantWhere(userId) },
       orderBy: { completedAt: "asc" },
-      select: { winnerId: true },
+      select: { winnerId: true, player1Id: true, player2Id: true, player3Id: true, player4Id: true },
     }),
     prisma.matchGame.findMany({
-      where: { match: { OR: [{ player1Id: userId }, { player2Id: userId }] } },
+      where: { match: matchParticipantWhere(userId) },
       select: {
         player1Score: true,
         player2Score: true,
-        match: { select: { player1Id: true } },
+        match: { select: { player1Id: true, player2Id: true, player3Id: true, player4Id: true } },
       },
     }),
     prisma.tournament.count({ where: { winnerId: userId } }),
@@ -46,10 +47,14 @@ export async function collectAchievementStats(userId: string): Promise<Achieveme
     prisma.follow.count({ where: { followingId: userId } }),
   ]);
 
+  // Both partners of a doubles team share the win, so the tally is derived
+  // from the team result rather than the stored lead winner.
+  const wins = completed.filter((match) => didPlayerWin(match, match.winnerId, userId)).length;
+
   let streak = 0;
   let bestStreak = 0;
   for (const match of completed) {
-    if (match.winnerId === userId) {
+    if (didPlayerWin(match, match.winnerId, userId)) {
       streak += 1;
       bestStreak = Math.max(bestStreak, streak);
     } else {
@@ -59,7 +64,8 @@ export async function collectAchievementStats(userId: string): Promise<Achieveme
 
   let points = 0;
   for (const game of games) {
-    const score = game.match.player1Id === userId ? game.player1Score : game.player2Score;
+    const side = getPlayerSide(game.match, userId) ?? 1;
+    const score = side === 1 ? game.player1Score : game.player2Score;
     points = Math.max(points, score);
   }
 

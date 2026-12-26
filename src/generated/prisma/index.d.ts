@@ -212,7 +212,8 @@ export type MatchStatus = (typeof MatchStatus)[keyof typeof MatchStatus]
 
 
 export const MatchType: {
-  SINGLES: 'SINGLES'
+  SINGLES: 'SINGLES',
+  DOUBLES: 'DOUBLES'
 };
 
 export type MatchType = (typeof MatchType)[keyof typeof MatchType]
@@ -3598,6 +3599,8 @@ export namespace Prisma {
     matchesCreated: number
     matchesAsPlayer1: number
     matchesAsPlayer2: number
+    matchesAsPlayer3: number
+    matchesAsPlayer4: number
     matchesWon: number
     matchesLost: number
     gamesAsFirstServer: number
@@ -3641,6 +3644,8 @@ export namespace Prisma {
     matchesCreated?: boolean | UserCountOutputTypeCountMatchesCreatedArgs
     matchesAsPlayer1?: boolean | UserCountOutputTypeCountMatchesAsPlayer1Args
     matchesAsPlayer2?: boolean | UserCountOutputTypeCountMatchesAsPlayer2Args
+    matchesAsPlayer3?: boolean | UserCountOutputTypeCountMatchesAsPlayer3Args
+    matchesAsPlayer4?: boolean | UserCountOutputTypeCountMatchesAsPlayer4Args
     matchesWon?: boolean | UserCountOutputTypeCountMatchesWonArgs
     matchesLost?: boolean | UserCountOutputTypeCountMatchesLostArgs
     gamesAsFirstServer?: boolean | UserCountOutputTypeCountGamesAsFirstServerArgs
@@ -3727,6 +3732,20 @@ export namespace Prisma {
    * UserCountOutputType without action
    */
   export type UserCountOutputTypeCountMatchesAsPlayer2Args<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MatchWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountMatchesAsPlayer3Args<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MatchWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountMatchesAsPlayer4Args<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: MatchWhereInput
   }
 
@@ -5452,6 +5471,8 @@ export namespace Prisma {
     matchesCreated?: boolean | User$matchesCreatedArgs<ExtArgs>
     matchesAsPlayer1?: boolean | User$matchesAsPlayer1Args<ExtArgs>
     matchesAsPlayer2?: boolean | User$matchesAsPlayer2Args<ExtArgs>
+    matchesAsPlayer3?: boolean | User$matchesAsPlayer3Args<ExtArgs>
+    matchesAsPlayer4?: boolean | User$matchesAsPlayer4Args<ExtArgs>
     matchesWon?: boolean | User$matchesWonArgs<ExtArgs>
     matchesLost?: boolean | User$matchesLostArgs<ExtArgs>
     gamesAsFirstServer?: boolean | User$gamesAsFirstServerArgs<ExtArgs>
@@ -5547,6 +5568,8 @@ export namespace Prisma {
     matchesCreated?: boolean | User$matchesCreatedArgs<ExtArgs>
     matchesAsPlayer1?: boolean | User$matchesAsPlayer1Args<ExtArgs>
     matchesAsPlayer2?: boolean | User$matchesAsPlayer2Args<ExtArgs>
+    matchesAsPlayer3?: boolean | User$matchesAsPlayer3Args<ExtArgs>
+    matchesAsPlayer4?: boolean | User$matchesAsPlayer4Args<ExtArgs>
     matchesWon?: boolean | User$matchesWonArgs<ExtArgs>
     matchesLost?: boolean | User$matchesLostArgs<ExtArgs>
     gamesAsFirstServer?: boolean | User$gamesAsFirstServerArgs<ExtArgs>
@@ -5597,6 +5620,8 @@ export namespace Prisma {
       matchesCreated: Prisma.$MatchPayload<ExtArgs>[]
       matchesAsPlayer1: Prisma.$MatchPayload<ExtArgs>[]
       matchesAsPlayer2: Prisma.$MatchPayload<ExtArgs>[]
+      matchesAsPlayer3: Prisma.$MatchPayload<ExtArgs>[]
+      matchesAsPlayer4: Prisma.$MatchPayload<ExtArgs>[]
       matchesWon: Prisma.$MatchPayload<ExtArgs>[]
       matchesLost: Prisma.$MatchPayload<ExtArgs>[]
       gamesAsFirstServer: Prisma.$MatchGamePayload<ExtArgs>[]
@@ -6048,6 +6073,8 @@ export namespace Prisma {
     matchesCreated<T extends User$matchesCreatedArgs<ExtArgs> = {}>(args?: Subset<T, User$matchesCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     matchesAsPlayer1<T extends User$matchesAsPlayer1Args<ExtArgs> = {}>(args?: Subset<T, User$matchesAsPlayer1Args<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     matchesAsPlayer2<T extends User$matchesAsPlayer2Args<ExtArgs> = {}>(args?: Subset<T, User$matchesAsPlayer2Args<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    matchesAsPlayer3<T extends User$matchesAsPlayer3Args<ExtArgs> = {}>(args?: Subset<T, User$matchesAsPlayer3Args<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    matchesAsPlayer4<T extends User$matchesAsPlayer4Args<ExtArgs> = {}>(args?: Subset<T, User$matchesAsPlayer4Args<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     matchesWon<T extends User$matchesWonArgs<ExtArgs> = {}>(args?: Subset<T, User$matchesWonArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     matchesLost<T extends User$matchesLostArgs<ExtArgs> = {}>(args?: Subset<T, User$matchesLostArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     gamesAsFirstServer<T extends User$gamesAsFirstServerArgs<ExtArgs> = {}>(args?: Subset<T, User$gamesAsFirstServerArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchGamePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -6655,6 +6682,54 @@ export namespace Prisma {
    * User.matchesAsPlayer2
    */
   export type User$matchesAsPlayer2Args<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Match
+     */
+    select?: MatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Match
+     */
+    omit?: MatchOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchInclude<ExtArgs> | null
+    where?: MatchWhereInput
+    orderBy?: MatchOrderByWithRelationInput | MatchOrderByWithRelationInput[]
+    cursor?: MatchWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MatchScalarFieldEnum | MatchScalarFieldEnum[]
+  }
+
+  /**
+   * User.matchesAsPlayer3
+   */
+  export type User$matchesAsPlayer3Args<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Match
+     */
+    select?: MatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Match
+     */
+    omit?: MatchOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatchInclude<ExtArgs> | null
+    where?: MatchWhereInput
+    orderBy?: MatchOrderByWithRelationInput | MatchOrderByWithRelationInput[]
+    cursor?: MatchWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MatchScalarFieldEnum | MatchScalarFieldEnum[]
+  }
+
+  /**
+   * User.matchesAsPlayer4
+   */
+  export type User$matchesAsPlayer4Args<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Match
      */
@@ -12130,6 +12205,8 @@ export namespace Prisma {
     createdById: string | null
     player1Id: string | null
     player2Id: string | null
+    player3Id: string | null
+    player4Id: string | null
     matchType: $Enums.MatchType | null
     bestOf: number | null
     scheduledAt: Date | null
@@ -12159,6 +12236,8 @@ export namespace Prisma {
     createdById: string | null
     player1Id: string | null
     player2Id: string | null
+    player3Id: string | null
+    player4Id: string | null
     matchType: $Enums.MatchType | null
     bestOf: number | null
     scheduledAt: Date | null
@@ -12188,6 +12267,8 @@ export namespace Prisma {
     createdById: number
     player1Id: number
     player2Id: number
+    player3Id: number
+    player4Id: number
     matchType: number
     bestOf: number
     scheduledAt: number
@@ -12239,6 +12320,8 @@ export namespace Prisma {
     createdById?: true
     player1Id?: true
     player2Id?: true
+    player3Id?: true
+    player4Id?: true
     matchType?: true
     bestOf?: true
     scheduledAt?: true
@@ -12268,6 +12351,8 @@ export namespace Prisma {
     createdById?: true
     player1Id?: true
     player2Id?: true
+    player3Id?: true
+    player4Id?: true
     matchType?: true
     bestOf?: true
     scheduledAt?: true
@@ -12297,6 +12382,8 @@ export namespace Prisma {
     createdById?: true
     player1Id?: true
     player2Id?: true
+    player3Id?: true
+    player4Id?: true
     matchType?: true
     bestOf?: true
     scheduledAt?: true
@@ -12413,6 +12500,8 @@ export namespace Prisma {
     createdById: string
     player1Id: string
     player2Id: string
+    player3Id: string | null
+    player4Id: string | null
     matchType: $Enums.MatchType
     bestOf: number
     scheduledAt: Date
@@ -12461,6 +12550,8 @@ export namespace Prisma {
     createdById?: boolean
     player1Id?: boolean
     player2Id?: boolean
+    player3Id?: boolean
+    player4Id?: boolean
     matchType?: boolean
     bestOf?: boolean
     scheduledAt?: boolean
@@ -12485,6 +12576,8 @@ export namespace Prisma {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     player1?: boolean | UserDefaultArgs<ExtArgs>
     player2?: boolean | UserDefaultArgs<ExtArgs>
+    player3?: boolean | Match$player3Args<ExtArgs>
+    player4?: boolean | Match$player4Args<ExtArgs>
     winner?: boolean | Match$winnerArgs<ExtArgs>
     loser?: boolean | Match$loserArgs<ExtArgs>
     games?: boolean | Match$gamesArgs<ExtArgs>
@@ -12502,6 +12595,8 @@ export namespace Prisma {
     createdById?: boolean
     player1Id?: boolean
     player2Id?: boolean
+    player3Id?: boolean
+    player4Id?: boolean
     matchType?: boolean
     bestOf?: boolean
     scheduledAt?: boolean
@@ -12526,6 +12621,8 @@ export namespace Prisma {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     player1?: boolean | UserDefaultArgs<ExtArgs>
     player2?: boolean | UserDefaultArgs<ExtArgs>
+    player3?: boolean | Match$player3Args<ExtArgs>
+    player4?: boolean | Match$player4Args<ExtArgs>
     winner?: boolean | Match$winnerArgs<ExtArgs>
     loser?: boolean | Match$loserArgs<ExtArgs>
   }, ExtArgs["result"]["match"]>
@@ -12536,6 +12633,8 @@ export namespace Prisma {
     createdById?: boolean
     player1Id?: boolean
     player2Id?: boolean
+    player3Id?: boolean
+    player4Id?: boolean
     matchType?: boolean
     bestOf?: boolean
     scheduledAt?: boolean
@@ -12560,6 +12659,8 @@ export namespace Prisma {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     player1?: boolean | UserDefaultArgs<ExtArgs>
     player2?: boolean | UserDefaultArgs<ExtArgs>
+    player3?: boolean | Match$player3Args<ExtArgs>
+    player4?: boolean | Match$player4Args<ExtArgs>
     winner?: boolean | Match$winnerArgs<ExtArgs>
     loser?: boolean | Match$loserArgs<ExtArgs>
   }, ExtArgs["result"]["match"]>
@@ -12570,6 +12671,8 @@ export namespace Prisma {
     createdById?: boolean
     player1Id?: boolean
     player2Id?: boolean
+    player3Id?: boolean
+    player4Id?: boolean
     matchType?: boolean
     bestOf?: boolean
     scheduledAt?: boolean
@@ -12593,11 +12696,13 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type MatchOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "requestId" | "createdById" | "player1Id" | "player2Id" | "matchType" | "bestOf" | "scheduledAt" | "location" | "notes" | "status" | "reviewState" | "adminNote" | "startedAt" | "completedAt" | "abandonedAt" | "durationSeconds" | "winnerId" | "loserId" | "player1GamesWon" | "player2GamesWon" | "player1TotalPoints" | "player2TotalPoints" | "version" | "createdAt" | "updatedAt", ExtArgs["result"]["match"]>
+  export type MatchOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "requestId" | "createdById" | "player1Id" | "player2Id" | "player3Id" | "player4Id" | "matchType" | "bestOf" | "scheduledAt" | "location" | "notes" | "status" | "reviewState" | "adminNote" | "startedAt" | "completedAt" | "abandonedAt" | "durationSeconds" | "winnerId" | "loserId" | "player1GamesWon" | "player2GamesWon" | "player1TotalPoints" | "player2TotalPoints" | "version" | "createdAt" | "updatedAt", ExtArgs["result"]["match"]>
   export type MatchInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     player1?: boolean | UserDefaultArgs<ExtArgs>
     player2?: boolean | UserDefaultArgs<ExtArgs>
+    player3?: boolean | Match$player3Args<ExtArgs>
+    player4?: boolean | Match$player4Args<ExtArgs>
     winner?: boolean | Match$winnerArgs<ExtArgs>
     loser?: boolean | Match$loserArgs<ExtArgs>
     games?: boolean | Match$gamesArgs<ExtArgs>
@@ -12612,6 +12717,8 @@ export namespace Prisma {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     player1?: boolean | UserDefaultArgs<ExtArgs>
     player2?: boolean | UserDefaultArgs<ExtArgs>
+    player3?: boolean | Match$player3Args<ExtArgs>
+    player4?: boolean | Match$player4Args<ExtArgs>
     winner?: boolean | Match$winnerArgs<ExtArgs>
     loser?: boolean | Match$loserArgs<ExtArgs>
   }
@@ -12619,6 +12726,8 @@ export namespace Prisma {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     player1?: boolean | UserDefaultArgs<ExtArgs>
     player2?: boolean | UserDefaultArgs<ExtArgs>
+    player3?: boolean | Match$player3Args<ExtArgs>
+    player4?: boolean | Match$player4Args<ExtArgs>
     winner?: boolean | Match$winnerArgs<ExtArgs>
     loser?: boolean | Match$loserArgs<ExtArgs>
   }
@@ -12629,6 +12738,8 @@ export namespace Prisma {
       createdBy: Prisma.$UserPayload<ExtArgs>
       player1: Prisma.$UserPayload<ExtArgs>
       player2: Prisma.$UserPayload<ExtArgs>
+      player3: Prisma.$UserPayload<ExtArgs> | null
+      player4: Prisma.$UserPayload<ExtArgs> | null
       winner: Prisma.$UserPayload<ExtArgs> | null
       loser: Prisma.$UserPayload<ExtArgs> | null
       games: Prisma.$MatchGamePayload<ExtArgs>[]
@@ -12644,6 +12755,8 @@ export namespace Prisma {
       createdById: string
       player1Id: string
       player2Id: string
+      player3Id: string | null
+      player4Id: string | null
       matchType: $Enums.MatchType
       bestOf: number
       scheduledAt: Date
@@ -13062,6 +13175,8 @@ export namespace Prisma {
     createdBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     player1<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     player2<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    player3<T extends Match$player3Args<ExtArgs> = {}>(args?: Subset<T, Match$player3Args<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    player4<T extends Match$player4Args<ExtArgs> = {}>(args?: Subset<T, Match$player4Args<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     winner<T extends Match$winnerArgs<ExtArgs> = {}>(args?: Subset<T, Match$winnerArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     loser<T extends Match$loserArgs<ExtArgs> = {}>(args?: Subset<T, Match$loserArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     games<T extends Match$gamesArgs<ExtArgs> = {}>(args?: Subset<T, Match$gamesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchGamePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -13104,6 +13219,8 @@ export namespace Prisma {
     readonly createdById: FieldRef<"Match", 'String'>
     readonly player1Id: FieldRef<"Match", 'String'>
     readonly player2Id: FieldRef<"Match", 'String'>
+    readonly player3Id: FieldRef<"Match", 'String'>
+    readonly player4Id: FieldRef<"Match", 'String'>
     readonly matchType: FieldRef<"Match", 'MatchType'>
     readonly bestOf: FieldRef<"Match", 'Int'>
     readonly scheduledAt: FieldRef<"Match", 'DateTime'>
@@ -13518,6 +13635,44 @@ export namespace Prisma {
      * Limit how many Matches to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Match.player3
+   */
+  export type Match$player3Args<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * Match.player4
+   */
+  export type Match$player4Args<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
   }
 
   /**
@@ -37193,6 +37348,8 @@ export namespace Prisma {
     createdById: 'createdById',
     player1Id: 'player1Id',
     player2Id: 'player2Id',
+    player3Id: 'player3Id',
+    player4Id: 'player4Id',
     matchType: 'matchType',
     bestOf: 'bestOf',
     scheduledAt: 'scheduledAt',
@@ -38072,6 +38229,8 @@ export namespace Prisma {
     matchesCreated?: MatchListRelationFilter
     matchesAsPlayer1?: MatchListRelationFilter
     matchesAsPlayer2?: MatchListRelationFilter
+    matchesAsPlayer3?: MatchListRelationFilter
+    matchesAsPlayer4?: MatchListRelationFilter
     matchesWon?: MatchListRelationFilter
     matchesLost?: MatchListRelationFilter
     gamesAsFirstServer?: MatchGameListRelationFilter
@@ -38130,6 +38289,8 @@ export namespace Prisma {
     matchesCreated?: MatchOrderByRelationAggregateInput
     matchesAsPlayer1?: MatchOrderByRelationAggregateInput
     matchesAsPlayer2?: MatchOrderByRelationAggregateInput
+    matchesAsPlayer3?: MatchOrderByRelationAggregateInput
+    matchesAsPlayer4?: MatchOrderByRelationAggregateInput
     matchesWon?: MatchOrderByRelationAggregateInput
     matchesLost?: MatchOrderByRelationAggregateInput
     gamesAsFirstServer?: MatchGameOrderByRelationAggregateInput
@@ -38191,6 +38352,8 @@ export namespace Prisma {
     matchesCreated?: MatchListRelationFilter
     matchesAsPlayer1?: MatchListRelationFilter
     matchesAsPlayer2?: MatchListRelationFilter
+    matchesAsPlayer3?: MatchListRelationFilter
+    matchesAsPlayer4?: MatchListRelationFilter
     matchesWon?: MatchListRelationFilter
     matchesLost?: MatchListRelationFilter
     gamesAsFirstServer?: MatchGameListRelationFilter
@@ -38617,6 +38780,8 @@ export namespace Prisma {
     createdById?: StringFilter<"Match"> | string
     player1Id?: StringFilter<"Match"> | string
     player2Id?: StringFilter<"Match"> | string
+    player3Id?: StringNullableFilter<"Match"> | string | null
+    player4Id?: StringNullableFilter<"Match"> | string | null
     matchType?: EnumMatchTypeFilter<"Match"> | $Enums.MatchType
     bestOf?: IntFilter<"Match"> | number
     scheduledAt?: DateTimeFilter<"Match"> | Date | string
@@ -38641,6 +38806,8 @@ export namespace Prisma {
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     player1?: XOR<UserScalarRelationFilter, UserWhereInput>
     player2?: XOR<UserScalarRelationFilter, UserWhereInput>
+    player3?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    player4?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     winner?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     loser?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     games?: MatchGameListRelationFilter
@@ -38657,6 +38824,8 @@ export namespace Prisma {
     createdById?: SortOrder
     player1Id?: SortOrder
     player2Id?: SortOrder
+    player3Id?: SortOrderInput | SortOrder
+    player4Id?: SortOrderInput | SortOrder
     matchType?: SortOrder
     bestOf?: SortOrder
     scheduledAt?: SortOrder
@@ -38681,6 +38850,8 @@ export namespace Prisma {
     createdBy?: UserOrderByWithRelationInput
     player1?: UserOrderByWithRelationInput
     player2?: UserOrderByWithRelationInput
+    player3?: UserOrderByWithRelationInput
+    player4?: UserOrderByWithRelationInput
     winner?: UserOrderByWithRelationInput
     loser?: UserOrderByWithRelationInput
     games?: MatchGameOrderByRelationAggregateInput
@@ -38700,6 +38871,8 @@ export namespace Prisma {
     createdById?: StringFilter<"Match"> | string
     player1Id?: StringFilter<"Match"> | string
     player2Id?: StringFilter<"Match"> | string
+    player3Id?: StringNullableFilter<"Match"> | string | null
+    player4Id?: StringNullableFilter<"Match"> | string | null
     matchType?: EnumMatchTypeFilter<"Match"> | $Enums.MatchType
     bestOf?: IntFilter<"Match"> | number
     scheduledAt?: DateTimeFilter<"Match"> | Date | string
@@ -38724,6 +38897,8 @@ export namespace Prisma {
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     player1?: XOR<UserScalarRelationFilter, UserWhereInput>
     player2?: XOR<UserScalarRelationFilter, UserWhereInput>
+    player3?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    player4?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     winner?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     loser?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     games?: MatchGameListRelationFilter
@@ -38740,6 +38915,8 @@ export namespace Prisma {
     createdById?: SortOrder
     player1Id?: SortOrder
     player2Id?: SortOrder
+    player3Id?: SortOrderInput | SortOrder
+    player4Id?: SortOrderInput | SortOrder
     matchType?: SortOrder
     bestOf?: SortOrder
     scheduledAt?: SortOrder
@@ -38777,6 +38954,8 @@ export namespace Prisma {
     createdById?: StringWithAggregatesFilter<"Match"> | string
     player1Id?: StringWithAggregatesFilter<"Match"> | string
     player2Id?: StringWithAggregatesFilter<"Match"> | string
+    player3Id?: StringNullableWithAggregatesFilter<"Match"> | string | null
+    player4Id?: StringNullableWithAggregatesFilter<"Match"> | string | null
     matchType?: EnumMatchTypeWithAggregatesFilter<"Match"> | $Enums.MatchType
     bestOf?: IntWithAggregatesFilter<"Match"> | number
     scheduledAt?: DateTimeWithAggregatesFilter<"Match"> | Date | string
@@ -40548,6 +40727,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -40606,6 +40787,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -40664,6 +40847,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -40722,6 +40907,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -41220,6 +41407,8 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutMatchesCreatedInput
     player1: UserCreateNestedOneWithoutMatchesAsPlayer1Input
     player2: UserCreateNestedOneWithoutMatchesAsPlayer2Input
+    player3?: UserCreateNestedOneWithoutMatchesAsPlayer3Input
+    player4?: UserCreateNestedOneWithoutMatchesAsPlayer4Input
     winner?: UserCreateNestedOneWithoutMatchesWonInput
     loser?: UserCreateNestedOneWithoutMatchesLostInput
     games?: MatchGameCreateNestedManyWithoutMatchInput
@@ -41236,6 +41425,8 @@ export namespace Prisma {
     createdById: string
     player1Id: string
     player2Id: string
+    player3Id?: string | null
+    player4Id?: string | null
     matchType?: $Enums.MatchType
     bestOf: number
     scheduledAt: Date | string
@@ -41290,6 +41481,8 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutMatchesCreatedNestedInput
     player1?: UserUpdateOneRequiredWithoutMatchesAsPlayer1NestedInput
     player2?: UserUpdateOneRequiredWithoutMatchesAsPlayer2NestedInput
+    player3?: UserUpdateOneWithoutMatchesAsPlayer3NestedInput
+    player4?: UserUpdateOneWithoutMatchesAsPlayer4NestedInput
     winner?: UserUpdateOneWithoutMatchesWonNestedInput
     loser?: UserUpdateOneWithoutMatchesLostNestedInput
     games?: MatchGameUpdateManyWithoutMatchNestedInput
@@ -41306,6 +41499,8 @@ export namespace Prisma {
     createdById?: StringFieldUpdateOperationsInput | string
     player1Id?: StringFieldUpdateOperationsInput | string
     player2Id?: StringFieldUpdateOperationsInput | string
+    player3Id?: NullableStringFieldUpdateOperationsInput | string | null
+    player4Id?: NullableStringFieldUpdateOperationsInput | string | null
     matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
     bestOf?: IntFieldUpdateOperationsInput | number
     scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -41341,6 +41536,8 @@ export namespace Prisma {
     createdById: string
     player1Id: string
     player2Id: string
+    player3Id?: string | null
+    player4Id?: string | null
     matchType?: $Enums.MatchType
     bestOf: number
     scheduledAt: Date | string
@@ -41394,6 +41591,8 @@ export namespace Prisma {
     createdById?: StringFieldUpdateOperationsInput | string
     player1Id?: StringFieldUpdateOperationsInput | string
     player2Id?: StringFieldUpdateOperationsInput | string
+    player3Id?: NullableStringFieldUpdateOperationsInput | string | null
+    player4Id?: NullableStringFieldUpdateOperationsInput | string | null
     matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
     bestOf?: IntFieldUpdateOperationsInput | number
     scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -43881,6 +44080,8 @@ export namespace Prisma {
     createdById?: SortOrder
     player1Id?: SortOrder
     player2Id?: SortOrder
+    player3Id?: SortOrder
+    player4Id?: SortOrder
     matchType?: SortOrder
     bestOf?: SortOrder
     scheduledAt?: SortOrder
@@ -43920,6 +44121,8 @@ export namespace Prisma {
     createdById?: SortOrder
     player1Id?: SortOrder
     player2Id?: SortOrder
+    player3Id?: SortOrder
+    player4Id?: SortOrder
     matchType?: SortOrder
     bestOf?: SortOrder
     scheduledAt?: SortOrder
@@ -43949,6 +44152,8 @@ export namespace Prisma {
     createdById?: SortOrder
     player1Id?: SortOrder
     player2Id?: SortOrder
+    player3Id?: SortOrder
+    player4Id?: SortOrder
     matchType?: SortOrder
     bestOf?: SortOrder
     scheduledAt?: SortOrder
@@ -45397,6 +45602,20 @@ export namespace Prisma {
     connect?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
   }
 
+  export type MatchCreateNestedManyWithoutPlayer3Input = {
+    create?: XOR<MatchCreateWithoutPlayer3Input, MatchUncheckedCreateWithoutPlayer3Input> | MatchCreateWithoutPlayer3Input[] | MatchUncheckedCreateWithoutPlayer3Input[]
+    connectOrCreate?: MatchCreateOrConnectWithoutPlayer3Input | MatchCreateOrConnectWithoutPlayer3Input[]
+    createMany?: MatchCreateManyPlayer3InputEnvelope
+    connect?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
+  }
+
+  export type MatchCreateNestedManyWithoutPlayer4Input = {
+    create?: XOR<MatchCreateWithoutPlayer4Input, MatchUncheckedCreateWithoutPlayer4Input> | MatchCreateWithoutPlayer4Input[] | MatchUncheckedCreateWithoutPlayer4Input[]
+    connectOrCreate?: MatchCreateOrConnectWithoutPlayer4Input | MatchCreateOrConnectWithoutPlayer4Input[]
+    createMany?: MatchCreateManyPlayer4InputEnvelope
+    connect?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
+  }
+
   export type MatchCreateNestedManyWithoutWinnerInput = {
     create?: XOR<MatchCreateWithoutWinnerInput, MatchUncheckedCreateWithoutWinnerInput> | MatchCreateWithoutWinnerInput[] | MatchUncheckedCreateWithoutWinnerInput[]
     connectOrCreate?: MatchCreateOrConnectWithoutWinnerInput | MatchCreateOrConnectWithoutWinnerInput[]
@@ -45686,6 +45905,20 @@ export namespace Prisma {
     create?: XOR<MatchCreateWithoutPlayer2Input, MatchUncheckedCreateWithoutPlayer2Input> | MatchCreateWithoutPlayer2Input[] | MatchUncheckedCreateWithoutPlayer2Input[]
     connectOrCreate?: MatchCreateOrConnectWithoutPlayer2Input | MatchCreateOrConnectWithoutPlayer2Input[]
     createMany?: MatchCreateManyPlayer2InputEnvelope
+    connect?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
+  }
+
+  export type MatchUncheckedCreateNestedManyWithoutPlayer3Input = {
+    create?: XOR<MatchCreateWithoutPlayer3Input, MatchUncheckedCreateWithoutPlayer3Input> | MatchCreateWithoutPlayer3Input[] | MatchUncheckedCreateWithoutPlayer3Input[]
+    connectOrCreate?: MatchCreateOrConnectWithoutPlayer3Input | MatchCreateOrConnectWithoutPlayer3Input[]
+    createMany?: MatchCreateManyPlayer3InputEnvelope
+    connect?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
+  }
+
+  export type MatchUncheckedCreateNestedManyWithoutPlayer4Input = {
+    create?: XOR<MatchCreateWithoutPlayer4Input, MatchUncheckedCreateWithoutPlayer4Input> | MatchCreateWithoutPlayer4Input[] | MatchUncheckedCreateWithoutPlayer4Input[]
+    connectOrCreate?: MatchCreateOrConnectWithoutPlayer4Input | MatchCreateOrConnectWithoutPlayer4Input[]
+    createMany?: MatchCreateManyPlayer4InputEnvelope
     connect?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
   }
 
@@ -46040,6 +46273,34 @@ export namespace Prisma {
     connect?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
     update?: MatchUpdateWithWhereUniqueWithoutPlayer2Input | MatchUpdateWithWhereUniqueWithoutPlayer2Input[]
     updateMany?: MatchUpdateManyWithWhereWithoutPlayer2Input | MatchUpdateManyWithWhereWithoutPlayer2Input[]
+    deleteMany?: MatchScalarWhereInput | MatchScalarWhereInput[]
+  }
+
+  export type MatchUpdateManyWithoutPlayer3NestedInput = {
+    create?: XOR<MatchCreateWithoutPlayer3Input, MatchUncheckedCreateWithoutPlayer3Input> | MatchCreateWithoutPlayer3Input[] | MatchUncheckedCreateWithoutPlayer3Input[]
+    connectOrCreate?: MatchCreateOrConnectWithoutPlayer3Input | MatchCreateOrConnectWithoutPlayer3Input[]
+    upsert?: MatchUpsertWithWhereUniqueWithoutPlayer3Input | MatchUpsertWithWhereUniqueWithoutPlayer3Input[]
+    createMany?: MatchCreateManyPlayer3InputEnvelope
+    set?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
+    disconnect?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
+    delete?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
+    connect?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
+    update?: MatchUpdateWithWhereUniqueWithoutPlayer3Input | MatchUpdateWithWhereUniqueWithoutPlayer3Input[]
+    updateMany?: MatchUpdateManyWithWhereWithoutPlayer3Input | MatchUpdateManyWithWhereWithoutPlayer3Input[]
+    deleteMany?: MatchScalarWhereInput | MatchScalarWhereInput[]
+  }
+
+  export type MatchUpdateManyWithoutPlayer4NestedInput = {
+    create?: XOR<MatchCreateWithoutPlayer4Input, MatchUncheckedCreateWithoutPlayer4Input> | MatchCreateWithoutPlayer4Input[] | MatchUncheckedCreateWithoutPlayer4Input[]
+    connectOrCreate?: MatchCreateOrConnectWithoutPlayer4Input | MatchCreateOrConnectWithoutPlayer4Input[]
+    upsert?: MatchUpsertWithWhereUniqueWithoutPlayer4Input | MatchUpsertWithWhereUniqueWithoutPlayer4Input[]
+    createMany?: MatchCreateManyPlayer4InputEnvelope
+    set?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
+    disconnect?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
+    delete?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
+    connect?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
+    update?: MatchUpdateWithWhereUniqueWithoutPlayer4Input | MatchUpdateWithWhereUniqueWithoutPlayer4Input[]
+    updateMany?: MatchUpdateManyWithWhereWithoutPlayer4Input | MatchUpdateManyWithWhereWithoutPlayer4Input[]
     deleteMany?: MatchScalarWhereInput | MatchScalarWhereInput[]
   }
 
@@ -46623,6 +46884,34 @@ export namespace Prisma {
     deleteMany?: MatchScalarWhereInput | MatchScalarWhereInput[]
   }
 
+  export type MatchUncheckedUpdateManyWithoutPlayer3NestedInput = {
+    create?: XOR<MatchCreateWithoutPlayer3Input, MatchUncheckedCreateWithoutPlayer3Input> | MatchCreateWithoutPlayer3Input[] | MatchUncheckedCreateWithoutPlayer3Input[]
+    connectOrCreate?: MatchCreateOrConnectWithoutPlayer3Input | MatchCreateOrConnectWithoutPlayer3Input[]
+    upsert?: MatchUpsertWithWhereUniqueWithoutPlayer3Input | MatchUpsertWithWhereUniqueWithoutPlayer3Input[]
+    createMany?: MatchCreateManyPlayer3InputEnvelope
+    set?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
+    disconnect?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
+    delete?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
+    connect?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
+    update?: MatchUpdateWithWhereUniqueWithoutPlayer3Input | MatchUpdateWithWhereUniqueWithoutPlayer3Input[]
+    updateMany?: MatchUpdateManyWithWhereWithoutPlayer3Input | MatchUpdateManyWithWhereWithoutPlayer3Input[]
+    deleteMany?: MatchScalarWhereInput | MatchScalarWhereInput[]
+  }
+
+  export type MatchUncheckedUpdateManyWithoutPlayer4NestedInput = {
+    create?: XOR<MatchCreateWithoutPlayer4Input, MatchUncheckedCreateWithoutPlayer4Input> | MatchCreateWithoutPlayer4Input[] | MatchUncheckedCreateWithoutPlayer4Input[]
+    connectOrCreate?: MatchCreateOrConnectWithoutPlayer4Input | MatchCreateOrConnectWithoutPlayer4Input[]
+    upsert?: MatchUpsertWithWhereUniqueWithoutPlayer4Input | MatchUpsertWithWhereUniqueWithoutPlayer4Input[]
+    createMany?: MatchCreateManyPlayer4InputEnvelope
+    set?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
+    disconnect?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
+    delete?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
+    connect?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
+    update?: MatchUpdateWithWhereUniqueWithoutPlayer4Input | MatchUpdateWithWhereUniqueWithoutPlayer4Input[]
+    updateMany?: MatchUpdateManyWithWhereWithoutPlayer4Input | MatchUpdateManyWithWhereWithoutPlayer4Input[]
+    deleteMany?: MatchScalarWhereInput | MatchScalarWhereInput[]
+  }
+
   export type MatchUncheckedUpdateManyWithoutWinnerNestedInput = {
     create?: XOR<MatchCreateWithoutWinnerInput, MatchUncheckedCreateWithoutWinnerInput> | MatchCreateWithoutWinnerInput[] | MatchUncheckedCreateWithoutWinnerInput[]
     connectOrCreate?: MatchCreateOrConnectWithoutWinnerInput | MatchCreateOrConnectWithoutWinnerInput[]
@@ -47197,6 +47486,18 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type UserCreateNestedOneWithoutMatchesAsPlayer3Input = {
+    create?: XOR<UserCreateWithoutMatchesAsPlayer3Input, UserUncheckedCreateWithoutMatchesAsPlayer3Input>
+    connectOrCreate?: UserCreateOrConnectWithoutMatchesAsPlayer3Input
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutMatchesAsPlayer4Input = {
+    create?: XOR<UserCreateWithoutMatchesAsPlayer4Input, UserUncheckedCreateWithoutMatchesAsPlayer4Input>
+    connectOrCreate?: UserCreateOrConnectWithoutMatchesAsPlayer4Input
+    connect?: UserWhereUniqueInput
+  }
+
   export type UserCreateNestedOneWithoutMatchesWonInput = {
     create?: XOR<UserCreateWithoutMatchesWonInput, UserUncheckedCreateWithoutMatchesWonInput>
     connectOrCreate?: UserCreateOrConnectWithoutMatchesWonInput
@@ -47341,6 +47642,26 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutMatchesAsPlayer2Input
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutMatchesAsPlayer2Input, UserUpdateWithoutMatchesAsPlayer2Input>, UserUncheckedUpdateWithoutMatchesAsPlayer2Input>
+  }
+
+  export type UserUpdateOneWithoutMatchesAsPlayer3NestedInput = {
+    create?: XOR<UserCreateWithoutMatchesAsPlayer3Input, UserUncheckedCreateWithoutMatchesAsPlayer3Input>
+    connectOrCreate?: UserCreateOrConnectWithoutMatchesAsPlayer3Input
+    upsert?: UserUpsertWithoutMatchesAsPlayer3Input
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutMatchesAsPlayer3Input, UserUpdateWithoutMatchesAsPlayer3Input>, UserUncheckedUpdateWithoutMatchesAsPlayer3Input>
+  }
+
+  export type UserUpdateOneWithoutMatchesAsPlayer4NestedInput = {
+    create?: XOR<UserCreateWithoutMatchesAsPlayer4Input, UserUncheckedCreateWithoutMatchesAsPlayer4Input>
+    connectOrCreate?: UserCreateOrConnectWithoutMatchesAsPlayer4Input
+    upsert?: UserUpsertWithoutMatchesAsPlayer4Input
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutMatchesAsPlayer4Input, UserUpdateWithoutMatchesAsPlayer4Input>, UserUncheckedUpdateWithoutMatchesAsPlayer4Input>
   }
 
   export type UserUpdateOneWithoutMatchesWonNestedInput = {
@@ -49433,6 +49754,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     player1: UserCreateNestedOneWithoutMatchesAsPlayer1Input
     player2: UserCreateNestedOneWithoutMatchesAsPlayer2Input
+    player3?: UserCreateNestedOneWithoutMatchesAsPlayer3Input
+    player4?: UserCreateNestedOneWithoutMatchesAsPlayer4Input
     winner?: UserCreateNestedOneWithoutMatchesWonInput
     loser?: UserCreateNestedOneWithoutMatchesLostInput
     games?: MatchGameCreateNestedManyWithoutMatchInput
@@ -49448,6 +49771,8 @@ export namespace Prisma {
     requestId: string
     player1Id: string
     player2Id: string
+    player3Id?: string | null
+    player4Id?: string | null
     matchType?: $Enums.MatchType
     bestOf: number
     scheduledAt: Date | string
@@ -49511,6 +49836,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     createdBy: UserCreateNestedOneWithoutMatchesCreatedInput
     player2: UserCreateNestedOneWithoutMatchesAsPlayer2Input
+    player3?: UserCreateNestedOneWithoutMatchesAsPlayer3Input
+    player4?: UserCreateNestedOneWithoutMatchesAsPlayer4Input
     winner?: UserCreateNestedOneWithoutMatchesWonInput
     loser?: UserCreateNestedOneWithoutMatchesLostInput
     games?: MatchGameCreateNestedManyWithoutMatchInput
@@ -49526,6 +49853,8 @@ export namespace Prisma {
     requestId: string
     createdById: string
     player2Id: string
+    player3Id?: string | null
+    player4Id?: string | null
     matchType?: $Enums.MatchType
     bestOf: number
     scheduledAt: Date | string
@@ -49589,6 +49918,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     createdBy: UserCreateNestedOneWithoutMatchesCreatedInput
     player1: UserCreateNestedOneWithoutMatchesAsPlayer1Input
+    player3?: UserCreateNestedOneWithoutMatchesAsPlayer3Input
+    player4?: UserCreateNestedOneWithoutMatchesAsPlayer4Input
     winner?: UserCreateNestedOneWithoutMatchesWonInput
     loser?: UserCreateNestedOneWithoutMatchesLostInput
     games?: MatchGameCreateNestedManyWithoutMatchInput
@@ -49604,6 +49935,8 @@ export namespace Prisma {
     requestId: string
     createdById: string
     player1Id: string
+    player3Id?: string | null
+    player4Id?: string | null
     matchType?: $Enums.MatchType
     bestOf: number
     scheduledAt: Date | string
@@ -49643,6 +49976,170 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type MatchCreateWithoutPlayer3Input = {
+    id?: string
+    requestId: string
+    matchType?: $Enums.MatchType
+    bestOf: number
+    scheduledAt: Date | string
+    location?: string | null
+    notes?: string | null
+    status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
+    startedAt?: Date | string | null
+    completedAt?: Date | string | null
+    abandonedAt?: Date | string | null
+    durationSeconds?: number | null
+    player1GamesWon?: number
+    player2GamesWon?: number
+    player1TotalPoints?: number
+    player2TotalPoints?: number
+    version?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy: UserCreateNestedOneWithoutMatchesCreatedInput
+    player1: UserCreateNestedOneWithoutMatchesAsPlayer1Input
+    player2: UserCreateNestedOneWithoutMatchesAsPlayer2Input
+    player4?: UserCreateNestedOneWithoutMatchesAsPlayer4Input
+    winner?: UserCreateNestedOneWithoutMatchesWonInput
+    loser?: UserCreateNestedOneWithoutMatchesLostInput
+    games?: MatchGameCreateNestedManyWithoutMatchInput
+    pointHistory?: MatchPointCreateNestedManyWithoutMatchInput
+    commands?: MatchCommandCreateNestedManyWithoutMatchInput
+    tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutMatchInput
+  }
+
+  export type MatchUncheckedCreateWithoutPlayer3Input = {
+    id?: string
+    requestId: string
+    createdById: string
+    player1Id: string
+    player2Id: string
+    player4Id?: string | null
+    matchType?: $Enums.MatchType
+    bestOf: number
+    scheduledAt: Date | string
+    location?: string | null
+    notes?: string | null
+    status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
+    startedAt?: Date | string | null
+    completedAt?: Date | string | null
+    abandonedAt?: Date | string | null
+    durationSeconds?: number | null
+    winnerId?: string | null
+    loserId?: string | null
+    player1GamesWon?: number
+    player2GamesWon?: number
+    player1TotalPoints?: number
+    player2TotalPoints?: number
+    version?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    games?: MatchGameUncheckedCreateNestedManyWithoutMatchInput
+    pointHistory?: MatchPointUncheckedCreateNestedManyWithoutMatchInput
+    commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
+    tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutMatchInput
+  }
+
+  export type MatchCreateOrConnectWithoutPlayer3Input = {
+    where: MatchWhereUniqueInput
+    create: XOR<MatchCreateWithoutPlayer3Input, MatchUncheckedCreateWithoutPlayer3Input>
+  }
+
+  export type MatchCreateManyPlayer3InputEnvelope = {
+    data: MatchCreateManyPlayer3Input | MatchCreateManyPlayer3Input[]
+    skipDuplicates?: boolean
+  }
+
+  export type MatchCreateWithoutPlayer4Input = {
+    id?: string
+    requestId: string
+    matchType?: $Enums.MatchType
+    bestOf: number
+    scheduledAt: Date | string
+    location?: string | null
+    notes?: string | null
+    status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
+    startedAt?: Date | string | null
+    completedAt?: Date | string | null
+    abandonedAt?: Date | string | null
+    durationSeconds?: number | null
+    player1GamesWon?: number
+    player2GamesWon?: number
+    player1TotalPoints?: number
+    player2TotalPoints?: number
+    version?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy: UserCreateNestedOneWithoutMatchesCreatedInput
+    player1: UserCreateNestedOneWithoutMatchesAsPlayer1Input
+    player2: UserCreateNestedOneWithoutMatchesAsPlayer2Input
+    player3?: UserCreateNestedOneWithoutMatchesAsPlayer3Input
+    winner?: UserCreateNestedOneWithoutMatchesWonInput
+    loser?: UserCreateNestedOneWithoutMatchesLostInput
+    games?: MatchGameCreateNestedManyWithoutMatchInput
+    pointHistory?: MatchPointCreateNestedManyWithoutMatchInput
+    commands?: MatchCommandCreateNestedManyWithoutMatchInput
+    tournamentFixture?: TournamentFixtureCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutMatchInput
+  }
+
+  export type MatchUncheckedCreateWithoutPlayer4Input = {
+    id?: string
+    requestId: string
+    createdById: string
+    player1Id: string
+    player2Id: string
+    player3Id?: string | null
+    matchType?: $Enums.MatchType
+    bestOf: number
+    scheduledAt: Date | string
+    location?: string | null
+    notes?: string | null
+    status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
+    startedAt?: Date | string | null
+    completedAt?: Date | string | null
+    abandonedAt?: Date | string | null
+    durationSeconds?: number | null
+    winnerId?: string | null
+    loserId?: string | null
+    player1GamesWon?: number
+    player2GamesWon?: number
+    player1TotalPoints?: number
+    player2TotalPoints?: number
+    version?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    games?: MatchGameUncheckedCreateNestedManyWithoutMatchInput
+    pointHistory?: MatchPointUncheckedCreateNestedManyWithoutMatchInput
+    commands?: MatchCommandUncheckedCreateNestedManyWithoutMatchInput
+    tournamentFixture?: TournamentFixtureUncheckedCreateNestedOneWithoutMatchInput
+    corrections?: MatchCorrectionUncheckedCreateNestedManyWithoutMatchInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutMatchInput
+  }
+
+  export type MatchCreateOrConnectWithoutPlayer4Input = {
+    where: MatchWhereUniqueInput
+    create: XOR<MatchCreateWithoutPlayer4Input, MatchUncheckedCreateWithoutPlayer4Input>
+  }
+
+  export type MatchCreateManyPlayer4InputEnvelope = {
+    data: MatchCreateManyPlayer4Input | MatchCreateManyPlayer4Input[]
+    skipDuplicates?: boolean
+  }
+
   export type MatchCreateWithoutWinnerInput = {
     id?: string
     requestId: string
@@ -49668,6 +50165,8 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutMatchesCreatedInput
     player1: UserCreateNestedOneWithoutMatchesAsPlayer1Input
     player2: UserCreateNestedOneWithoutMatchesAsPlayer2Input
+    player3?: UserCreateNestedOneWithoutMatchesAsPlayer3Input
+    player4?: UserCreateNestedOneWithoutMatchesAsPlayer4Input
     loser?: UserCreateNestedOneWithoutMatchesLostInput
     games?: MatchGameCreateNestedManyWithoutMatchInput
     pointHistory?: MatchPointCreateNestedManyWithoutMatchInput
@@ -49683,6 +50182,8 @@ export namespace Prisma {
     createdById: string
     player1Id: string
     player2Id: string
+    player3Id?: string | null
+    player4Id?: string | null
     matchType?: $Enums.MatchType
     bestOf: number
     scheduledAt: Date | string
@@ -49746,6 +50247,8 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutMatchesCreatedInput
     player1: UserCreateNestedOneWithoutMatchesAsPlayer1Input
     player2: UserCreateNestedOneWithoutMatchesAsPlayer2Input
+    player3?: UserCreateNestedOneWithoutMatchesAsPlayer3Input
+    player4?: UserCreateNestedOneWithoutMatchesAsPlayer4Input
     winner?: UserCreateNestedOneWithoutMatchesWonInput
     games?: MatchGameCreateNestedManyWithoutMatchInput
     pointHistory?: MatchPointCreateNestedManyWithoutMatchInput
@@ -49761,6 +50264,8 @@ export namespace Prisma {
     createdById: string
     player1Id: string
     player2Id: string
+    player3Id?: string | null
+    player4Id?: string | null
     matchType?: $Enums.MatchType
     bestOf: number
     scheduledAt: Date | string
@@ -51228,6 +51733,8 @@ export namespace Prisma {
     createdById?: StringFilter<"Match"> | string
     player1Id?: StringFilter<"Match"> | string
     player2Id?: StringFilter<"Match"> | string
+    player3Id?: StringNullableFilter<"Match"> | string | null
+    player4Id?: StringNullableFilter<"Match"> | string | null
     matchType?: EnumMatchTypeFilter<"Match"> | $Enums.MatchType
     bestOf?: IntFilter<"Match"> | number
     scheduledAt?: DateTimeFilter<"Match"> | Date | string
@@ -51281,6 +51788,38 @@ export namespace Prisma {
   export type MatchUpdateManyWithWhereWithoutPlayer2Input = {
     where: MatchScalarWhereInput
     data: XOR<MatchUpdateManyMutationInput, MatchUncheckedUpdateManyWithoutPlayer2Input>
+  }
+
+  export type MatchUpsertWithWhereUniqueWithoutPlayer3Input = {
+    where: MatchWhereUniqueInput
+    update: XOR<MatchUpdateWithoutPlayer3Input, MatchUncheckedUpdateWithoutPlayer3Input>
+    create: XOR<MatchCreateWithoutPlayer3Input, MatchUncheckedCreateWithoutPlayer3Input>
+  }
+
+  export type MatchUpdateWithWhereUniqueWithoutPlayer3Input = {
+    where: MatchWhereUniqueInput
+    data: XOR<MatchUpdateWithoutPlayer3Input, MatchUncheckedUpdateWithoutPlayer3Input>
+  }
+
+  export type MatchUpdateManyWithWhereWithoutPlayer3Input = {
+    where: MatchScalarWhereInput
+    data: XOR<MatchUpdateManyMutationInput, MatchUncheckedUpdateManyWithoutPlayer3Input>
+  }
+
+  export type MatchUpsertWithWhereUniqueWithoutPlayer4Input = {
+    where: MatchWhereUniqueInput
+    update: XOR<MatchUpdateWithoutPlayer4Input, MatchUncheckedUpdateWithoutPlayer4Input>
+    create: XOR<MatchCreateWithoutPlayer4Input, MatchUncheckedCreateWithoutPlayer4Input>
+  }
+
+  export type MatchUpdateWithWhereUniqueWithoutPlayer4Input = {
+    where: MatchWhereUniqueInput
+    data: XOR<MatchUpdateWithoutPlayer4Input, MatchUncheckedUpdateWithoutPlayer4Input>
+  }
+
+  export type MatchUpdateManyWithWhereWithoutPlayer4Input = {
+    where: MatchScalarWhereInput
+    data: XOR<MatchUpdateManyMutationInput, MatchUncheckedUpdateManyWithoutPlayer4Input>
   }
 
   export type MatchUpsertWithWhereUniqueWithoutWinnerInput = {
@@ -52129,6 +52668,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -52186,6 +52727,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -52259,6 +52802,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -52316,6 +52861,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -52373,6 +52920,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -52430,6 +52979,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -52503,6 +53054,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -52560,6 +53113,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -52617,6 +53172,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -52674,6 +53231,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -52747,6 +53306,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -52804,6 +53365,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -52861,6 +53424,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -52918,6 +53483,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -52991,6 +53558,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -53048,6 +53617,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -53105,6 +53676,8 @@ export namespace Prisma {
     playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -53162,6 +53735,8 @@ export namespace Prisma {
     playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -53224,6 +53799,8 @@ export namespace Prisma {
     playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -53281,6 +53858,8 @@ export namespace Prisma {
     playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -53343,6 +53922,8 @@ export namespace Prisma {
     playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -53400,6 +53981,8 @@ export namespace Prisma {
     playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -53442,6 +54025,252 @@ export namespace Prisma {
     create: XOR<UserCreateWithoutMatchesAsPlayer2Input, UserUncheckedCreateWithoutMatchesAsPlayer2Input>
   }
 
+  export type UserCreateWithoutMatchesAsPlayer3Input = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
+    matchesWon?: MatchCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserUncheckedCreateWithoutMatchesAsPlayer3Input = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
+    matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointUncheckedCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointUncheckedCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointUncheckedCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointUncheckedCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandUncheckedCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentUncheckedCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantUncheckedCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserCreateOrConnectWithoutMatchesAsPlayer3Input = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutMatchesAsPlayer3Input, UserUncheckedCreateWithoutMatchesAsPlayer3Input>
+  }
+
+  export type UserCreateWithoutMatchesAsPlayer4Input = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    verifications?: VerificationCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesWon?: MatchCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
+    follows?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserUncheckedCreateWithoutMatchesAsPlayer4Input = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.PlayerRole
+    status?: $Enums.UserAccountStatus
+    suspendedUntil?: Date | string | null
+    suspensionReason?: string | null
+    deletedAt?: Date | string | null
+    lastActiveAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutUserInput
+    playerProfile?: PlayerProfileUncheckedCreateNestedOneWithoutUserInput
+    matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
+    matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
+    matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
+    gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
+    gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
+    pointsAwarded?: MatchPointUncheckedCreateNestedManyWithoutPlayerAwardedInput
+    pointsServed?: MatchPointUncheckedCreateNestedManyWithoutServerInput
+    pointActions?: MatchPointUncheckedCreateNestedManyWithoutActorInput
+    pointsUndone?: MatchPointUncheckedCreateNestedManyWithoutUndoneByInput
+    matchCommands?: MatchCommandUncheckedCreateNestedManyWithoutActorInput
+    tournamentsCreated?: TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+    tournamentsWon?: TournamentUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentsRunnerUp?: TournamentUncheckedCreateNestedManyWithoutRunnerUpInput
+    tournamentRegistrations?: TournamentParticipantUncheckedCreateNestedManyWithoutUserInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer1Input
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedCreateNestedManyWithoutPlayer2Input
+    tournamentFixturesWon?: TournamentFixtureUncheckedCreateNestedManyWithoutWinnerInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedCreateNestedManyWithoutLoserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    reports?: UserReportUncheckedCreateNestedManyWithoutReporterInput
+    reportsResolved?: UserReportUncheckedCreateNestedManyWithoutResolvedByInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminInput
+    moderationActionsReceived?: ModerationActionUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsActed?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+    follows?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    challengesSent?: MatchChallengeUncheckedCreateNestedManyWithoutInviterInput
+    challengesReceived?: MatchChallengeUncheckedCreateNestedManyWithoutInviteeInput
+    achievements?: UserAchievementUncheckedCreateNestedManyWithoutUserInput
+    announcementsCreated?: AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+    matchChallenges?: MatchChallengeUncheckedCreateNestedManyWithoutUserInput
+    matchCorrections?: MatchCorrectionUncheckedCreateNestedManyWithoutAdminInput
+    reportNotes?: ReportNoteUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type UserCreateOrConnectWithoutMatchesAsPlayer4Input = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutMatchesAsPlayer4Input, UserUncheckedCreateWithoutMatchesAsPlayer4Input>
+  }
+
   export type UserCreateWithoutMatchesWonInput = {
     id?: string
     name: string
@@ -53463,6 +54292,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
     gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
@@ -53520,6 +54351,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
     gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
@@ -53582,6 +54415,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
     gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
@@ -53639,6 +54474,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
     gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
@@ -53920,6 +54757,8 @@ export namespace Prisma {
     playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -53977,6 +54816,8 @@ export namespace Prisma {
     playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -54045,6 +54886,8 @@ export namespace Prisma {
     playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -54102,6 +54945,8 @@ export namespace Prisma {
     playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -54170,6 +55015,8 @@ export namespace Prisma {
     playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -54227,6 +55074,266 @@ export namespace Prisma {
     playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
+    matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUncheckedUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUncheckedUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUncheckedUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUncheckedUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUncheckedUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUncheckedUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUncheckedUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUpsertWithoutMatchesAsPlayer3Input = {
+    update: XOR<UserUpdateWithoutMatchesAsPlayer3Input, UserUncheckedUpdateWithoutMatchesAsPlayer3Input>
+    create: XOR<UserCreateWithoutMatchesAsPlayer3Input, UserUncheckedCreateWithoutMatchesAsPlayer3Input>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutMatchesAsPlayer3Input = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutMatchesAsPlayer3Input, UserUncheckedUpdateWithoutMatchesAsPlayer3Input>
+  }
+
+  export type UserUpdateWithoutMatchesAsPlayer3Input = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
+    matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutMatchesAsPlayer3Input = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
+    matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUncheckedUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUncheckedUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUncheckedUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUncheckedUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUncheckedUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUncheckedUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUncheckedUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUncheckedUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUncheckedUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUncheckedUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUncheckedUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUncheckedUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUncheckedUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    follows?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUncheckedUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUncheckedUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUncheckedUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUncheckedUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUpsertWithoutMatchesAsPlayer4Input = {
+    update: XOR<UserUpdateWithoutMatchesAsPlayer4Input, UserUncheckedUpdateWithoutMatchesAsPlayer4Input>
+    create: XOR<UserCreateWithoutMatchesAsPlayer4Input, UserUncheckedCreateWithoutMatchesAsPlayer4Input>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutMatchesAsPlayer4Input = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutMatchesAsPlayer4Input, UserUncheckedUpdateWithoutMatchesAsPlayer4Input>
+  }
+
+  export type UserUpdateWithoutMatchesAsPlayer4Input = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
+    matchesLost?: MatchUpdateManyWithoutLoserNestedInput
+    gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
+    gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
+    pointsAwarded?: MatchPointUpdateManyWithoutPlayerAwardedNestedInput
+    pointsServed?: MatchPointUpdateManyWithoutServerNestedInput
+    pointActions?: MatchPointUpdateManyWithoutActorNestedInput
+    pointsUndone?: MatchPointUpdateManyWithoutUndoneByNestedInput
+    matchCommands?: MatchCommandUpdateManyWithoutActorNestedInput
+    tournamentsCreated?: TournamentUpdateManyWithoutCreatedByNestedInput
+    tournamentsWon?: TournamentUpdateManyWithoutWinnerNestedInput
+    tournamentsRunnerUp?: TournamentUpdateManyWithoutRunnerUpNestedInput
+    tournamentRegistrations?: TournamentParticipantUpdateManyWithoutUserNestedInput
+    tournamentFixturesAsPlayer1?: TournamentFixtureUpdateManyWithoutPlayer1NestedInput
+    tournamentFixturesAsPlayer2?: TournamentFixtureUpdateManyWithoutPlayer2NestedInput
+    tournamentFixturesWon?: TournamentFixtureUpdateManyWithoutWinnerNestedInput
+    tournamentFixturesLost?: TournamentFixtureUpdateManyWithoutLoserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    auditLogsAsTarget?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    reports?: UserReportUpdateManyWithoutReporterNestedInput
+    reportsResolved?: UserReportUpdateManyWithoutResolvedByNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminNestedInput
+    moderationActionsReceived?: ModerationActionUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsActed?: NotificationUpdateManyWithoutActorNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
+    follows?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    challengesSent?: MatchChallengeUpdateManyWithoutInviterNestedInput
+    challengesReceived?: MatchChallengeUpdateManyWithoutInviteeNestedInput
+    achievements?: UserAchievementUpdateManyWithoutUserNestedInput
+    announcementsCreated?: AnnouncementUpdateManyWithoutCreatedByNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutUserNestedInput
+    matchCorrections?: MatchCorrectionUpdateManyWithoutAdminNestedInput
+    reportNotes?: ReportNoteUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutMatchesAsPlayer4Input = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumPlayerRoleFieldUpdateOperationsInput | $Enums.PlayerRole
+    status?: EnumUserAccountStatusFieldUpdateOperationsInput | $Enums.UserAccountStatus
+    suspendedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    suspensionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastActiveAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutUserNestedInput
+    playerProfile?: PlayerProfileUncheckedUpdateOneWithoutUserNestedInput
+    matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -54296,6 +55403,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
     gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
@@ -54353,6 +55462,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
     gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
@@ -54421,6 +55532,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
     gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
@@ -54478,6 +55591,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
     gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
@@ -54668,6 +55783,8 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutMatchesCreatedInput
     player1: UserCreateNestedOneWithoutMatchesAsPlayer1Input
     player2: UserCreateNestedOneWithoutMatchesAsPlayer2Input
+    player3?: UserCreateNestedOneWithoutMatchesAsPlayer3Input
+    player4?: UserCreateNestedOneWithoutMatchesAsPlayer4Input
     winner?: UserCreateNestedOneWithoutMatchesWonInput
     loser?: UserCreateNestedOneWithoutMatchesLostInput
     games?: MatchGameCreateNestedManyWithoutMatchInput
@@ -54683,6 +55800,8 @@ export namespace Prisma {
     createdById: string
     player1Id: string
     player2Id: string
+    player3Id?: string | null
+    player4Id?: string | null
     matchType?: $Enums.MatchType
     bestOf: number
     scheduledAt: Date | string
@@ -54737,6 +55856,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -54794,6 +55915,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -54871,6 +55994,8 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutMatchesCreatedNestedInput
     player1?: UserUpdateOneRequiredWithoutMatchesAsPlayer1NestedInput
     player2?: UserUpdateOneRequiredWithoutMatchesAsPlayer2NestedInput
+    player3?: UserUpdateOneWithoutMatchesAsPlayer3NestedInput
+    player4?: UserUpdateOneWithoutMatchesAsPlayer4NestedInput
     winner?: UserUpdateOneWithoutMatchesWonNestedInput
     loser?: UserUpdateOneWithoutMatchesLostNestedInput
     games?: MatchGameUpdateManyWithoutMatchNestedInput
@@ -54886,6 +56011,8 @@ export namespace Prisma {
     createdById?: StringFieldUpdateOperationsInput | string
     player1Id?: StringFieldUpdateOperationsInput | string
     player2Id?: StringFieldUpdateOperationsInput | string
+    player3Id?: NullableStringFieldUpdateOperationsInput | string | null
+    player4Id?: NullableStringFieldUpdateOperationsInput | string | null
     matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
     bestOf?: IntFieldUpdateOperationsInput | number
     scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -54946,6 +56073,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -55003,6 +56132,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -55064,6 +56195,8 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutMatchesCreatedInput
     player1: UserCreateNestedOneWithoutMatchesAsPlayer1Input
     player2: UserCreateNestedOneWithoutMatchesAsPlayer2Input
+    player3?: UserCreateNestedOneWithoutMatchesAsPlayer3Input
+    player4?: UserCreateNestedOneWithoutMatchesAsPlayer4Input
     winner?: UserCreateNestedOneWithoutMatchesWonInput
     loser?: UserCreateNestedOneWithoutMatchesLostInput
     pointHistory?: MatchPointCreateNestedManyWithoutMatchInput
@@ -55079,6 +56212,8 @@ export namespace Prisma {
     createdById: string
     player1Id: string
     player2Id: string
+    player3Id?: string | null
+    player4Id?: string | null
     matchType?: $Enums.MatchType
     bestOf: number
     scheduledAt: Date | string
@@ -55133,6 +56268,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesWon?: MatchGameCreateNestedManyWithoutWinnerInput
@@ -55190,6 +56327,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesWon?: MatchGameUncheckedCreateNestedManyWithoutWinnerInput
@@ -55252,6 +56391,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -55309,6 +56450,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -55430,6 +56573,8 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutMatchesCreatedNestedInput
     player1?: UserUpdateOneRequiredWithoutMatchesAsPlayer1NestedInput
     player2?: UserUpdateOneRequiredWithoutMatchesAsPlayer2NestedInput
+    player3?: UserUpdateOneWithoutMatchesAsPlayer3NestedInput
+    player4?: UserUpdateOneWithoutMatchesAsPlayer4NestedInput
     winner?: UserUpdateOneWithoutMatchesWonNestedInput
     loser?: UserUpdateOneWithoutMatchesLostNestedInput
     pointHistory?: MatchPointUpdateManyWithoutMatchNestedInput
@@ -55445,6 +56590,8 @@ export namespace Prisma {
     createdById?: StringFieldUpdateOperationsInput | string
     player1Id?: StringFieldUpdateOperationsInput | string
     player2Id?: StringFieldUpdateOperationsInput | string
+    player3Id?: NullableStringFieldUpdateOperationsInput | string | null
+    player4Id?: NullableStringFieldUpdateOperationsInput | string | null
     matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
     bestOf?: IntFieldUpdateOperationsInput | number
     scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -55505,6 +56652,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesWon?: MatchGameUpdateManyWithoutWinnerNestedInput
@@ -55562,6 +56711,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesWon?: MatchGameUncheckedUpdateManyWithoutWinnerNestedInput
@@ -55630,6 +56781,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -55687,6 +56840,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -55764,6 +56919,8 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutMatchesCreatedInput
     player1: UserCreateNestedOneWithoutMatchesAsPlayer1Input
     player2: UserCreateNestedOneWithoutMatchesAsPlayer2Input
+    player3?: UserCreateNestedOneWithoutMatchesAsPlayer3Input
+    player4?: UserCreateNestedOneWithoutMatchesAsPlayer4Input
     winner?: UserCreateNestedOneWithoutMatchesWonInput
     loser?: UserCreateNestedOneWithoutMatchesLostInput
     games?: MatchGameCreateNestedManyWithoutMatchInput
@@ -55779,6 +56936,8 @@ export namespace Prisma {
     createdById: string
     player1Id: string
     player2Id: string
+    player3Id?: string | null
+    player4Id?: string | null
     matchType?: $Enums.MatchType
     bestOf: number
     scheduledAt: Date | string
@@ -55864,6 +57023,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -55921,6 +57082,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -55983,6 +57146,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -56040,6 +57205,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -56102,6 +57269,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -56159,6 +57328,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -56221,6 +57392,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -56278,6 +57451,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -56355,6 +57530,8 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutMatchesCreatedNestedInput
     player1?: UserUpdateOneRequiredWithoutMatchesAsPlayer1NestedInput
     player2?: UserUpdateOneRequiredWithoutMatchesAsPlayer2NestedInput
+    player3?: UserUpdateOneWithoutMatchesAsPlayer3NestedInput
+    player4?: UserUpdateOneWithoutMatchesAsPlayer4NestedInput
     winner?: UserUpdateOneWithoutMatchesWonNestedInput
     loser?: UserUpdateOneWithoutMatchesLostNestedInput
     games?: MatchGameUpdateManyWithoutMatchNestedInput
@@ -56370,6 +57547,8 @@ export namespace Prisma {
     createdById?: StringFieldUpdateOperationsInput | string
     player1Id?: StringFieldUpdateOperationsInput | string
     player2Id?: StringFieldUpdateOperationsInput | string
+    player3Id?: NullableStringFieldUpdateOperationsInput | string | null
+    player4Id?: NullableStringFieldUpdateOperationsInput | string | null
     matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
     bestOf?: IntFieldUpdateOperationsInput | number
     scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -56467,6 +57646,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -56524,6 +57705,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -56592,6 +57775,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -56649,6 +57834,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -56717,6 +57904,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -56774,6 +57963,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -56842,6 +58033,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -56899,6 +58092,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -56960,6 +58155,8 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutMatchesCreatedInput
     player1: UserCreateNestedOneWithoutMatchesAsPlayer1Input
     player2: UserCreateNestedOneWithoutMatchesAsPlayer2Input
+    player3?: UserCreateNestedOneWithoutMatchesAsPlayer3Input
+    player4?: UserCreateNestedOneWithoutMatchesAsPlayer4Input
     winner?: UserCreateNestedOneWithoutMatchesWonInput
     loser?: UserCreateNestedOneWithoutMatchesLostInput
     games?: MatchGameCreateNestedManyWithoutMatchInput
@@ -56975,6 +58172,8 @@ export namespace Prisma {
     createdById: string
     player1Id: string
     player2Id: string
+    player3Id?: string | null
+    player4Id?: string | null
     matchType?: $Enums.MatchType
     bestOf: number
     scheduledAt: Date | string
@@ -57029,6 +58228,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -57086,6 +58287,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -57163,6 +58366,8 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutMatchesCreatedNestedInput
     player1?: UserUpdateOneRequiredWithoutMatchesAsPlayer1NestedInput
     player2?: UserUpdateOneRequiredWithoutMatchesAsPlayer2NestedInput
+    player3?: UserUpdateOneWithoutMatchesAsPlayer3NestedInput
+    player4?: UserUpdateOneWithoutMatchesAsPlayer4NestedInput
     winner?: UserUpdateOneWithoutMatchesWonNestedInput
     loser?: UserUpdateOneWithoutMatchesLostNestedInput
     games?: MatchGameUpdateManyWithoutMatchNestedInput
@@ -57178,6 +58383,8 @@ export namespace Prisma {
     createdById?: StringFieldUpdateOperationsInput | string
     player1Id?: StringFieldUpdateOperationsInput | string
     player2Id?: StringFieldUpdateOperationsInput | string
+    player3Id?: NullableStringFieldUpdateOperationsInput | string | null
+    player4Id?: NullableStringFieldUpdateOperationsInput | string | null
     matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
     bestOf?: IntFieldUpdateOperationsInput | number
     scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -57238,6 +58445,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -57295,6 +58504,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -57352,6 +58563,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -57409,6 +58622,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -57471,6 +58686,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -57528,6 +58745,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -57590,6 +58809,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -57647,6 +58868,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -57828,6 +59051,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -57885,6 +59110,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -57953,6 +59180,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -58010,6 +59239,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -58078,6 +59309,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -58135,6 +59368,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -58317,6 +59552,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -58374,6 +59611,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -58518,6 +59757,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -58575,6 +59816,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -58920,6 +60163,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -58977,6 +60222,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -59039,6 +60286,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -59096,6 +60345,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -59158,6 +60409,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -59215,6 +60468,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -59277,6 +60532,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -59334,6 +60591,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -59400,6 +60659,8 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutMatchesCreatedInput
     player1: UserCreateNestedOneWithoutMatchesAsPlayer1Input
     player2: UserCreateNestedOneWithoutMatchesAsPlayer2Input
+    player3?: UserCreateNestedOneWithoutMatchesAsPlayer3Input
+    player4?: UserCreateNestedOneWithoutMatchesAsPlayer4Input
     winner?: UserCreateNestedOneWithoutMatchesWonInput
     loser?: UserCreateNestedOneWithoutMatchesLostInput
     games?: MatchGameCreateNestedManyWithoutMatchInput
@@ -59415,6 +60676,8 @@ export namespace Prisma {
     createdById: string
     player1Id: string
     player2Id: string
+    player3Id?: string | null
+    player4Id?: string | null
     matchType?: $Enums.MatchType
     bestOf: number
     scheduledAt: Date | string
@@ -59580,6 +60843,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -59637,6 +60902,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -59705,6 +60972,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -59762,6 +61031,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -59830,6 +61101,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -59887,6 +61160,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -59955,6 +61230,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -60012,6 +61289,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -60084,6 +61363,8 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutMatchesCreatedNestedInput
     player1?: UserUpdateOneRequiredWithoutMatchesAsPlayer1NestedInput
     player2?: UserUpdateOneRequiredWithoutMatchesAsPlayer2NestedInput
+    player3?: UserUpdateOneWithoutMatchesAsPlayer3NestedInput
+    player4?: UserUpdateOneWithoutMatchesAsPlayer4NestedInput
     winner?: UserUpdateOneWithoutMatchesWonNestedInput
     loser?: UserUpdateOneWithoutMatchesLostNestedInput
     games?: MatchGameUpdateManyWithoutMatchNestedInput
@@ -60099,6 +61380,8 @@ export namespace Prisma {
     createdById?: StringFieldUpdateOperationsInput | string
     player1Id?: StringFieldUpdateOperationsInput | string
     player2Id?: StringFieldUpdateOperationsInput | string
+    player3Id?: NullableStringFieldUpdateOperationsInput | string | null
+    player4Id?: NullableStringFieldUpdateOperationsInput | string | null
     matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
     bestOf?: IntFieldUpdateOperationsInput | number
     scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -60148,6 +61431,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -60205,6 +61490,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -60267,6 +61554,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -60324,6 +61613,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -60397,6 +61688,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -60454,6 +61747,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -60522,6 +61817,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -60579,6 +61876,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -60636,6 +61935,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -60693,6 +61994,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -60755,6 +62058,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -60812,6 +62117,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -60937,6 +62244,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -60994,6 +62303,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -61062,6 +62373,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -61119,6 +62432,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -61258,6 +62573,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -61315,6 +62632,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -61431,6 +62750,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -61488,6 +62809,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -61625,6 +62948,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -61682,6 +63007,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -61744,6 +63071,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -61801,6 +63130,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -61874,6 +63205,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -61931,6 +63264,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -61999,6 +63334,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -62056,6 +63393,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -62113,6 +63452,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -62170,6 +63511,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -62232,6 +63575,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -62289,6 +63634,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -62362,6 +63709,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -62419,6 +63768,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -62487,6 +63838,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -62544,6 +63897,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -62601,6 +63956,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -62658,6 +64015,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -62720,6 +64079,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -62777,6 +64138,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -62850,6 +64213,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -62907,6 +64272,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -62975,6 +64342,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -63032,6 +64401,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -63089,6 +64460,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -63146,6 +64519,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -63208,6 +64583,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -63265,6 +64642,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -63331,6 +64710,8 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutMatchesCreatedInput
     player1: UserCreateNestedOneWithoutMatchesAsPlayer1Input
     player2: UserCreateNestedOneWithoutMatchesAsPlayer2Input
+    player3?: UserCreateNestedOneWithoutMatchesAsPlayer3Input
+    player4?: UserCreateNestedOneWithoutMatchesAsPlayer4Input
     winner?: UserCreateNestedOneWithoutMatchesWonInput
     loser?: UserCreateNestedOneWithoutMatchesLostInput
     games?: MatchGameCreateNestedManyWithoutMatchInput
@@ -63346,6 +64727,8 @@ export namespace Prisma {
     createdById: string
     player1Id: string
     player2Id: string
+    player3Id?: string | null
+    player4Id?: string | null
     matchType?: $Enums.MatchType
     bestOf: number
     scheduledAt: Date | string
@@ -63400,6 +64783,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -63457,6 +64842,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -63530,6 +64917,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -63587,6 +64976,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -63655,6 +65046,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -63712,6 +65105,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -63784,6 +65179,8 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutMatchesCreatedNestedInput
     player1?: UserUpdateOneRequiredWithoutMatchesAsPlayer1NestedInput
     player2?: UserUpdateOneRequiredWithoutMatchesAsPlayer2NestedInput
+    player3?: UserUpdateOneWithoutMatchesAsPlayer3NestedInput
+    player4?: UserUpdateOneWithoutMatchesAsPlayer4NestedInput
     winner?: UserUpdateOneWithoutMatchesWonNestedInput
     loser?: UserUpdateOneWithoutMatchesLostNestedInput
     games?: MatchGameUpdateManyWithoutMatchNestedInput
@@ -63799,6 +65196,8 @@ export namespace Prisma {
     createdById?: StringFieldUpdateOperationsInput | string
     player1Id?: StringFieldUpdateOperationsInput | string
     player2Id?: StringFieldUpdateOperationsInput | string
+    player3Id?: NullableStringFieldUpdateOperationsInput | string | null
+    player4Id?: NullableStringFieldUpdateOperationsInput | string | null
     matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
     bestOf?: IntFieldUpdateOperationsInput | number
     scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -63859,6 +65258,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -63916,6 +65317,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -64015,6 +65418,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -64072,6 +65477,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -64172,6 +65579,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -64229,6 +65638,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -64319,6 +65730,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -64376,6 +65789,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -64449,6 +65864,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -64506,6 +65923,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -64563,6 +65982,8 @@ export namespace Prisma {
     matchesCreated?: MatchCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameCreateNestedManyWithoutFirstServerInput
@@ -64620,6 +66041,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedCreateNestedManyWithoutCreatedByInput
     matchesAsPlayer1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsPlayer2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+    matchesAsPlayer3?: MatchUncheckedCreateNestedManyWithoutPlayer3Input
+    matchesAsPlayer4?: MatchUncheckedCreateNestedManyWithoutPlayer4Input
     matchesWon?: MatchUncheckedCreateNestedManyWithoutWinnerInput
     matchesLost?: MatchUncheckedCreateNestedManyWithoutLoserInput
     gamesAsFirstServer?: MatchGameUncheckedCreateNestedManyWithoutFirstServerInput
@@ -64693,6 +66116,8 @@ export namespace Prisma {
     matchesCreated?: MatchUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUpdateManyWithoutFirstServerNestedInput
@@ -64750,6 +66175,8 @@ export namespace Prisma {
     matchesCreated?: MatchUncheckedUpdateManyWithoutCreatedByNestedInput
     matchesAsPlayer1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsPlayer2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+    matchesAsPlayer3?: MatchUncheckedUpdateManyWithoutPlayer3NestedInput
+    matchesAsPlayer4?: MatchUncheckedUpdateManyWithoutPlayer4NestedInput
     matchesWon?: MatchUncheckedUpdateManyWithoutWinnerNestedInput
     matchesLost?: MatchUncheckedUpdateManyWithoutLoserNestedInput
     gamesAsFirstServer?: MatchGameUncheckedUpdateManyWithoutFirstServerNestedInput
@@ -64825,6 +66252,8 @@ export namespace Prisma {
     requestId: string
     player1Id: string
     player2Id: string
+    player3Id?: string | null
+    player4Id?: string | null
     matchType?: $Enums.MatchType
     bestOf: number
     scheduledAt: Date | string
@@ -64853,6 +66282,8 @@ export namespace Prisma {
     requestId: string
     createdById: string
     player2Id: string
+    player3Id?: string | null
+    player4Id?: string | null
     matchType?: $Enums.MatchType
     bestOf: number
     scheduledAt: Date | string
@@ -64881,6 +66312,68 @@ export namespace Prisma {
     requestId: string
     createdById: string
     player1Id: string
+    player3Id?: string | null
+    player4Id?: string | null
+    matchType?: $Enums.MatchType
+    bestOf: number
+    scheduledAt: Date | string
+    location?: string | null
+    notes?: string | null
+    status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
+    startedAt?: Date | string | null
+    completedAt?: Date | string | null
+    abandonedAt?: Date | string | null
+    durationSeconds?: number | null
+    winnerId?: string | null
+    loserId?: string | null
+    player1GamesWon?: number
+    player2GamesWon?: number
+    player1TotalPoints?: number
+    player2TotalPoints?: number
+    version?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatchCreateManyPlayer3Input = {
+    id?: string
+    requestId: string
+    createdById: string
+    player1Id: string
+    player2Id: string
+    player4Id?: string | null
+    matchType?: $Enums.MatchType
+    bestOf: number
+    scheduledAt: Date | string
+    location?: string | null
+    notes?: string | null
+    status?: $Enums.MatchStatus
+    reviewState?: $Enums.MatchReviewState
+    adminNote?: string | null
+    startedAt?: Date | string | null
+    completedAt?: Date | string | null
+    abandonedAt?: Date | string | null
+    durationSeconds?: number | null
+    winnerId?: string | null
+    loserId?: string | null
+    player1GamesWon?: number
+    player2GamesWon?: number
+    player1TotalPoints?: number
+    player2TotalPoints?: number
+    version?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatchCreateManyPlayer4Input = {
+    id?: string
+    requestId: string
+    createdById: string
+    player1Id: string
+    player2Id: string
+    player3Id?: string | null
     matchType?: $Enums.MatchType
     bestOf: number
     scheduledAt: Date | string
@@ -64910,6 +66403,8 @@ export namespace Prisma {
     createdById: string
     player1Id: string
     player2Id: string
+    player3Id?: string | null
+    player4Id?: string | null
     matchType?: $Enums.MatchType
     bestOf: number
     scheduledAt: Date | string
@@ -64938,6 +66433,8 @@ export namespace Prisma {
     createdById: string
     player1Id: string
     player2Id: string
+    player3Id?: string | null
+    player4Id?: string | null
     matchType?: $Enums.MatchType
     bestOf: number
     scheduledAt: Date | string
@@ -65534,6 +67031,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     player1?: UserUpdateOneRequiredWithoutMatchesAsPlayer1NestedInput
     player2?: UserUpdateOneRequiredWithoutMatchesAsPlayer2NestedInput
+    player3?: UserUpdateOneWithoutMatchesAsPlayer3NestedInput
+    player4?: UserUpdateOneWithoutMatchesAsPlayer4NestedInput
     winner?: UserUpdateOneWithoutMatchesWonNestedInput
     loser?: UserUpdateOneWithoutMatchesLostNestedInput
     games?: MatchGameUpdateManyWithoutMatchNestedInput
@@ -65549,6 +67048,8 @@ export namespace Prisma {
     requestId?: StringFieldUpdateOperationsInput | string
     player1Id?: StringFieldUpdateOperationsInput | string
     player2Id?: StringFieldUpdateOperationsInput | string
+    player3Id?: NullableStringFieldUpdateOperationsInput | string | null
+    player4Id?: NullableStringFieldUpdateOperationsInput | string | null
     matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
     bestOf?: IntFieldUpdateOperationsInput | number
     scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -65583,6 +67084,8 @@ export namespace Prisma {
     requestId?: StringFieldUpdateOperationsInput | string
     player1Id?: StringFieldUpdateOperationsInput | string
     player2Id?: StringFieldUpdateOperationsInput | string
+    player3Id?: NullableStringFieldUpdateOperationsInput | string | null
+    player4Id?: NullableStringFieldUpdateOperationsInput | string | null
     matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
     bestOf?: IntFieldUpdateOperationsInput | number
     scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -65630,6 +67133,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdBy?: UserUpdateOneRequiredWithoutMatchesCreatedNestedInput
     player2?: UserUpdateOneRequiredWithoutMatchesAsPlayer2NestedInput
+    player3?: UserUpdateOneWithoutMatchesAsPlayer3NestedInput
+    player4?: UserUpdateOneWithoutMatchesAsPlayer4NestedInput
     winner?: UserUpdateOneWithoutMatchesWonNestedInput
     loser?: UserUpdateOneWithoutMatchesLostNestedInput
     games?: MatchGameUpdateManyWithoutMatchNestedInput
@@ -65645,6 +67150,8 @@ export namespace Prisma {
     requestId?: StringFieldUpdateOperationsInput | string
     createdById?: StringFieldUpdateOperationsInput | string
     player2Id?: StringFieldUpdateOperationsInput | string
+    player3Id?: NullableStringFieldUpdateOperationsInput | string | null
+    player4Id?: NullableStringFieldUpdateOperationsInput | string | null
     matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
     bestOf?: IntFieldUpdateOperationsInput | number
     scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -65679,6 +67186,8 @@ export namespace Prisma {
     requestId?: StringFieldUpdateOperationsInput | string
     createdById?: StringFieldUpdateOperationsInput | string
     player2Id?: StringFieldUpdateOperationsInput | string
+    player3Id?: NullableStringFieldUpdateOperationsInput | string | null
+    player4Id?: NullableStringFieldUpdateOperationsInput | string | null
     matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
     bestOf?: IntFieldUpdateOperationsInput | number
     scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -65726,6 +67235,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdBy?: UserUpdateOneRequiredWithoutMatchesCreatedNestedInput
     player1?: UserUpdateOneRequiredWithoutMatchesAsPlayer1NestedInput
+    player3?: UserUpdateOneWithoutMatchesAsPlayer3NestedInput
+    player4?: UserUpdateOneWithoutMatchesAsPlayer4NestedInput
     winner?: UserUpdateOneWithoutMatchesWonNestedInput
     loser?: UserUpdateOneWithoutMatchesLostNestedInput
     games?: MatchGameUpdateManyWithoutMatchNestedInput
@@ -65741,6 +67252,8 @@ export namespace Prisma {
     requestId?: StringFieldUpdateOperationsInput | string
     createdById?: StringFieldUpdateOperationsInput | string
     player1Id?: StringFieldUpdateOperationsInput | string
+    player3Id?: NullableStringFieldUpdateOperationsInput | string | null
+    player4Id?: NullableStringFieldUpdateOperationsInput | string | null
     matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
     bestOf?: IntFieldUpdateOperationsInput | number
     scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -65775,6 +67288,212 @@ export namespace Prisma {
     requestId?: StringFieldUpdateOperationsInput | string
     createdById?: StringFieldUpdateOperationsInput | string
     player1Id?: StringFieldUpdateOperationsInput | string
+    player3Id?: NullableStringFieldUpdateOperationsInput | string | null
+    player4Id?: NullableStringFieldUpdateOperationsInput | string | null
+    matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
+    bestOf?: IntFieldUpdateOperationsInput | number
+    scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    winnerId?: NullableStringFieldUpdateOperationsInput | string | null
+    loserId?: NullableStringFieldUpdateOperationsInput | string | null
+    player1GamesWon?: IntFieldUpdateOperationsInput | number
+    player2GamesWon?: IntFieldUpdateOperationsInput | number
+    player1TotalPoints?: IntFieldUpdateOperationsInput | number
+    player2TotalPoints?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatchUpdateWithoutPlayer3Input = {
+    id?: StringFieldUpdateOperationsInput | string
+    requestId?: StringFieldUpdateOperationsInput | string
+    matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
+    bestOf?: IntFieldUpdateOperationsInput | number
+    scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    player1GamesWon?: IntFieldUpdateOperationsInput | number
+    player2GamesWon?: IntFieldUpdateOperationsInput | number
+    player1TotalPoints?: IntFieldUpdateOperationsInput | number
+    player2TotalPoints?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneRequiredWithoutMatchesCreatedNestedInput
+    player1?: UserUpdateOneRequiredWithoutMatchesAsPlayer1NestedInput
+    player2?: UserUpdateOneRequiredWithoutMatchesAsPlayer2NestedInput
+    player4?: UserUpdateOneWithoutMatchesAsPlayer4NestedInput
+    winner?: UserUpdateOneWithoutMatchesWonNestedInput
+    loser?: UserUpdateOneWithoutMatchesLostNestedInput
+    games?: MatchGameUpdateManyWithoutMatchNestedInput
+    pointHistory?: MatchPointUpdateManyWithoutMatchNestedInput
+    commands?: MatchCommandUpdateManyWithoutMatchNestedInput
+    tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutMatchNestedInput
+  }
+
+  export type MatchUncheckedUpdateWithoutPlayer3Input = {
+    id?: StringFieldUpdateOperationsInput | string
+    requestId?: StringFieldUpdateOperationsInput | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    player1Id?: StringFieldUpdateOperationsInput | string
+    player2Id?: StringFieldUpdateOperationsInput | string
+    player4Id?: NullableStringFieldUpdateOperationsInput | string | null
+    matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
+    bestOf?: IntFieldUpdateOperationsInput | number
+    scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    winnerId?: NullableStringFieldUpdateOperationsInput | string | null
+    loserId?: NullableStringFieldUpdateOperationsInput | string | null
+    player1GamesWon?: IntFieldUpdateOperationsInput | number
+    player2GamesWon?: IntFieldUpdateOperationsInput | number
+    player1TotalPoints?: IntFieldUpdateOperationsInput | number
+    player2TotalPoints?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    games?: MatchGameUncheckedUpdateManyWithoutMatchNestedInput
+    pointHistory?: MatchPointUncheckedUpdateManyWithoutMatchNestedInput
+    commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
+    tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutMatchNestedInput
+  }
+
+  export type MatchUncheckedUpdateManyWithoutPlayer3Input = {
+    id?: StringFieldUpdateOperationsInput | string
+    requestId?: StringFieldUpdateOperationsInput | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    player1Id?: StringFieldUpdateOperationsInput | string
+    player2Id?: StringFieldUpdateOperationsInput | string
+    player4Id?: NullableStringFieldUpdateOperationsInput | string | null
+    matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
+    bestOf?: IntFieldUpdateOperationsInput | number
+    scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    winnerId?: NullableStringFieldUpdateOperationsInput | string | null
+    loserId?: NullableStringFieldUpdateOperationsInput | string | null
+    player1GamesWon?: IntFieldUpdateOperationsInput | number
+    player2GamesWon?: IntFieldUpdateOperationsInput | number
+    player1TotalPoints?: IntFieldUpdateOperationsInput | number
+    player2TotalPoints?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatchUpdateWithoutPlayer4Input = {
+    id?: StringFieldUpdateOperationsInput | string
+    requestId?: StringFieldUpdateOperationsInput | string
+    matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
+    bestOf?: IntFieldUpdateOperationsInput | number
+    scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    player1GamesWon?: IntFieldUpdateOperationsInput | number
+    player2GamesWon?: IntFieldUpdateOperationsInput | number
+    player1TotalPoints?: IntFieldUpdateOperationsInput | number
+    player2TotalPoints?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneRequiredWithoutMatchesCreatedNestedInput
+    player1?: UserUpdateOneRequiredWithoutMatchesAsPlayer1NestedInput
+    player2?: UserUpdateOneRequiredWithoutMatchesAsPlayer2NestedInput
+    player3?: UserUpdateOneWithoutMatchesAsPlayer3NestedInput
+    winner?: UserUpdateOneWithoutMatchesWonNestedInput
+    loser?: UserUpdateOneWithoutMatchesLostNestedInput
+    games?: MatchGameUpdateManyWithoutMatchNestedInput
+    pointHistory?: MatchPointUpdateManyWithoutMatchNestedInput
+    commands?: MatchCommandUpdateManyWithoutMatchNestedInput
+    tournamentFixture?: TournamentFixtureUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUpdateManyWithoutMatchNestedInput
+  }
+
+  export type MatchUncheckedUpdateWithoutPlayer4Input = {
+    id?: StringFieldUpdateOperationsInput | string
+    requestId?: StringFieldUpdateOperationsInput | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    player1Id?: StringFieldUpdateOperationsInput | string
+    player2Id?: StringFieldUpdateOperationsInput | string
+    player3Id?: NullableStringFieldUpdateOperationsInput | string | null
+    matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
+    bestOf?: IntFieldUpdateOperationsInput | number
+    scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+    reviewState?: EnumMatchReviewStateFieldUpdateOperationsInput | $Enums.MatchReviewState
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    winnerId?: NullableStringFieldUpdateOperationsInput | string | null
+    loserId?: NullableStringFieldUpdateOperationsInput | string | null
+    player1GamesWon?: IntFieldUpdateOperationsInput | number
+    player2GamesWon?: IntFieldUpdateOperationsInput | number
+    player1TotalPoints?: IntFieldUpdateOperationsInput | number
+    player2TotalPoints?: IntFieldUpdateOperationsInput | number
+    version?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    games?: MatchGameUncheckedUpdateManyWithoutMatchNestedInput
+    pointHistory?: MatchPointUncheckedUpdateManyWithoutMatchNestedInput
+    commands?: MatchCommandUncheckedUpdateManyWithoutMatchNestedInput
+    tournamentFixture?: TournamentFixtureUncheckedUpdateOneWithoutMatchNestedInput
+    corrections?: MatchCorrectionUncheckedUpdateManyWithoutMatchNestedInput
+    matchChallenges?: MatchChallengeUncheckedUpdateManyWithoutMatchNestedInput
+  }
+
+  export type MatchUncheckedUpdateManyWithoutPlayer4Input = {
+    id?: StringFieldUpdateOperationsInput | string
+    requestId?: StringFieldUpdateOperationsInput | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    player1Id?: StringFieldUpdateOperationsInput | string
+    player2Id?: StringFieldUpdateOperationsInput | string
+    player3Id?: NullableStringFieldUpdateOperationsInput | string | null
     matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
     bestOf?: IntFieldUpdateOperationsInput | number
     scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -65823,6 +67542,8 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutMatchesCreatedNestedInput
     player1?: UserUpdateOneRequiredWithoutMatchesAsPlayer1NestedInput
     player2?: UserUpdateOneRequiredWithoutMatchesAsPlayer2NestedInput
+    player3?: UserUpdateOneWithoutMatchesAsPlayer3NestedInput
+    player4?: UserUpdateOneWithoutMatchesAsPlayer4NestedInput
     loser?: UserUpdateOneWithoutMatchesLostNestedInput
     games?: MatchGameUpdateManyWithoutMatchNestedInput
     pointHistory?: MatchPointUpdateManyWithoutMatchNestedInput
@@ -65838,6 +67559,8 @@ export namespace Prisma {
     createdById?: StringFieldUpdateOperationsInput | string
     player1Id?: StringFieldUpdateOperationsInput | string
     player2Id?: StringFieldUpdateOperationsInput | string
+    player3Id?: NullableStringFieldUpdateOperationsInput | string | null
+    player4Id?: NullableStringFieldUpdateOperationsInput | string | null
     matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
     bestOf?: IntFieldUpdateOperationsInput | number
     scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -65872,6 +67595,8 @@ export namespace Prisma {
     createdById?: StringFieldUpdateOperationsInput | string
     player1Id?: StringFieldUpdateOperationsInput | string
     player2Id?: StringFieldUpdateOperationsInput | string
+    player3Id?: NullableStringFieldUpdateOperationsInput | string | null
+    player4Id?: NullableStringFieldUpdateOperationsInput | string | null
     matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
     bestOf?: IntFieldUpdateOperationsInput | number
     scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -65919,6 +67644,8 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutMatchesCreatedNestedInput
     player1?: UserUpdateOneRequiredWithoutMatchesAsPlayer1NestedInput
     player2?: UserUpdateOneRequiredWithoutMatchesAsPlayer2NestedInput
+    player3?: UserUpdateOneWithoutMatchesAsPlayer3NestedInput
+    player4?: UserUpdateOneWithoutMatchesAsPlayer4NestedInput
     winner?: UserUpdateOneWithoutMatchesWonNestedInput
     games?: MatchGameUpdateManyWithoutMatchNestedInput
     pointHistory?: MatchPointUpdateManyWithoutMatchNestedInput
@@ -65934,6 +67661,8 @@ export namespace Prisma {
     createdById?: StringFieldUpdateOperationsInput | string
     player1Id?: StringFieldUpdateOperationsInput | string
     player2Id?: StringFieldUpdateOperationsInput | string
+    player3Id?: NullableStringFieldUpdateOperationsInput | string | null
+    player4Id?: NullableStringFieldUpdateOperationsInput | string | null
     matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
     bestOf?: IntFieldUpdateOperationsInput | number
     scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -65968,6 +67697,8 @@ export namespace Prisma {
     createdById?: StringFieldUpdateOperationsInput | string
     player1Id?: StringFieldUpdateOperationsInput | string
     player2Id?: StringFieldUpdateOperationsInput | string
+    player3Id?: NullableStringFieldUpdateOperationsInput | string | null
+    player4Id?: NullableStringFieldUpdateOperationsInput | string | null
     matchType?: EnumMatchTypeFieldUpdateOperationsInput | $Enums.MatchType
     bestOf?: IntFieldUpdateOperationsInput | number
     scheduledAt?: DateTimeFieldUpdateOperationsInput | Date | string

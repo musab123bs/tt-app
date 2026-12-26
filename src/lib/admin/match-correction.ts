@@ -19,6 +19,8 @@ export type MatchCorrectionInput = {
 export type MatchCorrectionTarget = {
   player1Id: string;
   player2Id: string;
+  player3Id?: string | null;
+  player4Id?: string | null;
   bestOf: number;
 };
 
@@ -39,7 +41,14 @@ export function validateMatchCorrection(
   if (input.player1TotalPoints < 0 || input.player2TotalPoints < 0) {
     return { ok: false, message: "Point totals cannot be negative." };
   }
-  if (input.winnerId !== target.player1Id && input.winnerId !== target.player2Id) {
+
+  // Doubles matches have four participants, so any team member may be picked
+  // as the winner while the stored winner stays the lead player of the team.
+  const teamOne = [target.player1Id, target.player3Id].filter((id): id is string => Boolean(id));
+  const teamTwo = [target.player2Id, target.player4Id].filter((id): id is string => Boolean(id));
+  const participants = [...teamOne, ...teamTwo];
+
+  if (!participants.includes(input.winnerId)) {
     return { ok: false, message: "The winner must be one of the players in this match." };
   }
 
@@ -60,10 +69,13 @@ export function validateMatchCorrection(
     return { ok: false, message: "The winner must have won more games than the loser." };
   }
 
+  const winnerTeam = winnerSide === 1 ? teamOne : teamTwo;
+  const loserTeam = winnerSide === 1 ? teamTwo : teamOne;
+
   return {
     ok: true,
     winnerSide,
-    winnerId: winnerSide === 1 ? target.player1Id : target.player2Id,
-    loserId: winnerSide === 1 ? target.player2Id : target.player1Id,
+    winnerId: winnerTeam[0],
+    loserId: loserTeam[0],
   };
 }

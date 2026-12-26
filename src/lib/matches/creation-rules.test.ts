@@ -106,4 +106,73 @@ describe("match creation rules", () => {
     assert.equal(requiredGamesForBestOf(5), 3);
     assert.equal(requiredGamesForBestOf(7), 4);
   });
+
+  it("rejects a doubles match without both partners", () => {
+    const result = validateMatchCreation(
+      {
+        actorId: "player-1",
+        opponentId: "player-2",
+        matchType: "DOUBLES",
+        partnerId: "player-3",
+        bestOf: 5,
+        scheduledAt: "2026-03-11T10:00:00.000Z",
+      },
+      now,
+    );
+
+    assert.equal(result.ok, false);
+    if (!result.ok) assert.match(result.error, /partner/);
+  });
+
+  it("rejects a doubles match where the same player is picked twice", () => {
+    const result = validateMatchCreation(
+      {
+        actorId: "player-1",
+        opponentId: "player-2",
+        matchType: "DOUBLES",
+        partnerId: "player-3",
+        opponentPartnerId: "player-3",
+        bestOf: 5,
+        scheduledAt: "2026-03-11T10:00:00.000Z",
+      },
+      now,
+    );
+
+    assert.equal(result.ok, false);
+    if (!result.ok) assert.match(result.error, /different/);
+  });
+
+  it("rejects a doubles match where the creator plays against themselves", () => {
+    const result = validateMatchCreation(
+      {
+        actorId: "player-1",
+        opponentId: "player-2",
+        matchType: "DOUBLES",
+        partnerId: "player-3",
+        opponentPartnerId: "player-1",
+        bestOf: 5,
+        scheduledAt: "2026-03-11T10:00:00.000Z",
+      },
+      now,
+    );
+
+    assert.equal(result.ok, false);
+  });
+
+  it("accepts a valid doubles match", () => {
+    const result = validateMatchCreation(
+      {
+        actorId: "player-1",
+        opponentId: "player-2",
+        matchType: "DOUBLES",
+        partnerId: "player-3",
+        opponentPartnerId: "player-4",
+        bestOf: 5,
+        scheduledAt: "2026-03-11T10:00:00.000Z",
+      },
+      now,
+    );
+
+    assert.equal(result.ok, true);
+  });
 });

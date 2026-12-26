@@ -15,6 +15,9 @@ export const MAX_SCHEDULE_MINUTES_IN_PAST = 60;
 export type MatchCreationInput = {
   actorId: string;
   opponentId: string;
+  matchType?: "SINGLES" | "DOUBLES";
+  partnerId?: string | null;
+  opponentPartnerId?: string | null;
   bestOf: number;
   scheduledAt: string;
 };
@@ -43,6 +46,22 @@ export function validateMatchCreation(
 
   if (input.actorId === input.opponentId) {
     return { ok: false, error: "You cannot create a match against yourself." };
+  }
+
+  const matchType = input.matchType ?? "SINGLES";
+
+  if (matchType === "DOUBLES") {
+    const partnerId = input.partnerId?.trim() ?? "";
+    const opponentPartnerId = input.opponentPartnerId?.trim() ?? "";
+
+    if (!partnerId || !opponentPartnerId) {
+      return { ok: false, error: "Choose a partner and an opposing player for this doubles match." };
+    }
+
+    const players = [input.actorId, partnerId, input.opponentId, opponentPartnerId];
+    if (new Set(players).size !== players.length) {
+      return { ok: false, error: "Every player in a doubles match must be different." };
+    }
   }
 
   if (!isMatchFormat(input.bestOf)) {

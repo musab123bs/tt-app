@@ -11,8 +11,10 @@ export type MatchSummary = {
   createdById: string;
   player1: MatchPlayer;
   player2: MatchPlayer;
+  player3: MatchPlayer | null;
+  player4: MatchPlayer | null;
   bestOf: 3 | 5 | 7;
-  matchType: "SINGLES";
+  matchType: "SINGLES" | "DOUBLES";
   scheduledAt: string;
   status: MatchStatus;
   startedAt: string | null;

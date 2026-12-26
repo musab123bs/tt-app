@@ -1,3 +1,5 @@
+import { getPlayerSide, getWinnerSide } from "../matches/teams.ts";
+
 export const ANALYTICS_TIMEFRAMES = ["7d", "30d", "3m", "6m", "12m", "all"] as const;
 export type AnalyticsTimeframe = (typeof ANALYTICS_TIMEFRAMES)[number];
 export type LeaderboardPeriod = "overall" | "weekly" | "monthly" | "yearly";
@@ -6,6 +8,9 @@ export type CompletedMatchRecord = {
   id: string;
   player1Id: string;
   player2Id: string;
+  player3Id?: string | null;
+  player4Id?: string | null;
+  matchType?: "SINGLES" | "DOUBLES";
   winnerId: string | null;
   completedAt: Date;
   player1GamesWon: number;
@@ -71,13 +76,13 @@ export function filterMatchesByTimeframe<T extends { completedAt: Date }>(
 }
 
 function getPlayerPerspective(match: CompletedMatchRecord, playerId: string) {
-  const isPlayer1 = match.player1Id === playerId;
+  const side = getPlayerSide(match, playerId) ?? 1;
   return {
-    won: match.winnerId === playerId,
-    gamesWon: isPlayer1 ? match.player1GamesWon : match.player2GamesWon,
-    gamesLost: isPlayer1 ? match.player2GamesWon : match.player1GamesWon,
-    pointsScored: isPlayer1 ? match.player1TotalPoints : match.player2TotalPoints,
-    pointsConceded: isPlayer1 ? match.player2TotalPoints : match.player1TotalPoints,
+    won: getWinnerSide(match, match.winnerId) === side,
+    gamesWon: side === 1 ? match.player1GamesWon : match.player2GamesWon,
+    gamesLost: side === 1 ? match.player2GamesWon : match.player1GamesWon,
+    pointsScored: side === 1 ? match.player1TotalPoints : match.player2TotalPoints,
+    pointsConceded: side === 1 ? match.player2TotalPoints : match.player1TotalPoints,
   };
 }
 
@@ -90,8 +95,7 @@ export function calculatePlayerTotals(
   playerId: string,
 ): PlayerMatchTotals {
   const matches = input
-    .filter((match) => match.player1Id === playerId || match.player2Id === playerId)
-    .filter((match) => match.winnerId === playerId || match.winnerId === (match.player1Id === playerId ? match.player2Id : match.player1Id))
+    .filter((match) => getPlayerSide(match, playerId) !== null && getWinnerSide(match, match.winnerId) !== null)
     .sort((a, b) => a.completedAt.getTime() - b.completedAt.getTime() || a.id.localeCompare(b.id));
   const outcomes = matches.map((match) => getPlayerPerspective(match, playerId));
   const won = outcomes.filter((outcome) => outcome.won).length;
@@ -194,7 +198,7 @@ export function getPerformanceBuckets(
   const useMonthlyBuckets = timeframe === "all" || timeframe === "12m" || timeframe === "6m" || timeframe === "3m";
   const buckets = new Map<string, PerformanceBucket>();
   const ordered = filterMatchesByTimeframe(matches, timeframe, now)
-    .filter((match) => match.player1Id === playerId || match.player2Id === playerId)
+    .filter((match) => getPlayerSide(match, playerId) !== null)
     .sort((a, b) => a.completedAt.getTime() - b.completedAt.getTime());
 
   for (const match of ordered) {
@@ -246,23 +250,28 @@ export function calculateHeadToHead(
   playerBId: string,
 ): HeadToHeadTotals {
   const matches = input
-    .filter((match) => match.winnerId && ((match.player1Id === playerAId && match.player2Id === playerBId) || (match.player1Id === playerBId && match.player2Id === playerAId)))
+    .filter((match) => {
+      const sideA = getPlayerSide(match, playerAId);
+      const sideB = getPlayerSide(match, playerBId);
+      return Boolean(sideA && sideB && sideA !== sideB);
+    })
     .sort((a, b) => b.completedAt.getTime() - a.completedAt.getTime() || b.id.localeCompare(a.id));
   let playerAGamesWon = 0;
   let playerBGamesWon = 0;
   let playerAPointsScored = 0;
   let playerBPointsScored = 0;
   for (const match of matches) {
-    const aIsPlayer1 = match.player1Id === playerAId;
-    playerAGamesWon += aIsPlayer1 ? match.player1GamesWon : match.player2GamesWon;
-    playerBGamesWon += aIsPlayer1 ? match.player2GamesWon : match.player1GamesWon;
-    playerAPointsScored += aIsPlayer1 ? match.player1TotalPoints : match.player2TotalPoints;
-    playerBPointsScored += aIsPlayer1 ? match.player2TotalPoints : match.player1TotalPoints;
+    const aSide = getPlayerSide(match, playerAId) ?? 1;
+    const bSide = getPlayerSide(match, playerBId) ?? 2;
+    playerAGamesWon += aSide === 1 ? match.player1GamesWon : match.player2GamesWon;
+    playerBGamesWon += aSide === 1 ? match.player2GamesWon : match.player1GamesWon;
+    playerAPointsScored += aSide === 1 ? match.player1TotalPoints : match.player2TotalPoints;
+    playerBPointsScored += aSide === 1 ? match.player2TotalPoints : match.player1TotalPoints;
   }
   return {
     played: matches.length,
-    playerAWins: matches.filter((match) => match.winnerId === playerAId).length,
-    playerBWins: matches.filter((match) => match.winnerId === playerBId).length,
+    playerAWins: matches.filter((match) => getWinnerSide(match, match.winnerId) === (getPlayerSide(match, playerAId) ?? 1)).length,
+    playerBWins: matches.filter((match) => getWinnerSide(match, match.winnerId) === (getPlayerSide(match, playerBId) ?? 2)).length,
     playerAGamesWon,
     playerBGamesWon,
     playerAPointsScored,
@@ -288,14 +297,25 @@ export type LeaderboardPlayer = {
   gamesWon: number;
 };
 
-export function rankLeaderboard<T extends LeaderboardPlayer>(players: T[], matches: CompletedMatchRecord[], minimumMatches = 5): T[] {
-  const headToHead = new Map<string, number>();
+/**
+ * Counts how many more matches player A won than player B across every match
+ * they played against each other. Doubles matches only count when the two
+ * players were on opposite teams.
+ */
+function getHeadToHeadDifference(matches: CompletedMatchRecord[], playerAId: string, playerBId: string) {
+  let difference = 0;
   for (const match of matches) {
-    if (!match.winnerId) continue;
-    const key = [match.player1Id, match.player2Id].sort().join(":");
-    const signedWin = match.winnerId === key.split(":")[0] ? 1 : -1;
-    headToHead.set(key, (headToHead.get(key) ?? 0) + signedWin);
+    const sideA = getPlayerSide(match, playerAId);
+    const sideB = getPlayerSide(match, playerBId);
+    if (!sideA || !sideB || sideA === sideB) continue;
+    const winnerSide = getWinnerSide(match, match.winnerId);
+    if (winnerSide === null) continue;
+    difference += winnerSide === sideA ? 1 : -1;
   }
+  return difference;
+}
+
+export function rankLeaderboard<T extends LeaderboardPlayer>(players: T[], matches: CompletedMatchRecord[], minimumMatches = 5): T[] {
   return [...players].sort((a, b) => {
     if (a.played < minimumMatches || b.played < minimumMatches) {
       if (a.played < minimumMatches && b.played >= minimumMatches) return 1;
@@ -304,8 +324,7 @@ export function rankLeaderboard<T extends LeaderboardPlayer>(players: T[], match
     const winRateDifference = b.won * a.played - a.won * b.played;
     if (winRateDifference !== 0) return winRateDifference;
     if (b.won !== a.won) return b.won - a.won;
-    const pairKey = [a.id, b.id].sort().join(":");
-    const result = headToHead.get(pairKey) ?? 0;
+    const result = getHeadToHeadDifference(matches, a.id, b.id);
     if (result !== 0) return a.id < b.id ? -result : result;
     return a.id.localeCompare(b.id);
   });
