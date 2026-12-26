@@ -5,10 +5,13 @@ import { usePathname } from "next/navigation";
 import {
   BarChart3,
   Bell,
+  CalendarDays,
   ChartNoAxesCombined,
+  GitCompareArrows,
   House,
   Medal,
   Megaphone,
+  PlusCircle,
   Rss,
   Settings,
   Swords,
@@ -20,8 +23,10 @@ import type { RefObject } from "react";
 
 const navigation = [
   { label: "Dashboard", href: "/dashboard", icon: House, available: true },
-  { label: "My Profile", href: "/profile", icon: UserRound, available: true },
   { label: "My Matches", href: "/matches", icon: Trophy, available: true },
+  { label: "Tournaments", href: "/tournaments", icon: CalendarDays, available: true },
+  { label: "Compare Players", href: "/compare", icon: GitCompareArrows, available: true },
+  { label: "My Profile", href: "/profile", icon: UserRound, available: true },
   { label: "Statistics", href: "/analytics", icon: BarChart3, available: true },
   { label: "Rankings", href: "/leaderboard", icon: ChartNoAxesCombined, available: true },
   { label: "Players", href: "/players", icon: Users, available: true },
@@ -44,7 +49,10 @@ function NavigationContent({ onClose }: { onClose?: () => void }) {
 
   return (
     <>
-      <div className="mb-9 flex items-center gap-3">
+      <Link
+        href="/"
+        className="mb-9 flex items-center gap-3 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0B82FF]"
+      >
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B82FF] text-white">
           <Trophy className="h-5 w-5" aria-hidden="true" />
         </div>
@@ -52,7 +60,16 @@ function NavigationContent({ onClose }: { onClose?: () => void }) {
           <p className="text-base font-semibold text-slate-900">Table Tennis</p>
           <p className="text-xs text-slate-500">Analytics Suite</p>
         </div>
-      </div>
+      </Link>
+
+      <Link
+        href="/matches/new"
+        onClick={onClose}
+        className="mb-6 flex items-center justify-center gap-2 rounded-xl bg-[#0B82FF] px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B82FF]"
+      >
+        <PlusCircle className="h-4 w-4" aria-hidden="true" />
+        Create Match
+      </Link>
 
       <nav aria-label="Dashboard navigation" className="space-y-1.5">
         {navigation.map((item) => {

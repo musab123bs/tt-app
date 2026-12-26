@@ -10,7 +10,7 @@ export const matchCreationSchema = z.object({
   notes: z.string().trim().max(1000).optional().default(""),
 });
 
-export const matchFilterSchema = z.enum(["all", "won", "lost", "in_progress"]);
+export const matchFilterSchema = z.enum(["all", "won", "lost", "in_progress", "scheduled"]);
 
 export const matchCommandSchema = z.object({
   requestId: z.uuid(),

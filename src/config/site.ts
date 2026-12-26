@@ -22,5 +22,10 @@ export const siteConfig = {
   navItems: [
     { label: "Home", href: "/" },
     { label: "Dashboard", href: "/dashboard" },
+    { label: "Create Match", href: "/matches/new" },
+    { label: "My Matches", href: "/matches" },
+    { label: "Tournaments", href: "/tournaments" },
+    { label: "Compare Players", href: "/compare" },
+    { label: "Leaderboard", href: "/leaderboard" },
   ],
 };

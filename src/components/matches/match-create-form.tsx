@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { validateMatchCreation } from "@/lib/matches/creation-rules";
 import type { MatchPlayer } from "@/lib/matches/types";
 
 type MatchCreateFormProps = {
@@ -32,6 +33,7 @@ export function MatchCreateForm({ playerName, playerImage }: MatchCreateFormProp
   const [error, setError] = useState("");
   const [searchError, setSearchError] = useState("");
   const requestId = useRef<string | null>(null);
+  const requestSignature = useRef<string | null>(null);
 
   useEffect(() => {
     const normalizedQuery = query.trim();
@@ -84,8 +86,34 @@ export function MatchCreateForm({ playerName, playerImage }: MatchCreateFormProp
       return;
     }
 
+    const creationCheck = validateMatchCreation({
+      actorId: "self",
+      opponentId: selectedOpponent.id,
+      bestOf,
+      scheduledAt: new Date(scheduledAt).toISOString(),
+    });
+    if (!creationCheck.ok) {
+      setError(creationCheck.error);
+      return;
+    }
+
     setSaving(true);
     setError("");
+
+    // The request ID makes a repeated submit idempotent. It is rotated
+    // whenever the match details change so an edited form always creates a
+    // new match instead of returning the previously created one.
+    const signature = JSON.stringify({
+      opponentId: selectedOpponent.id,
+      bestOf,
+      scheduledAt,
+      location,
+      notes,
+    });
+    if (requestSignature.current !== signature) {
+      requestSignature.current = signature;
+      requestId.current = crypto.randomUUID();
+    }
     requestId.current ??= crypto.randomUUID();
 
     try {

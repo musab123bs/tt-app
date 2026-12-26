@@ -126,9 +126,11 @@ export async function getPlayerMatchList(userId: string, filter: MatchFilter = "
       ? { status: "COMPLETED", winnerId: userId }
       : filter === "lost"
         ? { status: "COMPLETED", loserId: userId }
-        : filter === "in_progress"
-          ? { status: { in: ["SCHEDULED", "IN_PROGRESS"] } }
-          : {};
+        : filter === "scheduled"
+          ? { status: "SCHEDULED" }
+          : filter === "in_progress"
+            ? { status: "IN_PROGRESS" }
+            : {};
 
   const matches = await prisma.match.findMany({
     where: {

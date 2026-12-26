@@ -2,10 +2,12 @@ import { NextResponse } from "next/server";
 import { Prisma } from "@/generated/prisma";
 
 import { matchCreationSchema, matchFilterSchema } from "@/lib/matches/validation";
+import { validateMatchCreation } from "@/lib/matches/creation-rules";
 import { matchErrorResponse, readJson } from "@/lib/matches/api";
 import { assertNotRestricted } from "@/lib/admin/moderation";
 import { getCurrentSession } from "@/lib/session";
 import { getAccessibleMatch, getPlayerMatchList } from "@/lib/services/matches";
+import { notifyUser } from "@/lib/services/notifications";
 import { getPrismaClient } from "@/lib/prisma";
 
 export async function GET(request: Request) {
@@ -54,6 +56,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "You cannot create a match against yourself." }, { status: 400 });
   }
 
+  const creationCheck = validateMatchCreation({
+    actorId: session.user.id,
+    opponentId: parsed.data.opponentId,
+    bestOf: parsed.data.bestOf,
+    scheduledAt: parsed.data.scheduledAt,
+  });
+  if (!creationCheck.ok) {
+    return NextResponse.json({ error: creationCheck.error }, { status: 400 });
+  }
+
   const prisma = getPrismaClient();
   if (!prisma) return NextResponse.json({ error: "Database unavailable." }, { status: 503 });
 
@@ -91,6 +103,17 @@ export async function POST(request: Request) {
         notes: parsed.data.notes || null,
       },
       select: { id: true },
+    });
+
+    await notifyUser({
+      userId: opponent.id,
+      actorId: session.user.id,
+      type: "MATCH_SCHEDULED",
+      category: "MATCH",
+      title: "Match scheduled",
+      body: `${session.user.name ?? "A player"} scheduled a match with you. Open it to start scoring.`,
+      link: `/matches/${created.id}`,
+      metadata: { matchId: created.id },
     });
 
     const match = await getAccessibleMatch(session.user.id, created.id);

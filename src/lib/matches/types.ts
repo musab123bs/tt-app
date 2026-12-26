@@ -61,4 +61,4 @@ export type MatchDetailView = MatchSummary & {
   games: MatchGameView[];
 };
 
-export type MatchFilter = "all" | "won" | "lost" | "in_progress";
+export type MatchFilter = "all" | "won" | "lost" | "in_progress" | "scheduled";

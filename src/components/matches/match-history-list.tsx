@@ -7,9 +7,10 @@ import type { MatchFilter, MatchSummary } from "@/lib/matches/types";
 
 const filters: Array<{ value: MatchFilter; label: string }> = [
   { value: "all", label: "All matches" },
+  { value: "scheduled", label: "Scheduled" },
+  { value: "in_progress", label: "In progress" },
   { value: "won", label: "Won" },
   { value: "lost", label: "Lost" },
-  { value: "in_progress", label: "In progress" },
 ];
 
 export function MatchHistoryList({

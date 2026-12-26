@@ -7,6 +7,7 @@ import {
   Gamepad2,
   Goal,
   Percent,
+  PlusCircle,
   Swords,
   Trophy,
 } from "lucide-react";
@@ -38,13 +39,22 @@ async function DashboardContent() {
           title={`Welcome back, ${stats.player.name}`}
           description="Here's an overview of your table tennis activity and performance."
           action={
-            <Link
-              href="/profile"
-              className="inline-flex items-center gap-2 self-start rounded-full bg-[#0B82FF] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B82FF] sm:self-auto"
-            >
-              View profile
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/matches/new"
+                className="inline-flex items-center gap-2 self-start rounded-full bg-[#0B82FF] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B82FF] sm:self-auto"
+              >
+                <PlusCircle className="h-4 w-4" aria-hidden="true" />
+                Create match
+              </Link>
+              <Link
+                href="/profile"
+                className="inline-flex items-center gap-2 self-start rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B82FF] sm:self-auto"
+              >
+                View profile
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           }
         />
 
