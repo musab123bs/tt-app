@@ -5,12 +5,19 @@ const globalForPrisma = globalThis as unknown as {
 };
 
 export function getPrismaClient() {
-  if (!process.env.DATABASE_URL) {
+  const url = process.env.DATABASE_URL;
+
+  if (!url) {
     return null;
   }
 
   if (!globalForPrisma.prisma) {
     globalForPrisma.prisma = new PrismaClient({
+      // The datasource URL is passed explicitly instead of relying on the
+      // generated client reading `process.env.DATABASE_URL` at runtime. Hosts
+      // that inline server secrets at build time then work exactly like hosts
+      // that provide real runtime environment variables.
+      datasources: { db: { url } },
       log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
     });
   }

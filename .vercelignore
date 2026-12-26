@@ -1,0 +1,4 @@
+.next-dev
+node_modules
+.git
+*.log
